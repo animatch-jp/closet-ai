@@ -1,0 +1,16 @@
+{
+  "name": "CLOSET.AI 手持ちの服でAIコーデ",
+  "short_name": "CLOSET.AI",
+  "description": "手持ちの服を撮るだけで、天気と予定に合わせたコーデをAIが提案。",
+  "lang": "ja",
+  "start_url": "./?src=app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06070b",
+  "theme_color": "#06070b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

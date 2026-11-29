@@ -2,10 +2,17 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CLOSET.AI</title>
 <meta name="description" content="手持ちの服を撮るだけで、天気と予定に合わせたコーデをAIが提案。1週間コーデやクローゼット診断も。">
 <meta name="theme-color" content="#06070b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CLOSET.AI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="CLOSET.AI">
 <meta property="og:description" content="手持ちの服を撮るだけで、今日のコーデをAIが提案。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -521,6 +528,49 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
 .starter.pop{animation:stpop .6s}@keyframes stpop{30%{transform:scale(1.015);box-shadow:0 0 0 2px #a99bff88}}
 @media(max-width:560px){.lang button{padding:0 11px}.links{display:none}}
 @media(prefers-reduced-motion:reduce){.gsheet,.gcard,.gtip,.gtap,.starter.pop{animation:none}.gring{transition:none}}
+.nudge{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:16px;border-color:#7cf7ff44}
+.nudge p{margin:0;flex:1;font-size:14px;line-height:1.5}
+.nudge .nico{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--holo);color:#06070b;flex:none}.nudge .nico svg{width:20px;height:20px}
+.nudge .x{position:static;flex:none}
+.ch{flex-wrap:wrap}.databtn{display:inline-flex;align-items:center;gap:6px;margin-left:auto}.databtn svg{width:16px;height:16px}
+.bkstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bkstat>div{display:grid;gap:4px;padding:12px;border-radius:14px;background:#ffffff08;border:1px solid var(--line)}
+.bkstat small{font-size:11px;color:var(--mute)}.bkstat b{font-size:14px}
+.bkhow{padding:12px 14px;border-radius:14px;background:#ffffff06;border:1px solid var(--line);font-size:13px}
+.bkhow ol{margin:6px 0 0;padding-left:20px;display:grid;gap:4px;color:#c9cde3;line-height:1.55}
+.bkwarn{padding:12px 14px;border-radius:14px;background:#ffb02e14;border:1px solid #ffb02e55;display:grid;gap:6px;justify-items:start}
+.bkwarn p{font-size:13px}
+.insteps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.insteps li{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#ffffff08;border:1px solid var(--line);font-size:14px;line-height:1.5}
+.insteps li>i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--holo);color:#06070b;font:700 13px Inter,sans-serif}
+.insteps li span{flex:1}.shareic{width:24px;height:24px;color:#7cf7ff;flex:none}
+.streak{display:inline-flex;align-items:baseline;gap:3px;padding:0 14px;min-height:44px;align-self:center;border-radius:999px;border:1px solid #ffb02e66;background:#ffb02e14;font-size:13px;font-weight:700;color:#ffd38a;flex-wrap:wrap;align-items:center}
+.streak b{font:700 18px Unbounded,sans-serif;color:#ffb02e}.streak small{flex-basis:100%;font-size:10px;font-weight:400;color:var(--mute);margin-top:-6px}
+.card .lk{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff40;background:#06070bb3;color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.75;transition:opacity .2s,background .2s}
+.card .lk svg{width:17px;height:17px}.card .lk:hover,.card .lk:focus-visible{opacity:1}
+.card.locked{outline:2px solid #7cf7ff;outline-offset:2px}.card.locked .lk{opacity:1;background:var(--holo);color:#06070b;border-color:transparent}
+.note.trend{border-color:#a99bff55;background:#a99bff10}
+.frpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.frpair.one{grid-template-columns:1fr}
+.frpair>div{display:grid;gap:6px;padding:14px;border-radius:16px;background:#ffffff08;border:1px solid var(--line)}
+.frpair small{color:var(--mute);font-size:12px}.frpair b{font:700 20px/1.2 Unbounded,"Zen Kaku Gothic New",sans-serif}
+.frpal{display:flex;gap:4px}.frpal i{width:22px;height:22px;border-radius:50%;border:1px solid #ffffff30}
+.jump{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;background:var(--holo);color:#06070b;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 30px #a99bff55;transition:opacity .3s,transform .3s}
+#hero .hint{display:none}
+.jump svg{width:18px;height:18px}.jump.off{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+.bnav{display:none}
+@media(max-width:700px){
+  .bnav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:31;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:6px 4px;border-radius:24px;background:#10131fe8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 12px 34px #000a;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .bnav.on{transform:none}
+  .bnav button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:3px;min-height:48px;align-content:center;color:var(--mute);font-size:11px;font-weight:600;border-radius:16px}
+  .bnav button svg{width:22px;height:22px}
+  .bnav button[aria-current=page]{color:#fff}.bnav button[aria-current=page] svg{color:#7cf7ff}
+  .bnav button:focus-visible{outline:2px solid #7cf7ff}
+  .bnav .snap i{width:52px;height:52px;margin-top:-22px;border-radius:50%;display:grid;place-items:center;background:var(--holo);color:#06070b;box-shadow:0 8px 22px #a99bff66}
+  .bnav .snap i svg{width:24px;height:24px}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .bkstat{grid-template-columns:1fr 1fr}.bkstat>div:last-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.bnav,.jump{transition:none}}
 </style>
 </head>
 <body>
@@ -582,6 +632,7 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
 
 <main class="wrap" id="studio">
   <div id="starter" class="starter glass" hidden></div>
+  <div id="nudge" class="nudge glass" hidden></div>
   <div class="tabs" role="tablist">
     <button role="tab" data-tab="today" aria-selected="true" data-t="nav1">今日</button>
     <button role="tab" data-tab="chat" aria-selected="false" data-t="nav5">相談</button>
@@ -597,7 +648,7 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
       <div class="floor" aria-hidden="true"></div>
       <div class="scan" aria-hidden="true"></div>
       <div id="look"></div>
-      <div class="row sharerow" id="share"><button class="btn worn" type="button" id="worn" data-t="worn" hidden>今日これを着た</button><button class="btn go" type="button" data-share="look" data-k="img" data-t="saveImg">画像で保存</button><button class="btn" type="button" data-share="look" data-k="x" data-t="shareX">Xでシェア</button><button class="btn" type="button" data-share="look" data-k="th" data-t="shareTh">Threads</button><button class="btn" type="button" data-share="look" data-k="line" data-t="shareLine">LINE</button><img id="preview" alt="" hidden></div>
+      <div class="row sharerow" id="share"><span class="streak" id="streak" hidden></span><button class="btn worn" type="button" id="worn" data-t="worn" hidden>今日これを着た</button><button class="btn go" type="button" data-share="look" data-k="img" data-t="saveImg">画像で保存</button><button class="btn" type="button" data-share="look" data-k="x" data-t="shareX">Xでシェア</button><button class="btn" type="button" data-share="look" data-k="th" data-t="shareTh">Threads</button><button class="btn" type="button" data-share="look" data-k="line" data-t="shareLine">LINE</button><img id="preview" alt="" hidden></div>
     </div>
     <form class="panel glass" id="ctl">
       <div>
@@ -669,7 +720,7 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
   </div>
 
   <section class="closet">
-    <div class="ch"><h2><span data-t="closet">クローゼット</span><small id="cnt"></small></h2><div class="chips" id="flt"></div></div>
+    <div class="ch"><h2><span data-t="closet">クローゼット</span><small id="cnt"></small></h2><button class="btn sm databtn" type="button" data-data><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span data-t="dataBtn">保存・引っ越し</span></button><div class="chips" id="flt"></div></div>
     <form class="add glass" id="addf" hidden>
       <div><label class="lbl" for="an" data-t="name">名前</label><input type="text" id="an" data-ph="nameph" placeholder="例：グレーのパーカー" required></div>
       <div><label class="lbl" for="ak" data-t="kind">種類</label><select id="ak"></select></div>
@@ -677,7 +728,7 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
       <div class="row"><button class="btn go" type="submit" data-t="save">追加する</button><button class="btn" type="button" id="acancel" data-t="cancel">やめる</button></div>
     </form>
     <div class="rack" id="rack"></div>
-    <input class="vh" type="file" id="file" accept="image/*" multiple><input class="vh" type="file" id="fcam" accept="image/*" capture="environment">
+    <input class="vh" type="file" id="bkfile" accept="application/json,.json"><input class="vh" type="file" id="file" accept="image/*" multiple><input class="vh" type="file" id="fcam" accept="image/*" capture="environment">
   </section>
 
   <section class="how">
@@ -686,6 +737,15 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
     <div class="glass"><b data-t="h_3">外に出ない</b><p data-t="p_3"></p></div>
   </section>
 </main>
+
+<a id="jump" class="jump" href="#studio"><span>今すぐ試す</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg></a>
+<nav id="bnav" class="bnav" aria-label="Menu">
+  <button type="button" data-bn="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg><span data-t="nav1">今日</span></button>
+  <button type="button" data-bn="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span data-t="nav5">相談</span></button>
+  <button type="button" data-bn="snap" class="snap" aria-label="撮る"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><span data-t="bnSnap">撮る</span></button>
+  <button type="button" data-bn="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span data-t="nav6">買う前</span></button>
+  <button type="button" data-bn="dx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M3 12h18"/></svg><span data-t="nav3">診断</span></button>
+</nav>
 
 <section id="outro" aria-label="さいごに">
   <div class="owrap">
@@ -696,7 +756,7 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
   <div class="omark" aria-hidden="true"><span>CLOSET</span><span>.AI</span></div>
 </section>
 
-<footer><div class="wrap"><span><span data-t="foot"></span><br><span data-t="credit"></span><br><span class="credits" id="credits"></span></span><span><button id="clr" type="button" data-t="clearSample">サンプルを消す</button></span></div></footer>
+<footer><div class="wrap"><span><span data-t="foot"></span><br><span data-t="credit"></span><br><span class="credits" id="credits"></span></span><span><button type="button" data-data data-t="dataBtn">保存・引っ越し</button> · <button id="clr" type="button" data-t="clearSample">サンプルを消す</button></span></div></footer>
 
 <script src="photos.js"></script>
 <script src="app.js"></script>

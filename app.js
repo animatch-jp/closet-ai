@@ -15,6 +15,29 @@ ja: {
   pkTitle: "旅行の荷物リスト", pkSub: "行き先の天気予報に合わせて、少ない服で毎日のコーデを組み、持ち物リストにします。", pkCity: "行き先", pkDate: "出発日", pkDays: "日数", pkOcc: "旅の目的", pkGo: "荷物リストを作る", pkNeed: "行き先を入れてください", pkFar: "天気予報は16日先までなので、近くなったらもう一度作ってください", pkPast: "出発日が過ぎています", pkSub2: "同じボトムスや靴を何度も使って、荷物を少なくしました。", pkReady: "準備OK", pkClothes: "服", pkOther: "そのほか",
   rTotal: "相性", rPts: "点", rColor: "色", rScene: "場面", rTemp: "気温",
   chFollow: ["もっと明るく", "もっときれいめに", "もっとカジュアルに", "ジャケットなしで", "もっと暖かく", "別の案"],
+  close: "閉じる", dataBtn: "保存・引っ越し", bnSnap: "撮る",
+  bkTag: "データを守る", bkT: "保存と引っ越し", bkP: "服のデータは、このブラウザの中だけに保存されています。スマホを変えたり、ブラウザの履歴を消したりすると消えてしまうので、ときどきファイルに保存しておきましょう。",
+  bkLast: "最後に保存", bkNever: "まだ保存していません", bkNow: "いまのデータ", bkUse: "保存場所の使用量",
+  bkSave: "ファイルに保存", bkLoad: "ファイルから読みこむ", bkMoveT: "新しいスマホへ引っ越すとき",
+  bkMove1: "前のスマホで「ファイルに保存」を押す", bkMove2: "できたファイルを、LINEのKeepメモやメールで新しいスマホへ送る", bkMove3: "新しいスマホでこのサイトを開き、「ファイルから読みこむ」を押す",
+  bkAppOk: "ホーム画面から使っているので、7日で消える心配はありません。それでも、ときどき保存しておくと安心です。",
+  bkWarnT: "消えないようにするには", bkWarnIOS: "iPhoneのSafariでは、7日間このサイトを開かないとデータが消えることがあります。ホーム画面に追加して使うと、この心配がなくなります。", bkWarn: "ホーム画面に追加して使うと、データが消えにくくなります。",
+  bkDone: "保存しました。ファイルは大切にとっておいてください。", bkLoaded: "読みこみました。服が{n}点ふえました。", bkBad: "このファイルは読みこめませんでした。CLOSET.AIで保存したファイルを選んでください。",
+  nuP: "服を{n}点入れました。消えないように、ファイルに保存しておきましょう。", nuBtn: "保存する",
+  inBtn: "ホーム画面に追加", inTag: "アプリのように使う", inT: "ホーム画面に追加しよう", inP: "アプリのように1回のタップで開けて、服のデータも消えにくくなります。お金はかかりません。",
+  inI1: "画面の下（または上）にある共有ボタンを押す", inI2: "下にスクロールして「ホーム画面に追加」を選ぶ", inI3: "右上の「追加」を押す",
+  inA1: "右上の「︙」メニューを押す", inA2: "「ホーム画面に追加」か「アプリをインストール」を選ぶ", inA3: "「インストール」または「追加」を押す",
+  inD1: "アドレスバーの右にある、インストールのマークを押す", inD2: "「インストール」を押す", inD3: "デスクトップやアプリ一覧から開けるようになります",
+  inWhy: "iPhoneのSafariは、7日間開かないサイトのデータを消すことがあります。ホーム画面のアプリは、そのしくみの外で動きます。", inDid: "追加できた", inThanks: "ありがとうございます！次からはホーム画面のアイコンから開いてください。", inDone: "ホーム画面に追加されました。", inAlready: "もうホーム画面から使っています。",
+  s6: "ホーム画面に追加",
+  stkDays: "日連続", stkKeep: "今日も着たら記録しよう", wornStreak: "記録しました。{n}日連続です！",
+  lockOn: "この服を固定しました。次のコーデにも必ず入ります。", lockOff: "固定をやめました。", lockFail: "固定した服では組めなかったので、固定なしで選びました。", lockOnA: "この服を固定する", lockOffA: "固定をやめる",
+  dailyMsg: "おはようございます。今日の天気に合わせて、1着選んでおきました。", dailyTag: "今日の1着",
+  jumpNew: "今すぐ試す", jumpBack: "今日のコーデへ", trendT: "今季っぽい",
+  frBtn: "友だちと比べる", frCopied: "リンクをコピーしました。LINEなどにはりつけて送ってください。", frTag: "友だちの結果", frT: "友だちから診断が届きました",
+  frThem: "友だち", frYou: "あなた", frSame: "おなじタイプです！似合う色がそろっているので、おそろいコーデもまとまりやすいです。", frDiff: "ちがうタイプです。おたがいの得意な色を交換すると、新しい発見があるかも。",
+  frBoth: "ふたりとも似合う色：", frBothP: "おそろいの色で写真を撮ると、どちらも映えます。", frNone: "共通の色は少なめ。白や黒など、どちらにも合う色でそろえましょう。",
+  frAsk: "あなたはどのタイプ？自撮りで診断して、ふたりの共通の色を見てみましょう。", frAsk2: "友だちが診断しました。あなたも試してみましょう。", frGo: "自分も診断する", frBack: "友だちに送り返す",
   help: "使い方", gw1: "撮る", gw1s: "服を1枚ずつ撮るだけ", gw2: "選ぶ", gw2s: "AIが天気と行き先から", gw3: "着る", gw3s: "記録して着回し上手に",
   gwT: "CLOSET.AIへようこそ", gwP: "手持ちの服から、AIが毎日のコーデを選びます。見本の服が入っているので、まずはさわってみましょう。30秒で案内します。", gwGo: "使い方を見る（30秒）", gwSkip: "自分でさわる",
   g1t: "まずは押してみよう", g1p: "見本の服が入っています。「コーデを生成」を押すと、AIが組み合わせを選びます。",
@@ -64,6 +87,29 @@ en: {
   pkTitle: "Trip packing list", pkSub: "Uses your destination's forecast to plan each day with as few clothes as possible, then turns it into a checklist.", pkCity: "Destination", pkDate: "Leaving", pkDays: "Days", pkOcc: "Trip type", pkGo: "Make my list", pkNeed: "Enter a destination", pkFar: "Forecasts only go 16 days ahead. Try again closer to the trip.", pkPast: "That date has passed", pkSub2: "Bottoms and shoes repeat so your bag stays light.", pkReady: "packed", pkClothes: "Clothes", pkOther: "Everything else",
   rTotal: "Match", rPts: "/100", rColor: "Color", rScene: "Occasion", rTemp: "Weather",
   chFollow: ["Brighter", "Make it smarter", "More casual", "Without the jacket", "Warmer", "Another idea"],
+  close: "Close", dataBtn: "Backup & move", bnSnap: "Snap",
+  bkTag: "Protect your data", bkT: "Backup & moving phones", bkP: "Your closet lives only in this browser. Changing phones or clearing browsing data erases it, so save a backup file now and then.",
+  bkLast: "Last backup", bkNever: "Never", bkNow: "Current data", bkUse: "Storage used",
+  bkSave: "Save to a file", bkLoad: "Load from a file", bkMoveT: "Moving to a new phone",
+  bkMove1: "On the old phone, tap \"Save to a file\"", bkMove2: "Send the file to the new phone by email or a chat app", bkMove3: "Open this site on the new phone and tap \"Load from a file\"",
+  bkAppOk: "You're using the home screen app, so the 7-day wipe doesn't apply. A backup now and then is still smart.",
+  bkWarnT: "Keep it safe", bkWarnIOS: "Safari on iPhone can erase a site's data if you don't open it for 7 days. Adding it to your home screen avoids that.", bkWarn: "Adding it to your home screen makes your data much safer.",
+  bkDone: "Saved. Keep that file somewhere safe.", bkLoaded: "Loaded. {n} pieces added.", bkBad: "That file couldn't be read. Choose a file saved from CLOSET.AI.",
+  nuP: "You've added {n} pieces. Save a backup so they're never lost.", nuBtn: "Save",
+  inBtn: "Add to home screen", inTag: "Use it like an app", inT: "Add to your home screen", inP: "Open it in one tap like an app, and keep your data safer. It's free.",
+  inI1: "Tap the Share button", inI2: "Scroll down and choose \"Add to Home Screen\"", inI3: "Tap \"Add\" in the top right",
+  inA1: "Tap the ⋮ menu in the top right", inA2: "Choose \"Add to Home screen\" or \"Install app\"", inA3: "Tap \"Install\" or \"Add\"",
+  inD1: "Click the install icon at the right of the address bar", inD2: "Click \"Install\"", inD3: "Open it from your desktop or app list",
+  inWhy: "Safari on iPhone can erase data for sites you don't open for 7 days. Home screen apps are outside that rule.", inDid: "I added it", inThanks: "Thanks! Open it from the home screen icon from now on.", inDone: "Added to your home screen.", inAlready: "You're already using the home screen app.",
+  s6: "Add to home screen",
+  stkDays: "-day streak", stkKeep: "Log today to keep it", wornStreak: "Logged. {n}-day streak!",
+  lockOn: "Locked. This piece stays in your next outfits.", lockOff: "Unlocked.", lockFail: "Couldn't build a look with the locked pieces, so I picked freely.", lockOnA: "Lock this piece", lockOffA: "Unlock",
+  dailyMsg: "Good morning. I picked today's outfit for the weather.", dailyTag: "Today's pick",
+  jumpNew: "Try it now", jumpBack: "Today's outfit", trendT: "On trend",
+  frBtn: "Compare with a friend", frCopied: "Link copied. Paste it into a chat to send.", frTag: "A friend's result", frT: "A friend sent you their result",
+  frThem: "Friend", frYou: "You", frSame: "Same type! Your colors line up, so matching outfits come easy.", frDiff: "Different types. Swap each other's best colors for something new.",
+  frBoth: "Colors you both suit: ", frBothP: "Wear these together and you'll both look great in photos.", frNone: "Few shared colors. Match in white or black, which suit you both.",
+  frAsk: "What's yours? Take the selfie test and see your shared colors.", frAsk2: "Your friend took the test. Try it yourself.", frGo: "Take the test", frBack: "Send mine back",
   help: "How to use", gw1: "Snap", gw1s: "Photograph each piece", gw2: "Pick", gw2s: "AI reads weather and plans", gw3: "Wear", gw3s: "Log it, rotate smarter",
   gwT: "Welcome to CLOSET.AI", gwP: "AI picks a daily outfit from clothes you already own. There's a sample closet loaded, so try it first. This takes 30 seconds.", gwGo: "Show me (30 sec)", gwSkip: "I'll explore",
   g1t: "Tap this first", g1p: "A sample closet is loaded. Tap \"Generate outfit\" and the AI picks a combo.",
@@ -227,7 +273,7 @@ function buildLook(o) {
   const items = st.items.filter(i => !i.busy).concat(o.extra || []), ctx = makeCtx(o);
   const prev = o.again && o.prevIds ? o.prevIds.slice().sort().join() : "";
   const res = [];
-  for (const c of combos(items)) { if (prev && c.map(i => i.id).sort().join() === prev) continue; if (o.must && !c.some(i => i.id === o.must)) continue; if (o.exclude && o.exclude.length && c.some(i => o.exclude.includes(i.id))) continue; let sc = scoreCombo(c, ctx); if (o.bias) for (const i of c) sc += o.bias[i.id] || 0; res.push([sc, c]); }
+  for (const c of combos(items)) { if (prev && c.map(i => i.id).sort().join() === prev) continue; if (o.must && !c.some(i => i.id === o.must)) continue; if (o.musts && o.musts.length && !o.musts.every(id => c.some(i => i.id === id))) continue; if (o.exclude && o.exclude.length && c.some(i => o.exclude.includes(i.id))) continue; let sc = scoreCombo(c, ctx); if (o.bias) for (const i of c) sc += o.bias[i.id] || 0; res.push([sc, c]); }
   res.sort((a, b) => b[0] - a[0]);
   const pick = o.again ? res[Math.floor(Math.random() * Math.min(3, res.length))] : res[0];
   return pick ? { c: pick[1], ctx } : null;
@@ -322,27 +368,30 @@ function renderLook(anim) {
   const wx = L.wx ? `<span class="pill wxp">${wxIcon(wxType(L.wx.code))}${t("wx")[wxType(L.wx.code)]}</span>` : "";
   const q = show.buyQ ? encodeURIComponent(show.buyQ) : "";
   const shops = q ? `<div class="shops"><a href="https://www.amazon.${ja() ? "co.jp" : "com"}/s?k=${q}" target="_blank" rel="noopener">Amazon${t("findAt")}</a>${ja() ? `<a href="https://search.rakuten.co.jp/search/mall/${q}/" target="_blank" rel="noopener">楽天${t("findAt")}</a>` : ""}<a href="https://www.pinterest.com/search/pins/?q=${encodeURIComponent((ja() ? "コーデ " : "outfit ") + show.buyQ)}" target="_blank" rel="noopener">${t("inspo")}</a></div>` : "";
-  $("look").innerHTML = `<div class="meta"><span class="pill ${L.sample ? "" : "ai"}">${L.sample ? t("sampleTag") : t("aiTag")}</span>${L.date ? `<span class="pill">${esc(fmtDay(L.date))}</span>` : ""}<span class="pill">${esc(t("occs")[L.occ ?? st.occ])}</span><span class="pill">${esc(L.tp)}°C</span>${wx}<span class="pill">${its.length} ${t("items")}</span></div>
+  $("look").innerHTML = `<div class="meta"><span class="pill ${L.sample ? "" : "ai"}">${L.sample ? t("sampleTag") : L.day === dayStr() && !L.date ? t("dailyTag") : t("aiTag")}</span>${L.date ? `<span class="pill">${esc(fmtDay(L.date))}</span>` : ""}<span class="pill">${esc(t("occs")[L.occ ?? st.occ])}</span><span class="pill">${esc(L.tp)}°C</span>${wx}<span class="pill">${its.length} ${t("items")}</span></div>
   <h2 class="ltitle">${esc(show.title)}</h2><p class="why">${esc(show.why)}</p>
-  <div class="rig" id="rig">${its.map((i, n) => `<div class="card" style="--r:${rot[n % 6]}deg;--z:${z[n % 6]}px;--i:${n}"><div class="ph${phc(i)}">${art(i)}</div><p>${esc(nm(i))}</p><small>${t(i.cat)}</small></div>`).join("")}</div>
-  <div class="notes">${!L.sample && repeatNote(L.ids) ? `<div class="note warn"><b>${t("repeatT")}</b>${esc(repeatNote(L.ids))}</div>` : ""}${show.tip ? `<div class="note"><b>${t("tip")}</b>${esc(show.tip)}</div>` : ""}${show.buy ? `<div class="note"><b>${t("buy")}</b>${esc(show.buy)}${shops}</div>` : ""}</div>`;
+  <div class="rig" id="rig">${its.map((i, n) => { const lk = (st.lock || []).includes(i.id); return `<div class="card${lk ? " locked" : ""}" style="--r:${rot[n % 6]}deg;--z:${z[n % 6]}px;--i:${n}"><div class="ph${phc(i)}">${art(i)}</div><p>${esc(nm(i))}</p><small>${t(i.cat)}</small>${L.sample ? "" : `<button type="button" class="lk" data-lock="${esc(i.id)}" aria-pressed="${lk}" aria-label="${lk ? t("lockOffA") : t("lockOnA")}" title="${lk ? t("lockOffA") : t("lockOnA")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="${lk ? "M8 11V7a4 4 0 0 1 8 0v4" : "M8 11V7a4 4 0 0 1 7.5-2"}"/></svg></button>`}</div>`; }).join("")}</div>
+  <div class="notes">${!L.sample && repeatNote(L.ids) ? `<div class="note warn"><b>${t("repeatT")}</b>${esc(repeatNote(L.ids))}</div>` : ""}${show.tip ? `<div class="note"><b>${t("tip")}</b>${esc(show.tip)}</div>` : ""}${!L.sample && trendNote(L.ids) ? `<div class="note trend"><b>${t("trendT")}</b>${esc(trendNote(L.ids))}</div>` : ""}${show.buy ? `<div class="note"><b>${t("buy")}</b>${esc(show.buy)}${shops}</div>` : ""}</div>`;
   $("share").hidden = false;
   const wd = (st.log || []).find(x => x.d === dayStr());
+  renderStreak();
   $("worn").hidden = !!L.sample; $("worn").classList.toggle("on", !!(wd && setKey(wd.ids) === setKey(L.ids))); $("worn").textContent = $("worn").classList.contains("on") ? t("wornOn") : t("worn");
 }
 const fmtDay = iso => { const d = new Date(iso + "T12:00:00"); return ja() ? `${d.getMonth() + 1}/${d.getDate()}（${t("dows")[d.getDay()]}）` : `${t("dows")[d.getDay()]} ${d.getMonth() + 1}/${d.getDate()}`; };
-function gen(again) {
+function gen(again, quiet) {
   const has = c => st.items.some(i => i.cat === c && !i.busy);
   if (!(has("onepiece") || (has("top") && has("bottom")))) { status(t("need")); return; }
   $("gen").disabled = $("again").disabled = true; status(t("thinking")); $("stage").classList.add("busy");
   setTimeout(() => {
     const tp = +$("temp").value, wx = wxToday && Math.abs(dayTemp(wxToday.max, wxToday.min) - tp) <= 1 ? wxToday : null;
-    const r = buildLook({ occ: st.occ, tp, rain: isRain(wx), mood: $("mood").value, again, prevIds: st.look?.ids, recent: recentFromLog() });
+    const locks = (st.lock || []).filter(id => byId(id) && !byId(id).busy), base = { occ: st.occ, tp, rain: isRain(wx), mood: $("mood").value, again, prevIds: st.look?.ids, recent: recentFromLog() };
+    let r = buildLook({ ...base, musts: locks });
+    if (!r && locks.length) { r = buildLook(base); if (r) setTimeout(() => status(t("lockFail")), 30); }
     $("stage").classList.remove("busy"); $("gen").disabled = $("again").disabled = false;
     if (!r) { status(t("need")); return; }
-    st.look = { ids: r.c.map(i => i.id), occ: st.occ, tp, wx: wx ? { code: wx.code } : null, rain: !!r.ctx.rain, ...explain(r.c, r.ctx) };
-    save(); renderLook(true); status("");
-    if (innerWidth < 880) $("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+    st.look = { ids: r.c.map(i => i.id), occ: st.occ, tp, wx: wx ? { code: wx.code } : null, rain: !!r.ctx.rain, day: dayStr(), ...explain(r.c, r.ctx) };
+    save(); renderLook(true); status(quiet ? t("dailyMsg") : "");
+    if (!quiet && innerWidth < 880) $("stage").scrollIntoView({ behavior: "smooth", block: "start" });
   }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 50 : 900);
 }
 
@@ -514,7 +563,7 @@ function renderPC(anim) {
   <p class="note"><b>${J ? "苦手な色" : "Go easy on"}</b>${J ? S.hardJ : S.hardE}</p><p class="note"><b>${J ? "コツ" : "Tip"}</b>${J ? S.tipJ : S.tipE}</p>
   ${low ? `<p class="pcnote">${J ? "結果がはっきりしませんでした。明るい場所で、自撮りでもう一度試すと正確になります。" : "The result was borderline. Try again with a selfie in daylight for a clearer answer."}</p>` : ""}
   <p class="pcnote">${J ? "これからのコーデ選びでは、顔に近い服に似合う色を少し優先します。" : "From now on, outfit picks slightly favor your colors near your face."}</p>
-  <div class="row sharerow"><button class="btn go" type="button" data-share="pc" data-k="img">${t("saveImg")}</button><button class="btn" type="button" data-share="pc" data-k="x">${t("shareX")}</button><button class="btn" type="button" data-share="pc" data-k="line">LINE</button><button class="btn" type="button" data-pcx="redo">${J ? "もう一度" : "Retake"}</button></div>`;
+  <div class="row sharerow"><button class="btn go" type="button" data-share="pc" data-k="img">${t("saveImg")}</button><button class="btn" type="button" data-share="pc" data-k="x">${t("shareX")}</button><button class="btn" type="button" data-share="pc" data-k="line">LINE</button><button class="btn" type="button" data-pcx="friend">${t("frBtn")}</button><button class="btn" type="button" data-pcx="redo">${J ? "もう一度" : "Retake"}</button></div>`;
 }
 
 /* ---------- シェア画像（1080×1920） ---------- */
@@ -840,7 +889,7 @@ const daysAgo = iso => Math.round((new Date(dayStr() + "T12:00:00") - new Date(i
 const setKey = ids => ids.map(byId).filter(i => i && i.cat !== "acc").map(i => i.id).sort().join();
 function markWorn(ids) {
   const d = dayStr(); st.log = (st.log || []).filter(x => x.d !== d).concat({ d, ids: ids.filter(byId) }).slice(-180);
-  save(); status(t("wornDone")); renderLog(); renderLook(false);
+  save(); const s = streak(); status(s.n > 1 ? t("wornStreak").replace("{n}", s.n) : t("wornDone")); renderLog(); renderLook(false);
 }
 function recentFromLog() {
   const r = {}; (st.log || []).forEach(x => { const a = daysAgo(x.d); if (a >= 1 && a <= 3) x.ids.forEach(id => { r[id] = (r[id] || 0) + 2.4 / a; }); });
@@ -1076,6 +1125,7 @@ function intentOf(q) {
   if (/似合う色|パーソナルカラー|イエベ|ブルベ|personal colou?r|colou?rs suit me/i.test(q)) return "pc";
   if (/着てない|着ていない|眠って|出番がない|最近着て|しばらく着|haven't worn|not worn|unworn/i.test(q)) return "sleep";
   if (lastQ && /(これ|それ|今日).*(着た|着ました|着ていく|着て行く)|wore (it|this)|wearing (it|this)/i.test(q)) return "worn";
+  if (/トレンド|流行|はやり|今っぽ|今年っぽ|旬の|trend|in style|in fashion/i.test(q)) return "trend";
   if (tipOf(q)) return "tip";
   if (/何色|色.*合う|合う色|colou?r.*(go|match)|goes with.*colou?r/i.test(q) && COLKW.some(([, re]) => re.test(q)) && !Object.keys(KW).some(k => KW[k].test(q))) return "color";
   if (/何がある|何枚|何着(?!る|て|よう|れ|たら|ていく|ていこう)|何点|持ってる服|持っている服|クローゼットの中|一覧|what do i (have|own)|how many/i.test(q)) return "inv";
@@ -1125,8 +1175,9 @@ function ruleAnswer(q, intent) {
   if (intent === "look") return lookAnswer(lookReq(q), "look");
   if (intent === "again") return lookAnswer({ ...lastQ.r, again: true }, "again");
   if (intent === "refine") { const { r, did } = refineReq(q); return lookAnswer(r, "refine", did); }
+  if (intent === "trend") return trendAnswer();
   if (intent === "tip") return { ...tipOf(q), acts: [] };
-  if (intent === "worn") { markWorn(lastQ.ids); return { text: J ? "記録しました！「診断」のページで、よく着る服と、しばらく着ていない服が見られます。" : "Logged! The Style type page shows your most-worn and sleeping pieces.", acts: ["dx"] }; }
+  if (intent === "worn") { markWorn(lastQ.ids); const sk = streak().n; return { text: (sk > 1 ? (J ? `${sk}日連続です！ ` : `${sk}-day streak! `) : "") + (J ? "記録しました！「診断」のページで、よく着る服と、しばらく着ていない服が見られます。" : "Logged! The Style type page shows your most-worn and sleeping pieces."), acts: ["dx"] }; }
   if (intent === "sleep") {
     const log = st.log || [], last = {}; log.forEach(x => x.ids.forEach(id => { if (!last[id] || x.d > last[id]) last[id] = x.d; }));
     const items = st.items.filter(i => !i.busy && i.cat !== "acc" && i.cat !== "shoes");
@@ -1354,7 +1405,8 @@ function starterState() {
     ["s2", own >= 3, () => $("file").click(), `${Math.min(own, 3)}/3`],
     ["s3", (st.chat || []).some(m => m.role === "me"), () => { setTab("chat"); $("chin").focus({ preventScroll: true }); $("tab-chat").scrollIntoView({ block: "start" }); }],
     ["s4", (st.log || []).length > 0, () => { setTab("today"); $("stage").scrollIntoView({ block: "center" }); }],
-    ["s5", !!st.pc, () => { setTab("dx"); setTimeout(() => $("pcout").scrollIntoView({ block: "start" }), 30); }]
+    ["s5", !!st.pc, () => { setTab("dx"); setTimeout(() => $("pcout").scrollIntoView({ block: "start" }), 30); }],
+    ["s6", isApp() || !!st.installed, installApp]
   ];
 }
 let starterWas = null;
@@ -1377,6 +1429,178 @@ $("starter")?.addEventListener("click", e => {
   const S = starterState()[+b.dataset.st]; if (!S[1]) S[2]();
 });
 
+/* ---------- データの保存と引っ越し ---------- */
+const ownCount = () => st.items.filter(i => !i.sample && !i.busy).length;
+const isApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isAndroid = () => /Android/i.test(navigator.userAgent);
+function usedPct() { try { return Math.min(100, Math.round((localStorage.getItem("closet.v5") || "").length * 2 / (5 * 1024 * 1024) * 100)); } catch (e) { return 0; } }
+function sheet(html, id = "dsheet") {
+  const w = gel(id); w.className = "gsheet"; w.hidden = false;
+  w.innerHTML = `<div class="gcard glass" role="dialog" aria-modal="true">${html}</div>`;
+  w.onclick = e => { if (e.target === w || e.target.closest("[data-close]")) w.hidden = true; };
+  setTimeout(() => w.querySelector("button")?.focus(), 30);
+  return w;
+}
+function openData() {
+  const J = ja(), pct = usedPct(), last = st.backupAt ? fmtDay(st.backupAt) : null;
+  sheet(`<span class="pill ai">${t("bkTag")}</span><h2>${t("bkT")}</h2><p>${t("bkP")}</p>
+  <div class="bkstat"><div><small>${t("bkLast")}</small><b>${last ? esc(last) : t("bkNever")}</b></div><div><small>${t("bkNow")}</small><b>${ownCount()}${t("byPcs")} · ${(st.log || []).length}${J ? "日" : "d"}</b></div><div><small>${t("bkUse")}</small><b>${pct}%</b><span class="usebar"><i style="width:${Math.max(2, pct)}%"></i></span></div></div>
+  <div class="row"><button class="btn go" type="button" id="bksave">${t("bkSave")}</button><button class="btn" type="button" id="bkload">${t("bkLoad")}</button></div>
+  <div class="bkhow"><b>${t("bkMoveT")}</b><ol><li>${t("bkMove1")}</li><li>${t("bkMove2")}</li><li>${t("bkMove3")}</li></ol></div>
+  ${isApp() ? `<p class="gsmall">${t("bkAppOk")}</p>` : `<div class="bkwarn"><b>${t("bkWarnT")}</b><p>${isIOS() ? t("bkWarnIOS") : t("bkWarn")}</p><button class="btn sm" type="button" id="bkinst">${t("inBtn")}</button></div>`}
+  <div class="row"><button class="btn" type="button" data-close>${t("close")}</button></div>`);
+  $("bksave").onclick = backupSave; $("bkload").onclick = () => $("bkfile").click();
+  if ($("bkinst")) $("bkinst").onclick = installApp;
+}
+async function backupSave() {
+  const { tab, ...rest } = st, name = `closet-ai-${dayStr()}.json`;
+  const blob = new Blob([JSON.stringify({ app: "closet.ai", v: 5, at: new Date().toISOString(), data: rest })], { type: "application/json" });
+  const done = () => { st.backupAt = dayStr(); st.backupN = ownCount(); save(); status(t("bkDone")); if ($("dsheet") && !$("dsheet").hidden) openData(); renderNudge(); };
+  try {
+    const file = new File([blob], name, { type: "application/json" });
+    if ((isIOS() || isAndroid()) && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "CLOSET.AI" }); done(); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000); done();
+}
+async function backupLoad(file) {
+  if (!file) return;
+  try {
+    const j = JSON.parse(await file.text()), d = j && (j.data || j);
+    if (!d || !Array.isArray(d.items)) throw new Error("bad");
+    const have = new Set(st.items.map(i => i.id)), add = d.items.filter(i => i && i.id && i.kind && KINDS[i.kind] && !have.has(i.id) && !i.busy && !i.sample);
+    if (add.length && !ownCount()) st.items = st.items.filter(i => !i.sample);
+    st.items = st.items.concat(add.map(i => ({ ...i, cat: KINDS[i.kind][0] })));
+    const logs = new Map((st.log || []).map(x => [x.d, x])); (d.log || []).forEach(x => { if (x && x.d && Array.isArray(x.ids) && !logs.has(x.d)) logs.set(x.d, x); });
+    st.log = [...logs.values()].sort((a, b) => a.d < b.d ? -1 : 1).slice(-180);
+    for (const k of ["pc", "pcConf", "loc", "wish", "guided", "occ"]) if (st[k] == null && d[k] != null) st[k] = d[k];
+    st.backupAt = dayStr(); st.backupN = ownCount(); save(); all(); askPersist();
+    setTimeout(() => status(t("bkLoaded").replace("{n}", add.length)), 600);
+    if ($("dsheet") && !$("dsheet").hidden) openData();
+  } catch (e) { status(t("bkBad")); }
+}
+async function askPersist() { try { if (ownCount() && navigator.storage && navigator.storage.persist && !(await navigator.storage.persisted())) await navigator.storage.persist(); } catch (e) {} }
+function renderNudge() {
+  const box = $("nudge"); if (!box) return;
+  const n = ownCount(), stale = !st.backupAt || (daysAgo(st.backupAt) >= 14 && n > (st.backupN || 0));
+  const show = n >= 3 && stale && st.nudgeOff !== dayStr();
+  box.hidden = !show; if (!show) return;
+  box.innerHTML = `<span class="nico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg></span><p>${t("nuP").replace("{n}", n)}</p><button class="btn sm go" type="button" data-nu="save">${t("nuBtn")}</button><button class="x" type="button" data-nu="off" aria-label="${t("close")}">×</button>`;
+}
+
+/* ---------- ホーム画面に追加（アプリのように使う） ---------- */
+let instEvt = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); instEvt = e; });
+addEventListener("appinstalled", () => { st.installed = true; save(); status(t("inDone")); });
+async function installApp() {
+  if (isApp()) { status(t("inAlready")); return; }
+  if (instEvt) { instEvt.prompt(); try { const r = await instEvt.userChoice; if (r.outcome === "accepted") { st.installed = true; save(); } } catch (e) {} instEvt = null; return; }
+  const steps = isIOS() ? ["inI1", "inI2", "inI3"] : isAndroid() ? ["inA1", "inA2", "inA3"] : ["inD1", "inD2", "inD3"];
+  sheet(`<span class="pill ai">${t("inTag")}</span><h2>${t("inT")}</h2><p>${t("inP")}</p>
+  <ol class="insteps">${steps.map((k, n) => `<li><i>${n + 1}</i><span>${t(k)}</span>${n === 0 && isIOS() ? `<svg class="shareic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4"/><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>` : ""}</li>`).join("")}</ol>
+  <p class="gsmall">${t("inWhy")}</p>
+  <div class="row"><button class="btn go" type="button" id="indone">${t("inDid")}</button><button class="btn" type="button" data-close>${t("close")}</button></div>`);
+  $("indone").onclick = () => { st.installed = true; save(); $("dsheet").hidden = true; status(t("inThanks")); };
+}
+if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
+/* ---------- 毎日：連続記録・服の固定・今日の1着 ---------- */
+function streak() {
+  const days = new Set((st.log || []).map(x => x.d)); let n = 0; const d = new Date();
+  if (!days.has(dayStr(d))) d.setDate(d.getDate() - 1);
+  while (days.has(dayStr(d))) { n++; d.setDate(d.getDate() - 1); }
+  return { n, today: days.has(dayStr()) };
+}
+function renderStreak() {
+  const el = $("streak"); if (!el) return; const s = streak();
+  el.hidden = s.n < 1; el.innerHTML = `<b>${s.n}</b>${t("stkDays")}${s.today ? "" : `<small>${t("stkKeep")}</small>`}`;
+}
+function toggleLock(id) {
+  st.lock = (st.lock || []).includes(id) ? st.lock.filter(x => x !== id) : [...(st.lock || []), id].slice(-2);
+  save(); renderLook(false); status(st.lock.includes(id) ? t("lockOn") : t("lockOff"));
+}
+function dailyAuto() {
+  const has = c => st.items.some(i => i.cat === c && !i.busy && !i.sample);
+  if (!st.guided || !(has("onepiece") || (has("top") && has("bottom"))) || (st.look && st.look.day === dayStr())) return;
+  gen(false, true);
+}
+// 最初の画面から、すぐ使い始められるボタン
+function renderJump() {
+  const j = $("jump"); if (!j) return;
+  const back = st.guided && (ownCount() > 0 || (st.look && !st.look.sample));
+  j.querySelector("span").textContent = back ? t("jumpBack") : t("jumpNew");
+}
+{
+  let raf = 0;
+  const upd = () => { raf = 0; const s = $("studio").getBoundingClientRect(), h = innerHeight;
+    $("jump")?.classList.toggle("off", s.top < h * 0.9);
+    $("bnav")?.classList.toggle("on", s.top < h * 0.6 && gi < 0); };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  addEventListener("resize", upd); setTimeout(upd, 50);
+}
+
+/* ---------- 今季のトレンド（2026-27年秋冬：ファッション誌の特集をもとに） ---------- */
+const TRENDS = [
+  { k: ["blazer", "jacket"], ja: "テーラードジャケット", en: "Tailored jacket", pJ: "今季いちばんの主役。「クラシック回帰」の流れで、きちんとしたジャケットをデニムやスニーカーでくずすのが今っぽいです。", pE: "The star of the season. Classic is back: wear a sharp jacket down with denim or sneakers." },
+  { k: ["sweater", "cardigan"], ja: "なつかしいニット", en: "Nostalgic knits", pJ: "ふわっとしたニットや、ワンポイントのあるニットが人気。昔から持っている1枚が、そのまま今っぽく見えます。", pE: "Fluffy and one-point knits are in. An old favorite looks right on trend." },
+  { k: ["trousers", "chinos"], ja: "細めのパンツ", en: "Slimmer trousers", pJ: "長く続いた太いパンツから、すっきりした細めのパンツへ。ジャケットと合わせるとシャープに決まります。", pE: "After years of wide legs, slimmer trousers are back. Sharp with a jacket." },
+  { k: ["coat"], ja: "ダッフルなどクラシックなコート", en: "Classic coats", pJ: "ダッフルコートのような、昔ながらのコートを今の着方で。", pE: "Traditional coats like the duffle, styled the modern way." },
+  { c: ["緑", "茶色", "グレー", "赤", "えんじ"], ja: "今季の色：緑・茶色・グレー・赤", en: "Season colors: green, brown, grey, red", pJ: "グリーンとブラウンは秋冬の注目色。メンズではあざやかな赤も話題です。1点だけ差し色に使うのが簡単です。", pE: "Green and brown lead the season, and bold red stands out in menswear. Use one as an accent." }
+];
+function trendAnswer() {
+  const J = ja(), its = st.items.filter(i => !i.busy);
+  const hits = TRENDS.map(T => ({ T, items: its.filter(i => (T.k && T.k.includes(i.kind)) || (T.c && T.c.includes(near(col(i.color)).ja))) })).filter(x => x.items.length);
+  const lines = TRENDS.slice(0, 5).map(T => `・${J ? T.ja : T.en}`).join("\n");
+  const head = J ? `2026-27年の秋冬は「クラシック」と「エレガンス」への回帰がキーワードです。\n${lines}` : `Fall/Winter 2026-27 is all about a return to classic and elegant.\n${lines}`;
+  if (!hits.length) return { text: head + (J ? "\nあなたのクローゼットには、まだトレンドの服が見つかりませんでした。「買う前チェック」で、トレンドの服が手持ちに合うか調べられます。" : "\nNothing in your closet matches yet. Use Before you buy to see if a trend piece fits your wardrobe."), acts: [] };
+  const best = hits[0], piece = best.items[0];
+  const res = lookAnswer({ ...lookReq(""), must: piece.id }, "look");
+  res.text = `${head}\n\n${J ? `あなたの「${nm(piece)}」が、まさに今季っぽい1枚です。${best.T.pJ}\nこれを主役にしたコーデです。` : `Your ${nm(piece).toLowerCase()} is right on trend. ${best.T.pE}\nHere's a look built around it.`}\n` + res.text.split("\n").slice(1).join("\n");
+  return res;
+}
+function trendNote(ids) {
+  const its = ids.map(byId).filter(Boolean);
+  for (const T of TRENDS) { const i = its.find(x => (T.k && T.k.includes(x.kind)) || (T.c && T.c.includes(near(col(x.color)).ja))); if (i) return (ja() ? `「${nm(i)}」は今季（2026-27秋冬）の注目。${T.pJ}` : `Your ${nm(i).toLowerCase()} is on trend for FW 2026-27. ${T.pE}`); }
+  return "";
+}
+
+/* ---------- 友だちと比べる（結果をリンクで送る） ---------- */
+function friendLink() {
+  const d = diagnose(), p = [];
+  if (st.pc) p.push("pc." + st.pc); if (d) p.push("ty." + d.type);
+  return location.origin + location.pathname + "?f=" + p.join("-");
+}
+async function shareFriend() {
+  const J = ja(), url = friendLink(), S = st.pc && SEASONS[st.pc];
+  const text = J ? `わたしは${S ? `「${S.ja}」` : ""}でした。あなたは？ふたりの共通の色もわかるよ #CLOSETAI` : `I'm ${S ? S.en : "done"}. What about you? See our shared colors #CLOSETAI`;
+  try { if (navigator.share) { await navigator.share({ title: "CLOSET.AI", text, url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); status(t("frCopied")); } catch (e) { open(`https://line.me/R/share?text=${encodeURIComponent(text + " " + url)}`, "_blank", "noopener"); }
+}
+function friendFromURL() {
+  const m = location.search.match(/[?&]f=([a-z0-9.\-]+)/i); if (!m) return null;
+  const f = {}; m[1].split("-").forEach(x => { const [k, v] = x.split("."); if (k === "pc" && SEASONS[v]) f.pc = v; if (k === "ty" && TYPES[+v]) f.ty = +v; });
+  return f.pc || f.ty != null ? f : null;
+}
+function showFriend() {
+  const f = friendFromURL(); if (!f) return;
+  const J = ja(), F = f.pc && SEASONS[f.pc], M = st.pc && SEASONS[st.pc];
+  let body = "";
+  if (F && M) {
+    const both = F.good.filter(c => M.good.includes(c));
+    const same = f.pc === st.pc;
+    body = `<div class="frpair"><div><small>${t("frThem")}</small><b>${J ? F.ja : F.en}</b><span class="frpal">${F.pal.slice(0, 4).map(c => `<i style="background:${c}"></i>`).join("")}</span></div><div><small>${t("frYou")}</small><b>${J ? M.ja : M.en}</b><span class="frpal">${M.pal.slice(0, 4).map(c => `<i style="background:${c}"></i>`).join("")}</span></div></div>
+    <p>${same ? t("frSame") : t("frDiff")}</p>
+    ${both.length ? `<p><b>${t("frBoth")}</b>${both.map(c => J ? c : PAL.find(p => p[0] === c)?.[1] || c).join(J ? "・" : ", ")}<br><small class="gsmall">${t("frBothP")}</small></p>` : `<p class="gsmall">${t("frNone")}</p>`}`;
+  } else if (F) body = `<div class="frpair one"><div><small>${t("frThem")}</small><b>${J ? F.ja : F.en}</b><span class="frpal">${F.pal.slice(0, 4).map(c => `<i style="background:${c}"></i>`).join("")}</span></div></div><p>${t("frAsk")}</p>`;
+  else body = `<p>${t("frAsk2")}</p>`;
+  sheet(`<span class="pill ai">${t("frTag")}</span><h2>${t("frT")}</h2>${body}
+  <div class="row">${!M ? `<button class="btn go" type="button" id="frgo">${t("frGo")}</button>` : `<button class="btn go" type="button" id="frsh">${t("frBack")}</button>`}<button class="btn" type="button" data-close>${t("close")}</button></div>`);
+  if ($("frgo")) $("frgo").onclick = () => { $("dsheet").hidden = true; st.guided = true; save(); setTab("dx"); setTimeout(() => $("pcout").scrollIntoView({ block: "start" }), 50); };
+  if ($("frsh")) $("frsh").onclick = shareFriend;
+  history.replaceState(null, "", location.pathname);
+}
+
 /* ---------- 言葉・タブ ---------- */
 function renderText() {
   document.documentElement.lang = st.lang;
@@ -1390,6 +1614,7 @@ function renderText() {
 }
 function setTab(tab) {
   st.tab = tab;
+  document.querySelectorAll("#bnav [data-bn]").forEach(b => b.setAttribute("aria-current", b.dataset.bn === tab ? "page" : "false"));
   document.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
   ["today", "chat", "buy", "week", "remix", "dx"].forEach(k => { $("tab-" + k).hidden = k !== tab; });
   if (tab === "dx") renderLog(); if (tab === "buy") renderBuy(); if (tab === "week") renderPack();
@@ -1403,7 +1628,7 @@ function fillPk() {
   d.innerHTML = [2, 3, 4, 5, 6, 7].map(k => `<option value="${k}">${J ? `${k}日間（${k - 1}泊）` : `${k} days`}</option>`).join(""); d.value = dv;
   if (!$("pkdate").value) { const x = new Date(); x.setDate(x.getDate() + 1); $("pkdate").value = dayStr(x); }
 }
-function all(anim) { renderPC(); renderStarter(); $("help").setAttribute("aria-label", t("help")); $("help").title = t("help"); renderText(); renderLook(anim); renderWeek(false); renderCloset(); renderWx(); renderCredits(); if (st.tab === "dx") renderDx(false); if (st.tab === "remix") renderLooks(); renderChat(false); renderLLM(); fillPk(); if (buyC && !buyC.busy) buyRun(false); else renderBuy(); renderLog(); renderPack(); document.dispatchEvent(new Event("ca:lang")); }
+function all(anim) { renderPC(); renderStarter(); renderNudge(); renderJump(); renderStreak(); $("help").setAttribute("aria-label", t("help")); $("help").title = t("help"); renderText(); renderLook(anim); renderWeek(false); renderCloset(); renderWx(); renderCredits(); if (st.tab === "dx") renderDx(false); if (st.tab === "remix") renderLooks(); renderChat(false); renderLLM(); fillPk(); if (buyC && !buyC.busy) buyRun(false); else renderBuy(); renderLog(); renderPack(); document.dispatchEvent(new Event("ca:lang")); }
 function relang(l) {
   st.lang = l;
   const re = L => { if (!L || L.sample) return; Object.assign(L, explain(lookItems(L), { tp: L.tp, occ: L.occ, rain: L.rain })); };
@@ -1447,7 +1672,7 @@ $("pcout").addEventListener("click", e => {
   if (b.dataset.pc != null) { if (pc) pcChoose(+b.dataset.pc); return; }
   const k = b.dataset.pcx;
   if (k === "selfie") $("pcself").click(); else if (k === "photo") $("pcfile").click(); else if (k === "quiz") pcStart(null);
-  else if (k === "quit") { pc = null; renderPC(); } else if (k === "redo") { st.pc = null; save(); renderPC(true); }
+  else if (k === "quit") { pc = null; renderPC(); } else if (k === "friend") shareFriend(); else if (k === "redo") { st.pc = null; save(); renderPC(true); }
 });
 ["pcself", "pcfile"].forEach(id => $(id).addEventListener("change", e => { pcUpload(e.target.files[0]); e.target.value = ""; }));
 $("bycam").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) buyUpload(f); });
@@ -1483,7 +1708,16 @@ $("chlog").addEventListener("click", e => {
 });
 document.addEventListener("click", e => { const b = e.target.closest("[data-share]"); if (b) share(b.dataset.share, b.dataset.k); });
 $("help").addEventListener("click", () => { if (gi >= 0) guideEnd(false); guideWelcome(); });
-if (!st.guided && !st.items.some(i => !i.sample) && !/noguide/.test(location.search)) setTimeout(() => { if (!st.guided && gi < 0) guideWelcome(); }, 1400);
+const hasFriend = !!friendFromURL();
+if (hasFriend) setTimeout(showFriend, 600);
+else if (!st.guided && !st.items.some(i => !i.sample) && !/noguide/.test(location.search)) setTimeout(() => { if (!st.guided && gi < 0) guideWelcome(); }, 1400);
+document.querySelectorAll("[data-data]").forEach(b => b.addEventListener("click", openData));
+$("bkfile").addEventListener("change", e => { backupLoad(e.target.files[0]); e.target.value = ""; });
+$("nudge").addEventListener("click", e => { const b = e.target.closest("[data-nu]"); if (!b) return; if (b.dataset.nu === "save") backupSave(); else { st.nudgeOff = dayStr(); save(); renderNudge(); } });
+$("look").addEventListener("click", e => { const b = e.target.closest("[data-lock]"); if (b) { e.stopPropagation(); toggleLock(b.dataset.lock); } });
+$("bnav").addEventListener("click", e => { const b = e.target.closest("[data-bn]"); if (!b) return; const k = b.dataset.bn; if (k === "snap") { $("fcam").click(); return; } setTab(k); save(); $("studio").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); });
+$("jump").addEventListener("click", e => { e.preventDefault(); setTab("today"); save(); $("studio").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); if (!st.guided && gi < 0 && !/noguide/.test(location.search)) setTimeout(guideWelcome, still ? 50 : 700); });
+askPersist(); setTimeout(dailyAuto, st.loc ? 2500 : 900);
 document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const tab = a.dataset.go; if (tab) setTab(tab); $("studio").scrollIntoView({ behavior: "smooth" }); }));
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("stage").addEventListener("pointermove", e => { if (still || e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5, g = $("rig"); if (g) { g.style.setProperty("--ry", (x * 14).toFixed(2) + "deg"); g.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg"); } });
