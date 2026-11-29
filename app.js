@@ -15,6 +15,19 @@ ja: {
   pkTitle: "旅行の荷物リスト", pkSub: "行き先の天気予報に合わせて、少ない服で毎日のコーデを組み、持ち物リストにします。", pkCity: "行き先", pkDate: "出発日", pkDays: "日数", pkOcc: "旅の目的", pkGo: "荷物リストを作る", pkNeed: "行き先を入れてください", pkFar: "天気予報は16日先までなので、近くなったらもう一度作ってください", pkPast: "出発日が過ぎています", pkSub2: "同じボトムスや靴を何度も使って、荷物を少なくしました。", pkReady: "準備OK", pkClothes: "服", pkOther: "そのほか",
   rTotal: "相性", rPts: "点", rColor: "色", rScene: "場面", rTemp: "気温",
   chFollow: ["もっと明るく", "もっときれいめに", "もっとカジュアルに", "ジャケットなしで", "もっと暖かく", "別の案"],
+  pfTag: "あなたに合わせる", pfT: "好みを教えてください", pfP: "答えるほど、あなたに合ったコーデを選べるようになります。全部あとから変えられます。この内容はこのスマホの中だけに保存されます。",
+  pfName: "呼び名（なくてもOK）", pfNamePh: "例：ゆう", pfWear: "ふだん着る服", pfWm: "メンズ", pfWw: "レディース", pfWa: "どちらも",
+  pfStyle: "好きな雰囲気", pfMulti: "いくつでも選べます", pfOcc: "いちばん多い予定", pfTemp: "暑さ・寒さ", pfCold: "寒がり", pfNorm: "ふつう", pfHot: "暑がり",
+  pfAvoid: "あまり着たくない色", pfSave: "この内容で決める", pfDone: "{n}に合わせて選ぶようにしました。", pfOpen: "好みを設定", pfEdit: "好みを変える",
+  s0: "好みを設定する",
+  ovT: "あなたのクローゼット", ovOwn: "自分の服 {n}点", ovNone: "まだ自分の服がありません。", ovSamp: "（見本 {n}点も入っています）", ovAll: "全部の服", ovCombos: "組めるコーデ", ovUsed: "着たことがある服",
+  ovColT: "持っている服の色", famN: { m: "白・黒・グレーが中心", n: "ネイビー系が中心", e: "ベージュ・茶色系が中心", c: "色のある服が中心" },
+  ovMiss: "{x}がまだありません。入れると、組めるコーデが一気にふえます。", ovNext: "次に「{x}」を足すと、コーデが{n}通りふえます。",
+  fMine: "自分の服", tWorn: "{n}回着た", tNever: "まだ着ていない", cNone: "見つかりませんでした。", csearchPh: "服をさがす（例：白、シャツ）",
+  soNew: "新しい順", soWorn: "よく着る順", soSleep: "着ていない順", soColor: "色の順", soKind: "種類の順",
+  itSample: "見本", itMine: "自分の服", itWorn: "着た回数", itLast: "最後に着た日", itCombos: "組めるコーデ", itPairs: "よく合う服",
+  itLook: "この服でコーデを作る", itEdit: "名前・種類・色を直す", itSave: "直す", itSaved: "直しました。",
+  itPcGood: "パーソナルカラーで、あなたに似合う色の服です。顔の近くに着ると映えます。", itPcHard: "パーソナルカラーでは少し苦手な色です。顔から離して、ボトムスに近い位置で使うのがおすすめです。",
   close: "閉じる", dataBtn: "保存・引っ越し", bnSnap: "撮る",
   bkTag: "データを守る", bkT: "保存と引っ越し", bkP: "服のデータは、このブラウザの中だけに保存されています。スマホを変えたり、ブラウザの履歴を消したりすると消えてしまうので、ときどきファイルに保存しておきましょう。",
   bkLast: "最後に保存", bkNever: "まだ保存していません", bkNow: "いまのデータ", bkUse: "保存場所の使用量",
@@ -87,6 +100,19 @@ en: {
   pkTitle: "Trip packing list", pkSub: "Uses your destination's forecast to plan each day with as few clothes as possible, then turns it into a checklist.", pkCity: "Destination", pkDate: "Leaving", pkDays: "Days", pkOcc: "Trip type", pkGo: "Make my list", pkNeed: "Enter a destination", pkFar: "Forecasts only go 16 days ahead. Try again closer to the trip.", pkPast: "That date has passed", pkSub2: "Bottoms and shoes repeat so your bag stays light.", pkReady: "packed", pkClothes: "Clothes", pkOther: "Everything else",
   rTotal: "Match", rPts: "/100", rColor: "Color", rScene: "Occasion", rTemp: "Weather",
   chFollow: ["Brighter", "Make it smarter", "More casual", "Without the jacket", "Warmer", "Another idea"],
+  pfTag: "Make it yours", pfT: "Tell us your taste", pfP: "The more you answer, the better the picks fit you. Change anything later. This stays on this device.",
+  pfName: "Nickname (optional)", pfNamePh: "e.g. Yu", pfWear: "What you usually wear", pfWm: "Menswear", pfWw: "Womenswear", pfWa: "Both",
+  pfStyle: "Styles you like", pfMulti: "Pick as many as you like", pfOcc: "Your most common plan", pfTemp: "Heat and cold", pfCold: "I get cold", pfNorm: "Normal", pfHot: "I get hot",
+  pfAvoid: "Colors you'd rather not wear", pfSave: "Save", pfDone: "Picks are now tuned to {n}.", pfOpen: "Set preferences", pfEdit: "Edit preferences",
+  s0: "Set your preferences",
+  ovT: "Your closet", ovOwn: "{n} of your own pieces", ovNone: "No pieces of your own yet.", ovSamp: "(plus {n} sample pieces)", ovAll: "All pieces", ovCombos: "Outfits", ovUsed: "Worn at least once",
+  ovColT: "Your color mix", famN: { m: "mostly white, black and grey", n: "mostly navy tones", e: "mostly beige and brown", c: "mostly colorful" },
+  ovMiss: "No {x} yet. Adding them unlocks a lot more outfits.", ovNext: "Adding {x} next unlocks {n} more outfits.",
+  fMine: "Mine", tWorn: "Worn {n}×", tNever: "Not worn yet", cNone: "Nothing found.", csearchPh: "Search (e.g. white, shirt)",
+  soNew: "Newest", soWorn: "Most worn", soSleep: "Least recently worn", soColor: "By color", soKind: "By type",
+  itSample: "Sample", itMine: "Mine", itWorn: "Times worn", itLast: "Last worn", itCombos: "Outfits", itPairs: "Goes well with",
+  itLook: "Build a look with this", itEdit: "Fix name, type or color", itSave: "Save", itSaved: "Updated.",
+  itPcGood: "This is one of your personal colors. Wear it near your face.", itPcHard: "A less flattering color for you. Keep it away from your face, like on the bottom.",
   close: "Close", dataBtn: "Backup & move", bnSnap: "Snap",
   bkTag: "Protect your data", bkT: "Backup & moving phones", bkP: "Your closet lives only in this browser. Changing phones or clearing browsing data erases it, so save a backup file now and then.",
   bkLast: "Last backup", bkNever: "Never", bkNow: "Current data", bkUse: "Storage used",
@@ -243,6 +269,7 @@ function scoreCombo(c, ctx) {
     if (ctx.rain && a.k.cat === "shoes") s += k === "boots" ? 1.4 : (k === "sneakers" && a.h.l > 0.75) ? -1.2 : k === "sandals" ? -2 : 0;
     if (ctx.recent && ctx.recent[a.i.id]) s -= ctx.recent[a.i.id] * (a.k.cat === "shoes" || a.k.cat === "acc" ? 0.3 : 1);
   }
+  s += profScore(A);
   if (st.pc && SEASONS[st.pc]) for (const a of A) if (["top", "outer", "onepiece"].includes(a.k.cat)) { if (SEASONS[st.pc].good.includes(a.c.ja)) s += 0.5; else if (SEASONS[st.pc].hard.includes(a.c.ja)) s -= 0.6; }
   const accs = A.filter(a => !a.c.n), hues = accs.map(a => a.h.h);
   if (accs.length === 0) s += ctx.m.calm ? 1.4 : 0.6;
@@ -267,7 +294,7 @@ function combos(items) {
 }
 function makeCtx(o) {
   const m = moodOf(o.mood);
-  return { m, tp: o.tp, rain: !!o.rain, occ: o.occ, target: OCC_F[o.occ] + (m.smart ? 0.8 : 0) - (m.casual ? 0.8 : 0), need: needWarm(o.tp) + (m.warm ? 1.5 : 0), jitter: o.again ? 1.8 : 0.25, recent: o.recent || null };
+  return profCtx({ m, tp: o.tp, rain: !!o.rain, occ: o.occ, target: OCC_F[o.occ] + (m.smart ? 0.8 : 0) - (m.casual ? 0.8 : 0), need: needWarm(o.tp) + (m.warm ? 1.5 : 0), jitter: o.again ? 1.8 : 0.25, recent: o.recent || null });
 }
 function buildLook(o) {
   const items = st.items.filter(i => !i.busy).concat(o.extra || []), ctx = makeCtx(o);
@@ -390,7 +417,7 @@ function gen(again, quiet) {
     $("stage").classList.remove("busy"); $("gen").disabled = $("again").disabled = false;
     if (!r) { status(t("need")); return; }
     st.look = { ids: r.c.map(i => i.id), occ: st.occ, tp, wx: wx ? { code: wx.code } : null, rain: !!r.ctx.rain, day: dayStr(), ...explain(r.c, r.ctx) };
-    save(); renderLook(true); status(quiet ? t("dailyMsg") : "");
+    save(); renderLook(true); status(quiet ? (prof().name ? (ja() ? t("dailyMsg").replace("おはようございます。", `おはようございます、${prof().name}さん。`) : t("dailyMsg").replace("Good morning.", `Good morning, ${prof().name}.`)) : t("dailyMsg")) : "");
     if (!quiet && innerWidth < 880) $("stage").scrollIntoView({ behavior: "smooth", block: "start" });
   }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 50 : 900);
 }
@@ -448,6 +475,8 @@ function diagnose() {
   const CAND = [["tshirt", "#f2f2f0", "白のTシャツ", "White T-shirt", "白 Tシャツ"], ["trousers", "#18181a", "黒のスラックス", "Black trousers", "黒 スラックス"], ["cardigan", "#1f2a4a", "ネイビーのカーディガン", "Navy cardigan", "ネイビー カーディガン"], ["sneakers", "#f2f2f0", "白のスニーカー", "White sneakers", "白 スニーカー"], ["jeans", "#34477c", "デニム", "Jeans", "デニム"], ["sweater", "#8c8c8e", "グレーのニット", "Grey sweater", "グレー ニット"], ["skirt", "#d2bc94", "ベージュのスカート", "Beige skirt", "ベージュ スカート"]];
   let add = null;
   for (const [kind, color, nj, ne, q] of CAND) {
+    if (prof().wear === "m" && (["skirt", "blouse", "dress"].includes(kind) || KINDS[kind][0] === "onepiece")) continue;
+    if (prof().avoid && prof().avoid.includes(near(color).ja)) continue;
     if (allI.some(i => i.kind === kind && near(col(i.color)).ja === near(color).ja)) continue;
     const extra = { id: "tmp_" + kind, kind, cat: KINDS[kind][0], color };
     const r = good([...allI, extra]).ok - base.ok;
@@ -683,12 +712,22 @@ async function share(what, how) {
 
 /* ---------- クローゼット ---------- */
 function renderCloset() {
-  const f = st.filter, list = st.items.filter(i => f === "all" || i.cat === f);
+  const f = st.filter, q = (st.csearch || "").trim().toLowerCase(), W = wearInfo();
+  let list = st.items.filter(i => (f === "all" || i.cat === f || (f === "mine" && !i.sample)) && (!q || nm(i).toLowerCase().includes(q) || t(i.cat).toLowerCase().includes(q) || near(col(i.color)).ja.includes(q) || near(col(i.color)).en.toLowerCase().includes(q)));
+  const so = st.csort || "new";
+  if (so === "worn") list = list.slice().sort((a, b) => (W.cnt[b.id] || 0) - (W.cnt[a.id] || 0));
+  else if (so === "sleep") list = list.slice().sort((a, b) => (W.last[a.id] || "0") < (W.last[b.id] || "0") ? -1 : 1);
+  else if (so === "color") list = list.slice().sort((a, b) => hsl(col(a.color)).h - hsl(col(b.color)).h);
+  else if (so === "kind") list = list.slice().sort((a, b) => ORDER[a.cat] - ORDER[b.cat]);
+  else list = list.slice().reverse();
+  const own = st.items.filter(i => !i.sample).length;
   $("cnt").textContent = `${st.items.length} ${t("items")}`;
-  $("flt").innerHTML = ["all", ...CATS].map(c => `<button type="button" class="chip" data-f="${c}" aria-pressed="${c === f}">${t(c)}</button>`).join("");
+  $("flt").innerHTML = ["all", ...(own && st.items.some(i => i.sample) ? ["mine"] : []), ...(CATS.includes(f) ? [f] : [])].map(c => `<button type="button" class="chip" data-f="${c}" aria-pressed="${c === f}">${c === "mine" ? t("fMine") : t(c)}${CATS.includes(c) ? " ×" : ""}</button>`).join("");
   $("rack").innerHTML = `<label class="addtile" for="file"><svg viewBox="0 0 40 40" fill="none" stroke="url(#hg)" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="10" width="30" height="22" rx="6"/><circle cx="20" cy="21" r="6"/><path d="M14 10l2-4h8l2 4"/></svg>${t("addPhoto")}<small>${t("addHint")}</small></label><label class="addtile" for="fcam"><svg viewBox="0 0 40 40" fill="none" stroke="url(#hg)" stroke-width="2.4" stroke-linecap="round"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="5"/></svg>${t("camTile")}<small>${t("camHint")}</small></label><button type="button" class="addtile" id="addText"><svg viewBox="0 0 40 40" fill="none" stroke="url(#hg)" stroke-width="2.4" stroke-linecap="round"><path d="M20 9v22M9 20h22"/></svg>${t("addText")}</button>` +
-    list.map(i => `<div class="tile${i.busy ? " busy" : ""}"><div class="ph${phc(i)}">${art(i)}</div><div class="nm">${esc(i.busy ? t("tagging") : nm(i))}</div><div class="ct"><i style="background:${col(i.color)}"></i>${t(i.cat)}</div>${i.busy ? "" : `<button class="x" type="button" data-del="${esc(i.id)}" aria-label="${t("del")}">×</button>`}</div>`).join("");
+    list.map(i => { const w = W.cnt[i.id] || 0, la = W.last[i.id]; return `<div class="tile${i.busy ? " busy" : ""}${i.sample ? " samp" : ""}${(st.lock || []).includes(i.id) ? " locked" : ""}">${i.busy ? "" : `<button type="button" class="tilebtn" data-item="${esc(i.id)}" aria-label="${esc(nm(i))}"></button>`}<div class="ph${phc(i)}">${art(i)}</div>${i.sample ? `<span class="sbadge">${t("itSample")}</span>` : ""}<div class="nm">${esc(i.busy ? t("tagging") : nm(i))}</div><div class="ct"><i style="background:${col(i.color)}"></i>${t(i.cat)}</div>${i.busy || i.sample ? "" : `<div class="wr">${w ? `${t("tWorn").replace("{n}", w)}${la ? ` · ${daysAgo(la) === 0 ? (ja() ? "今日" : "today") : daysAgo(la) + (ja() ? "日前" : "d ago")}` : ""}` : t("tNever")}</div>`}${i.busy ? "" : `<button class="x" type="button" data-del="${esc(i.id)}" aria-label="${t("del")}">×</button>`}</div>`; }).join("") +
+    (q && !list.length ? `<p class="cempty">${t("cNone")}</p>` : "");
   $("clr").hidden = !st.items.some(i => i.sample);
+  renderOverview();
 }
 async function loadAI() {
   if (clf) return clf; if (clfLoading) return clfLoading;
@@ -1140,7 +1179,8 @@ function intentOf(q) {
 }
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const dayWord = r => r.day == null || r.day === 0 ? (ja() ? "今日" : "today") : r.day === 1 ? (ja() ? "明日" : "tomorrow") : r.d ? fmtDay(r.d.date) : "";
-function helloText() {
+function helloText() { const p = prof(), h = helloText0(); if (!p.name) return h; return ja() ? h.replace(/^こんにちは！/, `こんにちは、${p.name}さん！`) : h.replace(/^Hi!/, `Hi ${p.name}!`); }
+function helloText0() {
   const J = ja(), d = wxToday, loc = st.loc;
   if (d && loc) return J ? `こんにちは！今日の${loc.name}は${t("wx")[wxType(d.code)]}、最高${d.max}°C・最低${d.min}°Cです。「今日なに着る？」と聞いてくれれば、天気に合わせてすぐ選びます。` : `Hi! ${loc.name} today: ${t("wx")[wxType(d.code)].toLowerCase()}, ${d.max}° / ${d.min}°. Ask "what should I wear today?" and I'll match the weather.`;
   return t("chHello");
@@ -1386,7 +1426,7 @@ function guideFinish() {
     <span class="pill ai">${t("gfTag")}</span><h2 id="gft">${t("gfT")}</h2><p>${t("gfP")}</p>
     <div class="gmore">${more.map(([tab, k]) => `<button type="button" data-gto="${tab}"><b>${t(k)}</b><small>${t(k + "s")}</small></button>`).join("")}</div>
     <p class="gsmall">${t("gfHelp")}</p>
-    <div class="row"><button class="btn go" type="button" data-g="shoot">${t("gfShoot")}</button><button class="btn" type="button" data-g="close">${t("gfPlay")}</button></div></div>`;
+    <div class="row"><button class="btn go" type="button" data-g="prof">${t("pfOpen")}</button><button class="btn" type="button" data-g="shoot">${t("gfShoot")}</button><button class="btn" type="button" data-g="close">${t("gfPlay")}</button></div></div>`;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-g],[data-gto]"); if (!b) return;
@@ -1394,6 +1434,7 @@ document.addEventListener("click", e => {
   if (b.dataset.gto) { $("gwel").hidden = true; setTab(b.dataset.gto); save(); $("studio").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); return; }
   if (g === "start") guideStart(); else if (g === "next") guideNext(); else if (g === "skip") guideEnd(false);
   else if (g === "close") $("gwel").hidden = true;
+  else if (g === "prof") { $("gwel").hidden = true; openProf(); }
   else if (g === "shoot") { $("gwel").hidden = true; $("file").click(); }
 });
 
@@ -1401,6 +1442,7 @@ document.addEventListener("click", e => {
 function starterState() {
   const own = st.items.filter(i => !i.sample && !i.busy).length;
   return [
+    ["s0", !!(st.prof && st.prof.at), () => openProf()],
     ["s1", !!(st.look && !st.look.sample), () => { setTab("today"); $("gen").scrollIntoView({ block: "center" }); }],
     ["s2", own >= 3, () => $("file").click(), `${Math.min(own, 3)}/3`],
     ["s3", (st.chat || []).some(m => m.role === "me"), () => { setTab("chat"); $("chin").focus({ preventScroll: true }); $("tab-chat").scrollIntoView({ block: "start" }); }],
@@ -1601,6 +1643,101 @@ function showFriend() {
   history.replaceState(null, "", location.pathname);
 }
 
+/* ---------- あなたに合わせる（好みの設定） ---------- */
+const PROF_STYLES = [["simple", "シンプル", "Simple"], ["smart", "きれいめ", "Smart"], ["casual", "カジュアル", "Casual"], ["street", "ストリート", "Street"], ["cute", "かわいい", "Sweet"], ["mode", "モード（黒中心）", "Mode (mostly black)"]];
+const prof = () => st.prof || {};
+function profCtx(ctx) {
+  const p = prof(), s = p.styles || [];
+  if (s.includes("smart")) ctx.target += 0.4;
+  if (s.includes("casual") || s.includes("street")) ctx.target -= 0.4;
+  if (s.includes("simple") || s.includes("mode")) ctx.m.calm = ctx.m.calm || !ctx.m.bright;
+  if (p.temp === "cold") ctx.need += 1; else if (p.temp === "hot") ctx.need -= 1;
+  return ctx;
+}
+function profScore(A) {
+  const p = prof(); let s = 0;
+  if (p.avoid && p.avoid.length) for (const a of A) if (p.avoid.includes(a.c.ja)) s -= 2.4;
+  const st2 = p.styles || [];
+  if (st2.includes("mode") && A.every(a => a.c.fam === "m")) s += 0.6;
+  if (st2.includes("cute") && A.some(a => ["ピンク", "水色", "ミント", "ベージュ", "白"].includes(a.c.ja))) s += 0.35;
+  if (st2.includes("street") && A.some(a => ["hoodie", "sneakers", "cap"].includes(a.i.kind))) s += 0.35;
+  return s;
+}
+function openProf(fromGuide) {
+  const J = ja(), p = prof();
+  const chip = (name, v, on, label) => `<button type="button" class="chip" data-pf="${name}" data-v="${esc(v)}" aria-pressed="${!!on}">${label}</button>`;
+  const cols = PAL.filter(x => !["白", "黒", "グレー"].includes(x[0])).slice(0, 18);
+  sheet(`<span class="pill ai">${t("pfTag")}</span><h2>${t("pfT")}</h2><p>${t("pfP")}</p>
+  <div class="pfsec"><b>${t("pfName")}</b><input type="text" id="pfname" maxlength="12" value="${esc(p.name || "")}" placeholder="${t("pfNamePh")}" autocomplete="off"></div>
+  <div class="pfsec"><b>${t("pfWear")}</b><div class="chips">${[["m", t("pfWm")], ["w", t("pfWw")], ["any", t("pfWa")]].map(([v, l]) => chip("wear", v, p.wear === v, l)).join("")}</div></div>
+  <div class="pfsec"><b>${t("pfStyle")}</b><small>${t("pfMulti")}</small><div class="chips">${PROF_STYLES.map(([v, a, b]) => chip("styles", v, (p.styles || []).includes(v), J ? a : b)).join("")}</div></div>
+  <div class="pfsec"><b>${t("pfOcc")}</b><div class="chips">${t("occs").map((l, n) => chip("occ", n, (p.occ ?? -1) === n, esc(l))).join("")}</div></div>
+  <div class="pfsec"><b>${t("pfTemp")}</b><div class="chips">${[["cold", t("pfCold")], ["norm", t("pfNorm")], ["hot", t("pfHot")]].map(([v, l]) => chip("temp", v, (p.temp || "norm") === v, l)).join("")}</div></div>
+  <div class="pfsec"><b>${t("pfAvoid")}</b><small>${t("pfMulti")}</small><div class="chips colchips">${cols.map(c => `<button type="button" class="chip" data-pf="avoid" data-v="${c[0]}" aria-pressed="${(p.avoid || []).includes(c[0])}"><i style="background:${c[2]}"></i>${J ? c[0] : c[1]}</button>`).join("")}</div></div>
+  <div class="row"><button class="btn go" type="button" id="pfsave">${t("pfSave")}</button><button class="btn" type="button" data-close>${t("close")}</button></div>`);
+  const box = $("dsheet"), draft = JSON.parse(JSON.stringify(p));
+  box.querySelectorAll("[data-pf]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.pf, v = k === "occ" ? +b.dataset.v : b.dataset.v;
+    if (k === "styles" || k === "avoid") { const a = new Set(draft[k] || []); a.has(v) ? a.delete(v) : a.add(v); draft[k] = [...a]; b.setAttribute("aria-pressed", a.has(v)); }
+    else { draft[k] = v; box.querySelectorAll(`[data-pf="${k}"]`).forEach(x => x.setAttribute("aria-pressed", x === b)); }
+  }));
+  $("pfsave").onclick = () => {
+    draft.name = $("pfname").value.trim().slice(0, 12); draft.at = dayStr(); st.prof = draft;
+    if (draft.occ != null) st.occ = draft.occ;
+    save(); box.hidden = true; all(); status(t("pfDone").replace("{n}", draft.name ? (ja() ? draft.name + "さん" : draft.name) : (ja() ? "あなた" : "you")));
+  };
+}
+
+/* ---------- クローゼットの中身を分かりやすく ---------- */
+const wearInfo = () => { const cnt = {}, last = {}; (st.log || []).forEach(x => x.ids.forEach(id => { cnt[id] = (cnt[id] || 0) + 1; if (!last[id] || x.d > last[id]) last[id] = x.d; })); return { cnt, last }; };
+function comboCountWith(id) { let n = 0; for (const c of combos(st.items.filter(i => !i.busy))) if (c.some(i => i.id === id)) n++; return n; }
+function pairsFor(item) {
+  const others = st.items.filter(i => !i.busy && i.id !== item.id && i.cat !== item.cat && i.cat !== "acc");
+  return others.map(o => { let s = 0; try { s = scoreCombo([item, o], makeCtx({ occ: st.occ, tp: 16, mood: "" })); } catch (e) {} return [o, s]; }).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+}
+function renderOverview() {
+  const box = $("cover"); if (!box) return;
+  const J = ja(), all2 = st.items.filter(i => !i.busy), own = all2.filter(i => !i.sample), samp = all2.length - own.length;
+  const d = all2.length ? diagnose() : null, W = wearInfo(), used = own.filter(i => W.cnt[i.id]).length;
+  const per = CATS.map(c => [c, all2.filter(i => i.cat === c).length]);
+  const colors = all2.map(i => col(i.color)).sort((a, b) => hsl(a).h - hsl(b).h);
+  const p = prof(), hello = p.name ? (J ? `${esc(p.name)}さんのクローゼット` : `${esc(p.name)}'s closet`) : t("ovT");
+  const missing = per.filter(([c, n]) => !n && c !== "onepiece" && c !== "acc").map(([c]) => t(c));
+  box.innerHTML = `<div class="ovhead"><div><h3>${hello}</h3><p>${own.length ? t("ovOwn").replace("{n}", own.length) : t("ovNone")}${samp ? ` <span class="sampnote">${t("ovSamp").replace("{n}", samp)}</span>` : ""}</p></div><button class="btn sm" type="button" id="ovprof">${p.at ? t("pfEdit") : t("pfOpen")}</button></div>
+  <div class="ovnums"><div><b>${all2.length}</b><small>${t("ovAll")}</small></div><div><b>${d ? d.combos : 0}</b><small>${t("ovCombos")}</small></div><div><b>${own.length ? Math.round(used / own.length * 100) : 0}<em>%</em></b><small>${t("ovUsed")}</small></div></div>
+  <div class="ovcats">${per.map(([c, n]) => `<button type="button" data-f="${c}" class="${n ? "" : "zero"}" aria-pressed="${st.filter === c}"><b>${n}</b><small>${t(c)}</small></button>`).join("")}</div>
+  ${colors.length ? `<div class="ovcol" title="${t("ovColT")}">${colors.map(c => `<i style="background:${c}"></i>`).join("")}</div><small class="lbl">${t("ovColT")}${d ? `：${t("famN")[Object.keys(d.fam).sort((a, b) => d.fam[b] - d.fam[a])[0]]}` : ""}</small>` : ""}
+  ${missing.length ? `<p class="ovmiss">${t("ovMiss").replace("{x}", missing.join(J ? "・" : ", "))}</p>` : d && d.add ? `<p class="ovmiss ok">${t("ovNext").replace("{x}", esc(d.add.name)).replace("{n}", d.add.more)}</p>` : ""}`;
+  $("ovprof").onclick = () => openProf();
+}
+function openItem(id) {
+  const i = byId(id); if (!i) return;
+  const J = ja(), W = wearInfo(), n = comboCountWith(id), pairs = pairsFor(i), lk = (st.lock || []).includes(id);
+  const pcGood = st.pc && SEASONS[st.pc] && ["top", "outer", "onepiece"].includes(i.cat) ? (SEASONS[st.pc].good.includes(near(col(i.color)).ja) ? t("itPcGood") : SEASONS[st.pc].hard.includes(near(col(i.color)).ja) ? t("itPcHard") : "") : "";
+  const kinds = Object.keys(KINDS).map(k => `<option value="${k}"${k === i.kind ? " selected" : ""}>${J ? KINDS[k][1] : KINDS[k][2]}（${t(KINDS[k][0])}）</option>`).join("");
+  sheet(`<div class="ithead"><div class="ph big${phc(i)}">${art(i)}</div><div><span class="pill ${i.sample ? "" : "ai"}">${i.sample ? t("itSample") : t("itMine")}</span><h2>${esc(nm(i))}</h2><p class="ct"><i style="background:${col(i.color)}"></i>${esc(near(col(i.color))[J ? "ja" : "en"])} · ${t(i.cat)}</p></div></div>
+  <div class="ovnums"><div><b>${W.cnt[id] || 0}<em>${J ? "回" : "×"}</em></b><small>${t("itWorn")}</small></div><div><b>${W.last[id] ? (daysAgo(W.last[id]) === 0 ? (J ? "今日" : "Today") : daysAgo(W.last[id]) + (J ? "日前" : "d")) : "—"}</b><small>${t("itLast")}</small></div><div><b>${n}</b><small>${t("itCombos")}</small></div></div>
+  ${pcGood ? `<p class="note">${pcGood}</p>` : ""}
+  ${pairs.length ? `<small class="lbl">${t("itPairs")}</small><div class="chlook">${pairs.map(o => `<div class="it"><div class="ph${phc(o)}">${art(o)}</div><span>${esc(nm(o))}</span></div>`).join("")}</div>` : ""}
+  <div class="row"><button class="btn go" type="button" id="itlook">${t("itLook")}</button><button class="btn" type="button" id="itlock" aria-pressed="${lk}">${lk ? t("lockOffA") : t("lockOnA")}</button></div>
+  <details class="itedit"><summary>${t("itEdit")}</summary>
+    <div class="pfsec"><b>${t("name")}</b><input type="text" id="itname" value="${esc(nm(i))}" maxlength="30"></div>
+    <div class="pfsec"><b>${t("kind")}</b><select id="itkind">${kinds}</select></div>
+    <div class="pfsec"><b>${t("color")}</b><div class="row"><input type="color" id="itcol" value="${col(i.color)}"><span id="itcoln" class="lbl">${esc(near(col(i.color))[J ? "ja" : "en"])}</span></div></div>
+    <div class="row"><button class="btn go" type="button" id="itsave">${t("itSave")}</button><button class="btn" type="button" id="itdel">${t("del")}</button></div>
+  </details>
+  <div class="row"><button class="btn" type="button" data-close>${t("close")}</button></div>`);
+  $("itcol").oninput = e => { $("itcoln").textContent = near(e.target.value)[J ? "ja" : "en"]; };
+  $("itlook").onclick = () => { $("dsheet").hidden = true; st.lock = [id]; save(); setTab("today"); gen(false); $("stage").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); };
+  $("itlock").onclick = () => { st.lock = lk ? (st.lock || []).filter(x => x !== id) : [...(st.lock || []), id].slice(-2); save(); renderLook(false); openItem(id); status(lk ? t("lockOff") : t("lockOn")); };
+  $("itsave").onclick = () => {
+    const k = $("itkind").value, c = $("itcol").value, name = $("itname").value.trim();
+    Object.assign(i, { kind: k, cat: KINDS[k][0], color: c }); if (name && name !== nm(i)) { i.name = name; }
+    save(); renderCloset(); renderLook(false); $("dsheet").hidden = true; status(t("itSaved"));
+  };
+  $("itdel").onclick = () => { $("dsheet").hidden = true; const n2 = st.items.findIndex(x => x.id === id); if (n2 < 0) return; lastDel = { item: st.items[n2], n: n2 }; st.items.splice(n2, 1); save(); renderCloset(); status(`${t("deleted")}：${nm(lastDel.item)}`, () => { st.items.splice(lastDel.n, 0, lastDel.item); save(); renderCloset(); status(""); }); };
+}
+
 /* ---------- 言葉・タブ ---------- */
 function renderText() {
   document.documentElement.lang = st.lang;
@@ -1628,7 +1765,7 @@ function fillPk() {
   d.innerHTML = [2, 3, 4, 5, 6, 7].map(k => `<option value="${k}">${J ? `${k}日間（${k - 1}泊）` : `${k} days`}</option>`).join(""); d.value = dv;
   if (!$("pkdate").value) { const x = new Date(); x.setDate(x.getDate() + 1); $("pkdate").value = dayStr(x); }
 }
-function all(anim) { renderPC(); renderStarter(); renderNudge(); renderJump(); renderStreak(); $("help").setAttribute("aria-label", t("help")); $("help").title = t("help"); renderText(); renderLook(anim); renderWeek(false); renderCloset(); renderWx(); renderCredits(); if (st.tab === "dx") renderDx(false); if (st.tab === "remix") renderLooks(); renderChat(false); renderLLM(); fillPk(); if (buyC && !buyC.busy) buyRun(false); else renderBuy(); renderLog(); renderPack(); document.dispatchEvent(new Event("ca:lang")); }
+function all(anim) { $("csearch").placeholder = t("csearchPh"); $("csort").innerHTML = ["new", "worn", "sleep", "color", "kind"].map(k => `<option value="${k}"${(st.csort || "new") === k ? " selected" : ""}>${t("so" + k[0].toUpperCase() + k.slice(1))}</option>`).join(""); renderPC(); renderStarter(); renderNudge(); renderJump(); renderStreak(); $("help").setAttribute("aria-label", t("help")); $("help").title = t("help"); renderText(); renderLook(anim); renderWeek(false); renderCloset(); renderWx(); renderCredits(); if (st.tab === "dx") renderDx(false); if (st.tab === "remix") renderLooks(); renderChat(false); renderLLM(); fillPk(); if (buyC && !buyC.busy) buyRun(false); else renderBuy(); renderLog(); renderPack(); document.dispatchEvent(new Event("ca:lang")); }
 function relang(l) {
   st.lang = l;
   const re = L => { if (!L || L.sample) return; Object.assign(L, explain(lookItems(L), { tp: L.tp, occ: L.occ, rain: L.rain })); };
@@ -1640,9 +1777,10 @@ $("ctl").addEventListener("submit", e => { e.preventDefault(); gen(false); });
 $("again").addEventListener("click", () => gen(true));
 $("temp").addEventListener("input", e => { $("tv").textContent = e.target.value + "°C"; });
 $("occ").addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (!b) return; st.occ = +b.dataset.o; save(); renderText(); });
-$("flt").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; st.filter = b.dataset.f; renderCloset(); });
+$("flt").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; st.filter = st.filter === b.dataset.f && b.dataset.f !== "all" ? "all" : b.dataset.f; renderCloset(); });
 $("rack").addEventListener("click", e => {
   if (e.target.closest("#addText")) { manual(null); return; }
+  const it = e.target.closest("[data-item]"); if (it) { openItem(it.dataset.item); return; }
   const b = e.target.closest("[data-del]"); if (!b) return;
   const n = st.items.findIndex(i => i.id === b.dataset.del); if (n < 0) return;
   lastDel = { item: st.items[n], n }; st.items.splice(n, 1); save(); renderCloset();
@@ -1712,6 +1850,9 @@ const hasFriend = !!friendFromURL();
 if (hasFriend) setTimeout(showFriend, 600);
 else if (!st.guided && !st.items.some(i => !i.sample) && !/noguide/.test(location.search)) setTimeout(() => { if (!st.guided && gi < 0) guideWelcome(); }, 1400);
 document.querySelectorAll("[data-data]").forEach(b => b.addEventListener("click", openData));
+$("csearch").addEventListener("input", e => { st.csearch = e.target.value; renderCloset(); });
+$("csort").addEventListener("change", e => { st.csort = e.target.value; save(); renderCloset(); });
+$("cover").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; st.filter = st.filter === b.dataset.f ? "all" : b.dataset.f; save(); renderCloset(); });
 $("bkfile").addEventListener("change", e => { backupLoad(e.target.files[0]); e.target.value = ""; });
 $("nudge").addEventListener("click", e => { const b = e.target.closest("[data-nu]"); if (!b) return; if (b.dataset.nu === "save") backupSave(); else { st.nudgeOff = dayStr(); save(); renderNudge(); } });
 $("look").addEventListener("click", e => { const b = e.target.closest("[data-lock]"); if (b) { e.stopPropagation(); toggleLock(b.dataset.lock); } });
