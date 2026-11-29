@@ -480,6 +480,47 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
 .omark{position:relative;display:flex;justify-content:center;margin-top:clamp(40px,8vw,90px);font:800 clamp(64px,19.5vw,300px)/.82 Unbounded,sans-serif;letter-spacing:-.06em;white-space:nowrap;user-select:none;transform:translateY(calc((1 - var(--o)) * 18%))}
 .omark span{background:linear-gradient(100deg,#ffffff 0%,#d9dcff 22%,#7cf7ff 38%,#a99bff 52%,#ff7ad9 66%,#e4ff6b 80%,#ffffff 100%);background-size:220% 100%;background-position:calc(var(--o) * 100%) 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-mask:linear-gradient(#000 45%,transparent 98%);mask:linear-gradient(#000 45%,transparent 98%)}
 .omark span+span{opacity:.55}
+.navr{display:flex;gap:8px;align-items:center}
+.help{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:700 17px Inter,sans-serif;cursor:pointer}
+.help:hover{border-color:#a99bff}.help:focus-visible{outline:2px solid #7cf7ff;outline-offset:3px}
+.gsheet{position:fixed;inset:0;z-index:60;display:grid;place-items:end center;padding:14px;background:#03040acc;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:gfade .3s ease}
+@media(min-width:700px){.gsheet{place-items:center}}
+.gcard{width:min(520px,100%);padding:24px 20px 20px;display:grid;gap:14px;border-radius:28px;background:#10131ff5;animation:gup .45s cubic-bezier(.2,.8,.2,1);max-height:calc(100svh - 28px);overflow:auto}
+.gcard h2{margin:0;font:700 clamp(23px,5vw,30px)/1.25 Unbounded,"Zen Kaku Gothic New",sans-serif;letter-spacing:-.02em}
+.gcard p{margin:0;color:#c9cde3;line-height:1.7}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g3 div{display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 6px;border-radius:18px;background:#ffffff08;border:1px solid var(--line)}
+.g3 i{font:700 13px Inter,sans-serif;font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--holo);color:#06070b}
+.g3 b{font-size:16px}.g3 small{font-size:11px;color:var(--mute);line-height:1.4}
+.gcard .row{display:flex;gap:8px;flex-wrap:wrap}.gcard .row .btn{flex:1 1 140px;min-height:52px}
+.gring{position:fixed;z-index:58;border-radius:18px;box-shadow:0 0 0 9999px #03040ab3,0 0 0 2px #fff,0 0 30px 6px #a99bff88;pointer-events:none;transition:left .35s,top .35s,width .35s,height .35s}
+.gtip{position:fixed;z-index:59;padding:16px;display:grid;gap:8px;border-radius:20px;background:#121524f7;transition:top .3s,left .3s;animation:gup .35s}
+.gtip>b{font-size:17px}.gtip p{margin:0;font-size:14px;line-height:1.65;color:#c9cde3}
+.gtop{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:12px}
+.gdots{display:flex;gap:4px}.gdots i{width:16px;height:4px;border-radius:4px;background:#ffffff22}.gdots i.on{background:var(--holo)}
+.gtip .row{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.gtap{margin-right:auto;font-size:14px;font-weight:700;color:#e9d9ff;animation:gbob 1.2s ease-in-out infinite}
+.gmore{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gmore button{all:unset;cursor:pointer;display:grid;gap:3px;padding:14px;border-radius:16px;background:#ffffff08;border:1px solid var(--line)}
+.gmore button:hover,.gmore button:focus-visible{border-color:#a99bff}
+.gmore b{font-size:15px}.gmore small{font-size:12px;color:var(--mute);line-height:1.4}
+.gcard .gsmall{font-size:12px;color:var(--mute)}
+@keyframes gfade{from{opacity:0}}@keyframes gup{from{opacity:0;transform:translateY(16px)}}@keyframes gbob{50%{transform:translateY(-3px)}}
+.starter{padding:16px 18px;display:grid;gap:12px;margin-bottom:16px}
+.sthead{display:flex;align-items:center;gap:12px}
+.sthead>div:first-child{flex:1;display:grid;gap:2px}.sthead b{font-size:16px}.sthead small{color:var(--mute);font-size:12px}
+.stnum{color:var(--mute);font-size:14px;white-space:nowrap}.stnum b{font:700 26px Unbounded,sans-serif;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sthead .x{position:static;flex:none;width:36px;height:36px;display:grid;place-items:center}
+.stbar{height:6px;border-radius:6px;background:#ffffff12;overflow:hidden}.stbar i{display:block;height:100%;background:var(--holo);transition:width .6s}
+.stlist{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.stlist button{all:unset;cursor:pointer;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:0 14px 0 9px;border-radius:999px;border:1px solid var(--line);background:#ffffff06;font-size:13px;font-weight:600;white-space:nowrap}
+.stlist button:focus-visible{outline:2px solid #7cf7ff}
+.stlist button i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#ffffff14}
+.stlist button.ok{color:var(--mute);cursor:default}.stlist button.ok i{background:var(--holo);color:#06070b}
+.stlist em{font-style:normal;color:var(--mute);font-weight:400}
+.starter.pop{animation:stpop .6s}@keyframes stpop{30%{transform:scale(1.015);box-shadow:0 0 0 2px #a99bff88}}
+@media(max-width:560px){.lang button{padding:0 11px}.links{display:none}}
+@media(prefers-reduced-motion:reduce){.gsheet,.gcard,.gtip,.gtap,.starter.pop{animation:none}.gring{transition:none}}
 </style>
 </head>
 <body>
@@ -490,7 +531,8 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
 <nav class="top">
   <div class="logo"><b></b>CLOSET.AI</div>
   <div class="links"><a href="#studio" data-go="today" data-t="nav1">今日</a><a href="#studio" data-go="chat" data-t="nav5">相談</a><a href="#studio" data-go="buy" data-t="nav6">買う前</a><a href="#studio" data-go="week" data-t="nav2">1週間</a><a href="#studio" data-go="remix" data-t="nav4">再現</a><a href="#studio" data-go="dx" data-t="nav3">診断</a></div>
-  <div class="lang" role="group" aria-label="Language"><button id="l-ja" aria-pressed="true">日本語</button><button id="l-en" aria-pressed="false">EN</button></div>
+  <div class="navr"><button class="help" id="help" type="button" aria-label="使い方">?</button>
+  <div class="lang" role="group" aria-label="Language"><button id="l-ja" aria-pressed="true">日本語</button><button id="l-en" aria-pressed="false">EN</button></div></div>
 </nav>
 
 <section id="hero" aria-label="CLOSET.AI">
@@ -539,6 +581,7 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
 </section>
 
 <main class="wrap" id="studio">
+  <div id="starter" class="starter glass" hidden></div>
   <div class="tabs" role="tablist">
     <button role="tab" data-tab="today" aria-selected="true" data-t="nav1">今日</button>
     <button role="tab" data-tab="chat" aria-selected="false" data-t="nav5">相談</button>

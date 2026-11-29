@@ -15,6 +15,19 @@ ja: {
   pkTitle: "旅行の荷物リスト", pkSub: "行き先の天気予報に合わせて、少ない服で毎日のコーデを組み、持ち物リストにします。", pkCity: "行き先", pkDate: "出発日", pkDays: "日数", pkOcc: "旅の目的", pkGo: "荷物リストを作る", pkNeed: "行き先を入れてください", pkFar: "天気予報は16日先までなので、近くなったらもう一度作ってください", pkPast: "出発日が過ぎています", pkSub2: "同じボトムスや靴を何度も使って、荷物を少なくしました。", pkReady: "準備OK", pkClothes: "服", pkOther: "そのほか",
   rTotal: "相性", rPts: "点", rColor: "色", rScene: "場面", rTemp: "気温",
   chFollow: ["もっと明るく", "もっときれいめに", "もっとカジュアルに", "ジャケットなしで", "もっと暖かく", "別の案"],
+  help: "使い方", gw1: "撮る", gw1s: "服を1枚ずつ撮るだけ", gw2: "選ぶ", gw2s: "AIが天気と行き先から", gw3: "着る", gw3s: "記録して着回し上手に",
+  gwT: "CLOSET.AIへようこそ", gwP: "手持ちの服から、AIが毎日のコーデを選びます。見本の服が入っているので、まずはさわってみましょう。30秒で案内します。", gwGo: "使い方を見る（30秒）", gwSkip: "自分でさわる",
+  g1t: "まずは押してみよう", g1p: "見本の服が入っています。「コーデを生成」を押すと、AIが組み合わせを選びます。",
+  g2t: "これがAIの答え", g2p: "天気と行き先から選んだコーデです。理由とコツも出ます。気に入ったら画像で保存して、着た日は「今日これを着た」を押しましょう。",
+  g3t: "行き先を変えてみよう", g3p: "仕事・デート・旅行など、行き先や気温を変えると、ちがうコーデを選び直します。",
+  g4t: "話しかけてもOK", g4p: "「明日のデート何着る？」のように話しかけても選べます。服の悩みや、色の相談にも答えます。",
+  g5t: "自分の服を入れよう", g5p: "ここから服を1枚ずつ撮るだけで、AIが種類と色を読み取ります。まずはトップス・ボトムス・靴の3枚からでOKです。",
+  gTap: "↑ 押してみて", gEnd: "案内を終わる", gNext: "次へ", gLast: "できた！",
+  gfTag: "案内おわり", gfT: "準備できました！", gfP: "ほかにも、こんなことができます。",
+  gm1: "相談", gm1s: "話しかけてコーデを選ぶ", gm2: "買う前チェック", gm2s: "似た服を持っていないか調べる", gm3: "パーソナルカラー", gm3s: "自撮りで似合う色を知る", gm4: "旅行の荷物", gm4s: "少ない服で着回すリスト",
+  gfHelp: "使い方は、右上の「？」でいつでも見られます。", gfShoot: "自分の服を撮る", gfPlay: "見本で遊ぶ",
+  stT: "はじめの一歩", stP: "ぜんぶできたら、CLOSET.AIを使いこなせています", stAll: "ぜんぶできました！", stAllP: "あなた専属のAIスタイリストの準備ができました",
+  s1: "コーデを作ってみる", s2: "自分の服を3枚入れる", s3: "AIに相談してみる", s4: "着た日を記録する", s5: "パーソナルカラー診断",
   outQ: "明日、なに着る？", outSub: "答えは、もうクローゼットの中にあります。", outGo: "AIに聞いてみる", outPc: "パーソナルカラー診断",
   nav5: "相談", chTitle: "AIスタイリストに相談", chSub: "「明日のデート何着る？」のように話しかけると、手持ちの服から選んで答えます。", chPh: "メッセージを入力", chSend: "送る", chStop: "止める", chClear: "会話を消す",
   chName: "AIスタイリスト", chLLMName: "AIスタイリスト（なんでもAI）", chOpen: "大きく見る", chDx: "診断を見る",
@@ -51,6 +64,19 @@ en: {
   pkTitle: "Trip packing list", pkSub: "Uses your destination's forecast to plan each day with as few clothes as possible, then turns it into a checklist.", pkCity: "Destination", pkDate: "Leaving", pkDays: "Days", pkOcc: "Trip type", pkGo: "Make my list", pkNeed: "Enter a destination", pkFar: "Forecasts only go 16 days ahead. Try again closer to the trip.", pkPast: "That date has passed", pkSub2: "Bottoms and shoes repeat so your bag stays light.", pkReady: "packed", pkClothes: "Clothes", pkOther: "Everything else",
   rTotal: "Match", rPts: "/100", rColor: "Color", rScene: "Occasion", rTemp: "Weather",
   chFollow: ["Brighter", "Make it smarter", "More casual", "Without the jacket", "Warmer", "Another idea"],
+  help: "How to use", gw1: "Snap", gw1s: "Photograph each piece", gw2: "Pick", gw2s: "AI reads weather and plans", gw3: "Wear", gw3s: "Log it, rotate smarter",
+  gwT: "Welcome to CLOSET.AI", gwP: "AI picks a daily outfit from clothes you already own. There's a sample closet loaded, so try it first. This takes 30 seconds.", gwGo: "Show me (30 sec)", gwSkip: "I'll explore",
+  g1t: "Tap this first", g1p: "A sample closet is loaded. Tap \"Generate outfit\" and the AI picks a combo.",
+  g2t: "Here's the AI's answer", g2p: "An outfit for your weather and plans, with reasons and a tip. Save it as an image, and tap \"I wore this today\" when you do.",
+  g3t: "Change the plan", g3p: "Switch to work, date or travel, or change the temperature, and it re-picks.",
+  g4t: "Or just ask", g4p: "Ask things like \"what should I wear on my date tomorrow?\" It also answers style and color questions.",
+  g5t: "Add your own clothes", g5p: "Snap one piece at a time and the AI reads the type and color. Start with just three: a top, a bottom and shoes.",
+  gTap: "↑ Tap it", gEnd: "End tour", gNext: "Next", gLast: "Done!",
+  gfTag: "Tour complete", gfT: "You're all set!", gfP: "There's more you can do.",
+  gm1: "Ask", gm1s: "Chat to get an outfit", gm2: "Before you buy", gm2s: "Check for look-alikes you own", gm3: "Personal color", gm3s: "Find your colors with a selfie", gm4: "Trip packing", gm4s: "Fewest clothes, every day covered",
+  gfHelp: "Replay this anytime with the ? at the top right.", gfShoot: "Snap my clothes", gfPlay: "Play with the sample",
+  stT: "First steps", stP: "Finish these and you'll know CLOSET.AI inside out", stAll: "All done!", stAllP: "Your personal AI stylist is ready",
+  s1: "Make an outfit", s2: "Add 3 of your own pieces", s3: "Ask the AI stylist", s4: "Log a day you wore a look", s5: "Personal color test",
   outQ: "What are you wearing tomorrow?", outSub: "The answer is already in your closet.", outGo: "Ask the AI", outPc: "Personal color test",
   nav5: "Ask", chTitle: "Ask your AI stylist", chSub: "Ask things like \"what should I wear on my date tomorrow?\" and it picks from your own clothes.", chPh: "Type a message", chSend: "Send", chStop: "Stop", chClear: "Clear chat",
   chName: "AI stylist", chLLMName: "AI stylist (chat-anything AI)", chOpen: "View larger", chDx: "See my type",
@@ -113,7 +139,7 @@ const ja = () => st.lang === "ja";
 const kindOf = i => K(KINDS[i.kind] ? i.kind : DEF[i.cat] || "tshirt");
 const nm = i => i.name || i["name_" + st.lang] || i.name_ja || "";
 const byId = id => st.items.find(i => i.id === id);
-function save() { try { const { tab, ...rest } = st; localStorage.setItem("closet.v5", JSON.stringify({ ...rest, tab })); } catch (e) { status(t("full")); } }
+function save() { try { const { tab, ...rest } = st; localStorage.setItem("closet.v5", JSON.stringify({ ...rest, tab })); } catch (e) { status(t("full")); } if ($("starter")) renderStarter(); }
 function status(msg, undo) { const p = $("st"); p.textContent = msg || ""; if (undo) { const b = document.createElement("button"); b.type = "button"; b.textContent = t("undo"); b.onclick = undo; p.append(b); } }
 function bar(pct) { const b = $("bar"); if (pct == null) { b.hidden = true; return; } b.hidden = false; b.firstElementChild.style.width = Math.max(2, Math.min(100, pct)) + "%"; }
 
@@ -1239,6 +1265,118 @@ async function ask(q) {
   chatBusy = false; $("chsend").disabled = false;
 }
 
+/* ---------- はじめての案内（ようこそ → 実際にさわる5ステップ → できること） ---------- */
+const GSTEPS = [
+  { tab: "today", sel: "#gen", wait: "#gen", k: 1 },
+  { tab: "today", sel: "#stage", k: 2 },
+  { tab: "today", sel: "#occ", k: 3 },
+  { tab: null, sel: '.tabs [data-tab="chat"]', k: 4 },
+  { tab: null, sel: ".addtile", k: 5 }
+];
+let gi = -1, graf = 0, gwaitFn = null;
+const gel = id => $(id) || (() => { const d = document.createElement("div"); d.id = id; document.body.appendChild(d); return d; })();
+function guideWelcome() {
+  const J = ja(), w = gel("gwel");
+  w.className = "gsheet"; w.hidden = false; w.onclick = e => { if (e.target === w && gi < 0) w.hidden = true; };
+  w.innerHTML = `<div class="gcard glass" role="dialog" aria-modal="true" aria-labelledby="gwt">
+    <div class="g3">${[1, 2, 3].map(n => `<div><i>${n}</i><b>${t("gw" + n)}</b><small>${t("gw" + n + "s")}</small></div>`).join("")}</div>
+    <h2 id="gwt">${t("gwT")}</h2><p>${t("gwP")}</p>
+    <div class="row"><button class="btn go" type="button" data-g="start">${t("gwGo")}</button><button class="btn" type="button" data-g="skip">${t("gwSkip")}</button></div></div>`;
+  setTimeout(() => w.querySelector("[data-g=start]")?.focus(), 50);
+}
+function guideStart() { $("gwel") && ($("gwel").hidden = true); gi = -1; guideNext(); }
+function guideEnd(done) {
+  gi = -1; ["gwel", "gring", "gtip"].forEach(id => { if ($(id)) $(id).hidden = true; });
+  if (gwaitFn) { gwaitFn(); gwaitFn = null; }
+  st.guided = true; save();
+  if (done) guideFinish();
+}
+function guideNext() {
+  if (gwaitFn) { gwaitFn(); gwaitFn = null; }
+  gi++;
+  if (gi >= GSTEPS.length) { guideEnd(true); return; }
+  const s = GSTEPS[gi];
+  if (s.tab) { setTab(s.tab); save(); }
+  const el = document.querySelector(s.sel); if (!el) { guideNext(); return; }
+  el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+  const ring = gel("gring"), tip = gel("gtip");
+  ring.className = "gring"; tip.className = "gtip glass"; ring.hidden = tip.hidden = true;
+  tip.setAttribute("role", "dialog"); tip.setAttribute("aria-live", "polite");
+  tip.innerHTML = `<div class="gtop"><small>${gi + 1} / ${GSTEPS.length}</small><span class="gdots">${GSTEPS.map((_, n) => `<i class="${n <= gi ? "on" : ""}"></i>`).join("")}</span></div><b>${t("g" + s.k + "t")}</b><p>${t("g" + s.k + "p")}</p>
+    <div class="row">${s.wait ? `<span class="gtap">${t("gTap")}</span>` : ""}<button class="btn sm" type="button" data-g="skip">${t("gEnd")}</button><button class="btn sm go" type="button" data-g="next">${gi === GSTEPS.length - 1 ? t("gLast") : t("gNext")}</button></div>`;
+  if (s.wait) {
+    const w = document.querySelector(s.wait), h = () => setTimeout(() => { if (GSTEPS[gi] === s) guideNext(); }, 900);
+    w.addEventListener("click", h, { once: true }); gwaitFn = () => w.removeEventListener("click", h);
+  }
+  setTimeout(() => { if (GSTEPS[gi] !== s) return; ring.hidden = tip.hidden = false; guidePlace(); }, still ? 30 : 420);
+}
+function guidePlace() {
+  graf = 0; if (gi < 0) return;
+  const el = document.querySelector(GSTEPS[gi].sel), ring = $("gring"), tip = $("gtip"); if (!el || !ring || !tip) return;
+  const r = el.getBoundingClientRect(), p = 8, vw = innerWidth, vh = innerHeight;
+  const top = Math.max(r.top - p, 64), bot = Math.min(r.bottom + p, vh - 8);
+  Object.assign(ring.style, { left: r.left - p + "px", top: top + "px", width: r.width + p * 2 + "px", height: Math.max(0, bot - top) + "px" });
+  const tw = Math.min(360, vw - 24), th = tip.offsetHeight || 180;
+  tip.style.width = tw + "px";
+  tip.style.left = Math.min(vw - tw - 12, Math.max(12, r.left + r.width / 2 - tw / 2)) + "px";
+  let ty = bot + 14;
+  if (ty + th > vh - 12) ty = top - th - 14;
+  if (ty < 70) ty = vh - th - 16;
+  tip.style.top = ty + "px";
+}
+addEventListener("scroll", () => { if (gi >= 0 && !graf) graf = requestAnimationFrame(guidePlace); }, { passive: true });
+addEventListener("resize", () => { if (gi >= 0) guidePlace(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && (gi >= 0 || ($("gwel") && !$("gwel").hidden))) guideEnd(false); });
+function guideFinish() {
+  const J = ja(), w = gel("gwel");
+  w.className = "gsheet"; w.hidden = false;
+  const more = [["chat", "gm1"], ["buy", "gm2"], ["dx", "gm3"], ["week", "gm4"]];
+  w.innerHTML = `<div class="gcard glass" role="dialog" aria-modal="true" aria-labelledby="gft">
+    <span class="pill ai">${t("gfTag")}</span><h2 id="gft">${t("gfT")}</h2><p>${t("gfP")}</p>
+    <div class="gmore">${more.map(([tab, k]) => `<button type="button" data-gto="${tab}"><b>${t(k)}</b><small>${t(k + "s")}</small></button>`).join("")}</div>
+    <p class="gsmall">${t("gfHelp")}</p>
+    <div class="row"><button class="btn go" type="button" data-g="shoot">${t("gfShoot")}</button><button class="btn" type="button" data-g="close">${t("gfPlay")}</button></div></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-g],[data-gto]"); if (!b) return;
+  const g = b.dataset.g;
+  if (b.dataset.gto) { $("gwel").hidden = true; setTab(b.dataset.gto); save(); $("studio").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); return; }
+  if (g === "start") guideStart(); else if (g === "next") guideNext(); else if (g === "skip") guideEnd(false);
+  else if (g === "close") $("gwel").hidden = true;
+  else if (g === "shoot") { $("gwel").hidden = true; $("file").click(); }
+});
+
+/* ---------- はじめの一歩（できたことにチェックがつく） ---------- */
+function starterState() {
+  const own = st.items.filter(i => !i.sample && !i.busy).length;
+  return [
+    ["s1", !!(st.look && !st.look.sample), () => { setTab("today"); $("gen").scrollIntoView({ block: "center" }); }],
+    ["s2", own >= 3, () => $("file").click(), `${Math.min(own, 3)}/3`],
+    ["s3", (st.chat || []).some(m => m.role === "me"), () => { setTab("chat"); $("chin").focus({ preventScroll: true }); $("tab-chat").scrollIntoView({ block: "start" }); }],
+    ["s4", (st.log || []).length > 0, () => { setTab("today"); $("stage").scrollIntoView({ block: "center" }); }],
+    ["s5", !!st.pc, () => { setTab("dx"); setTimeout(() => $("pcout").scrollIntoView({ block: "start" }), 30); }]
+  ];
+}
+let starterWas = null;
+function renderStarter() {
+  const box = $("starter"); if (!box) return;
+  const S = starterState(), done = S.filter(x => x[1]).length, all = done === S.length;
+  if (all && !st.starterDone) st.starterDone = dayStr();
+  if (st.starterOff || (all && st.starterDone !== dayStr())) { box.hidden = true; return; }
+  box.hidden = false;
+  const pct = Math.round(done / S.length * 100);
+  box.innerHTML = `<div class="sthead"><div><b>${all ? t("stAll") : t("stT")}</b><small>${all ? t("stAllP") : t("stP")}</small></div><div class="stnum"><b>${done}</b>/${S.length}</div><button type="button" class="x" id="stx" aria-label="${t("cancel")}">×</button></div>
+  <div class="stbar"><i style="width:${pct}%"></i></div>
+  <div class="stlist">${S.map(([k, ok, , extra], n) => `<button type="button" class="${ok ? "ok" : ""}" data-st="${n}"><i>${ok ? "✓" : n + 1}</i><span>${t(k)}${extra && !ok ? ` <em>${extra}</em>` : ""}</span></button>`).join("")}</div>`;
+  if (starterWas !== null && done > starterWas) { box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop"); }
+  starterWas = done;
+}
+$("starter")?.addEventListener("click", e => {
+  if (e.target.closest("#stx")) { st.starterOff = true; save(); renderStarter(); return; }
+  const b = e.target.closest("[data-st]"); if (!b) return;
+  const S = starterState()[+b.dataset.st]; if (!S[1]) S[2]();
+});
+
 /* ---------- 言葉・タブ ---------- */
 function renderText() {
   document.documentElement.lang = st.lang;
@@ -1265,7 +1403,7 @@ function fillPk() {
   d.innerHTML = [2, 3, 4, 5, 6, 7].map(k => `<option value="${k}">${J ? `${k}日間（${k - 1}泊）` : `${k} days`}</option>`).join(""); d.value = dv;
   if (!$("pkdate").value) { const x = new Date(); x.setDate(x.getDate() + 1); $("pkdate").value = dayStr(x); }
 }
-function all(anim) { renderPC(); renderText(); renderLook(anim); renderWeek(false); renderCloset(); renderWx(); renderCredits(); if (st.tab === "dx") renderDx(false); if (st.tab === "remix") renderLooks(); renderChat(false); renderLLM(); fillPk(); if (buyC && !buyC.busy) buyRun(false); else renderBuy(); renderLog(); renderPack(); document.dispatchEvent(new Event("ca:lang")); }
+function all(anim) { renderPC(); renderStarter(); $("help").setAttribute("aria-label", t("help")); $("help").title = t("help"); renderText(); renderLook(anim); renderWeek(false); renderCloset(); renderWx(); renderCredits(); if (st.tab === "dx") renderDx(false); if (st.tab === "remix") renderLooks(); renderChat(false); renderLLM(); fillPk(); if (buyC && !buyC.busy) buyRun(false); else renderBuy(); renderLog(); renderPack(); document.dispatchEvent(new Event("ca:lang")); }
 function relang(l) {
   st.lang = l;
   const re = L => { if (!L || L.sample) return; Object.assign(L, explain(lookItems(L), { tp: L.tp, occ: L.occ, rain: L.rain })); };
@@ -1344,6 +1482,8 @@ $("chlog").addEventListener("click", e => {
   else if (k === "open") { const m = (st.chat || [])[+b.dataset.n]; if (!m || !m.look) return; st.look = { ...m.look }; save(); setTab("today"); renderLook(true); $("stage").scrollIntoView({ behavior: "smooth", block: "start" }); }
 });
 document.addEventListener("click", e => { const b = e.target.closest("[data-share]"); if (b) share(b.dataset.share, b.dataset.k); });
+$("help").addEventListener("click", () => { if (gi >= 0) guideEnd(false); guideWelcome(); });
+if (!st.guided && !st.items.some(i => !i.sample) && !/noguide/.test(location.search)) setTimeout(() => { if (!st.guided && gi < 0) guideWelcome(); }, 1400);
 document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const tab = a.dataset.go; if (tab) setTab(tab); $("studio").scrollIntoView({ behavior: "smooth" }); }));
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("stage").addEventListener("pointermove", e => { if (still || e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5, g = $("rig"); if (g) { g.style.setProperty("--ry", (x * 14).toFixed(2) + "deg"); g.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg"); } });
