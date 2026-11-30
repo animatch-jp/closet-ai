@@ -12,7 +12,7 @@ ja: {
   byWish: "ほしいものリストへ", byBought: "買った！クローゼットへ", byWishT: "ほしいものリスト", byWished: "ほしいものリストに入れました", byAdded: "クローゼットに入れました", byNot: "服が写っていないようです。種類を選んでください。", byFix: "読み取れなかったので、種類を選んでください。",
   worn: "今日これを着た", wornOn: "今日の服として記録ずみ", wornDone: "今日の服を記録しました", repeatT: "同じ服装に注意",
   logT: "着た記録", logEmpty: "コーデを着た日に「今日これを着た」を押すと、よく着る服と、しばらく着ていない服が分かります。", logDays: "記録した日", logUse: "クローゼットの活用度", logTop: "よく着る服", logSleep: "眠っている服", logSleepP: "3週間以上着ていない服です。押すと、その服を使ったコーデをAIスタイリストが考えます。",
-  pkTitle: "旅行の荷物リスト", pkSub: "行き先の天気予報に合わせて、少ない服で毎日のコーデを組み、持ち物リストにします。", pkCity: "行き先", pkDate: "出発日", pkDays: "日数", pkOcc: "旅の目的", pkGo: "荷物リストを作る", pkNeed: "行き先を入れてください", pkFar: "天気予報は16日先までなので、近くなったらもう一度作ってください", pkPast: "出発日が過ぎています", pkSub2: "同じボトムスや靴を何度も使って、荷物を少なくしました。", pkReady: "準備OK", pkClothes: "服", pkOther: "そのほか",
+  pkTitle: "旅行の荷物リスト", pkSub: "行き先の天気予報に合わせて、少ない服で毎日のコーデを組み、持ち物リストにします。", pkCity: "行き先", pkDate: "出発日", pkDays: "日数", pkOcc: "旅の目的", pkGo: "荷物リストを作る", pkNeed: "行き先を入れてください", pkFar: "天気予報が出ているのは9日先までです。もう少し近い日で試してください。", pkPast: "出発日が過ぎています", pkSub2: "同じボトムスや靴を何度も使って、荷物を少なくしました。", pkReady: "準備OK", pkClothes: "服", pkOther: "そのほか",
   rTotal: "相性", rPts: "点", rColor: "色", rScene: "場面", rTemp: "気温",
   chFollow: ["もっと明るく", "もっときれいめに", "もっとカジュアルに", "ジャケットなしで", "もっと暖かく", "別の案"],
   pfTag: "あなたに合わせる", pfT: "好みを教えてください", pfP: "答えるほど、あなたに合ったコーデを選べるようになります。全部あとから変えられます。この内容はこのスマホの中だけに保存されます。",
@@ -31,6 +31,14 @@ ja: {
   shTag: "SNSにシェア", shT: "画像を作りました", shFmt: "大きさ", shStory: "ストーリー 9:16", shPost: "投稿 4:5", shTheme: "デザイン", thNight: "ナイト", thPaper: "ペーパー", thColor: "カラー",
   shSave: "画像を保存・シェア", shHint: "ストーリーは、SNSのボタンが重なる上下をさけて、大事な文字を真ん中に置いています。", shAlt: "シェア用の画像", wrapBtn: "まとめを画像にする",
   unitA: "気温の単位を切りかえる", unitC: "気温を°Cで表示します。", unitF: "気温を°Fで表示します。",
+  plTag: "くわしい診断パック", plOnce: "1回払い", plT: "もっとくわしく、16タイプで知る", plP: "あなたは「{s}」。でも同じタイプでも、明るい色が似合う人、深い色が似合う人がいます。あと4回だけ見比べると、16タイプのどれかが分かります。",
+  plLock: "買うと見られます", pl1: "16タイプのパーソナルカラーと、似合う12色", pl2: "手持ちの服を全部チェックして「似合う・顔から離す」に仕分け", pl3: "似合う色で選んだ「次に買う服リスト」", pl4: "似合うリップ・髪色・アクセの色", pl5: "16タイプの診断カード画像（SNS用）",
+  plCompare: "お店のパーソナルカラー診断は1回5,000円ほど。CLOSET.AIなら手持ちの服の仕分けまでついて、1回払いです。", plBuy: "{p}で買う", plSoon: "もうすぐ買えます（準備中）", plSoonMsg: "いま売り場を準備中です。もう少しお待ちください。", plHave: "解除コードを入れる",
+  plCodeA: "解除コード", plOpen: "開く", plNote: "買ったあとに届く解除コードを入れると、このスマホで使えるようになります。写真はどこにも送られません。", plThanks: "ありがとうございます！くわしい診断パックが使えるようになりました。", plBad: "コードがちがうようです。もう一度確かめてください。",
+  plMine: "くわしい診断パック", plStartT: "16タイプを調べましょう", plStartP: "自撮りで、あと4回だけ色の布を見比べます。写真がないときは、質問2つでも分かります。", plSelfie: "自撮りで始める", plStep: "布", plQ: "顔が明るく、すっきり見えるのはどっち？",
+  plResult: "16タイプの結果", plLip: "似合うリップ", plHair: "似合う髪色", plAcc: "似合うアクセ", plSortT: "手持ちの服の仕分け", plSortP: "似合う色 {g}点・どちらでもない {m}点・顔から離したい {a}点（似合う色の服は {p}%）",
+  plGood: "似合う色の服", plAway: "顔から離して着たい服（ボトムスや小物の近くで使う）", plNone: "まだありません。", plShopT: "次に買う服リスト", plShopP: "似合う色で、まだ持っていない種類を選びました。", plSelf: "この診断は、写真と答えをもとにしたセルフ診断の目安です。光や写真によって結果が変わることがあります。",
+  privacy: "プライバシーと使い方のきまり",
   close: "閉じる", dataBtn: "保存・引っ越し", bnSnap: "撮る",
   bkTag: "データを守る", bkT: "保存と引っ越し", bkP: "服のデータは、このブラウザの中だけに保存されています。スマホを変えたり、ブラウザの履歴を消したりすると消えてしまうので、ときどきファイルに保存しておきましょう。",
   bkLast: "最後に保存", bkNever: "まだ保存していません", bkNow: "いまのデータ", bkUse: "保存場所の使用量",
@@ -86,7 +94,7 @@ ja: {
   wkTitle: "1週間コーデ", wkSub: "天気予報に合わせて、7日分を同じ服が続かないように組みます。", wkDay: "平日の予定", wkEnd: "休日の予定", wkGo: "1週間ぶん作る", wkNeed: "先に場所を決めてください（現在地か都市名）。", wkTap: "日にちを押すと、くわしく見られます。",
   dxTitle: "クローゼット診断", dxSub: "あなたの服から、スタイルのタイプと、着回しの力を読み取ります。", dxGo: "診断する", dxCombos: "相性のいいコーデ", dxWays: "通り", dxStar: "いちばん活躍する服", dxAdd: "これを足すと", dxMore: "通り増える", dxColors: "色のバランス",
   h_1: "撮る", p_1: "服を1枚ずつ撮ると、AIが種類と色を読み取ってクローゼットに入れます。", h_2: "選ぶ", p_2: "行き先と天気から、色の相性ときちんと感で、いちばん合う組み合わせを探します。", h_3: "外に出ない", p_3: "AIはこのスマホやパソコンの中で動きます。写真はどこにも送られず、このブラウザにだけ保存されます。",
-  foot: "最初から入っている服はサンプルです。はじめて写真を読みこむときだけ、AIのデータを読みこみます（Wi-Fiがおすすめ）。", clearSample: "サンプルを消す", credit: "天気データ：Open-Meteo.com（CC BY 4.0）／写真の読み取り：CLIP（Transformers.js）／なんでも話せるAI：LFM2.5-350M（Liquid AI）",
+  foot: "最初から入っている服はサンプルです。はじめて写真を読みこむときだけ、AIのデータを読みこみます（Wi-Fiがおすすめ）。", clearSample: "サンプルを消す", credit: "天気データ：MET Norway（ノルウェー気象研究所・CC BY 4.0）／地名検索：© OpenStreetMap contributors／写真の読み取り：CLIP（Transformers.js）／なんでも話せるAI：LFM2.5-350M（Liquid AI）",
   emptyT: "服を追加しよう", emptyP: "下のクローゼットに服を入れて「コーデを生成」を押すと、ここに今日のコーデが出ます。",
   occs: ["休日", "仕事", "デート", "旅行", "きちんと（式・会食）"], occW: ["休日", "通勤", "デート", "旅コーデ", "お呼ばれ"],
   dows: ["日", "月", "火", "水", "木", "金", "土"], wx: { sun: "晴れ", cloud: "くもり", rain: "雨", snow: "雪", storm: "雷雨", fog: "きり" }
@@ -100,7 +108,7 @@ en: {
   byWish: "Add to wishlist", byBought: "Bought it! Add to closet", byWishT: "Wishlist", byWished: "Added to your wishlist", byAdded: "Added to your closet", byNot: "That doesn't look like clothing. Pick a type.", byFix: "Couldn't read it. Pick a type.",
   worn: "Wore this today", wornOn: "Logged as today's outfit", wornDone: "Logged today's outfit", repeatT: "Repeat alert",
   logT: "Wear log", logEmpty: "Tap \"Wore this today\" on days you wear a look. You'll see your most-worn pieces and the ones gathering dust.", logDays: "Days logged", logUse: "Closet in use", logTop: "Most worn", logSleep: "Sleeping pieces", logSleepP: "Not worn for 3+ weeks. Tap one and the AI stylist builds a look around it.",
-  pkTitle: "Trip packing list", pkSub: "Uses your destination's forecast to plan each day with as few clothes as possible, then turns it into a checklist.", pkCity: "Destination", pkDate: "Leaving", pkDays: "Days", pkOcc: "Trip type", pkGo: "Make my list", pkNeed: "Enter a destination", pkFar: "Forecasts only go 16 days ahead. Try again closer to the trip.", pkPast: "That date has passed", pkSub2: "Bottoms and shoes repeat so your bag stays light.", pkReady: "packed", pkClothes: "Clothes", pkOther: "Everything else",
+  pkTitle: "Trip packing list", pkSub: "Uses your destination's forecast to plan each day with as few clothes as possible, then turns it into a checklist.", pkCity: "Destination", pkDate: "Leaving", pkDays: "Days", pkOcc: "Trip type", pkGo: "Make my list", pkNeed: "Enter a destination", pkFar: "Forecasts only go 9 days out. Try a closer date.", pkPast: "That date has passed", pkSub2: "Bottoms and shoes repeat so your bag stays light.", pkReady: "packed", pkClothes: "Clothes", pkOther: "Everything else",
   rTotal: "Match", rPts: "/100", rColor: "Color", rScene: "Occasion", rTemp: "Weather",
   chFollow: ["Brighter", "Make it smarter", "More casual", "Without the jacket", "Warmer", "Another idea"],
   pfTag: "Make it yours", pfT: "Tell us your taste", pfP: "The more you answer, the better the picks fit you. Change anything later. This stays on this device.",
@@ -119,6 +127,14 @@ en: {
   shTag: "Share", shT: "Your image is ready", shFmt: "Size", shStory: "Story 9:16", shPost: "Post 4:5", shTheme: "Design", thNight: "Night", thPaper: "Paper", thColor: "Color",
   shSave: "Save / share image", shHint: "For stories, key text stays clear of the top and bottom where app buttons sit.", shAlt: "Share image", wrapBtn: "Make a closet recap image",
   unitA: "Switch temperature unit", unitC: "Showing temperatures in °C.", unitF: "Showing temperatures in °F.",
+  plTag: "Full color report", plOnce: "one-time", plT: "Go deeper with 16 types", plP: "You're {s}. But even within one type, some people suit lighter shades and some deeper ones. Four more comparisons reveal which of 16 types you are.",
+  plLock: "Unlocks with purchase", pl1: "Your 16-type result and 12 best colors", pl2: "Your whole closet sorted into \"flattering\" and \"keep away from face\"", pl3: "A next-to-buy list in your colors", pl4: "Best lip, hair and metal colors", pl5: "A 16-type result card for social",
+  plCompare: "An in-salon color analysis costs around ¥5,000. This one sorts your actual closet too, for a single small payment.", plBuy: "Buy for {p}", plSoon: "Coming soon", plSoonMsg: "The store is being set up. Check back soon.", plHave: "Enter unlock code",
+  plCodeA: "Unlock code", plOpen: "Unlock", plNote: "Enter the code you receive after purchase to unlock it on this device. Your photos are never uploaded.", plThanks: "Thank you! The full color report is unlocked.", plBad: "That code doesn't look right. Please check it and try again.",
+  plMine: "Full color report", plStartT: "Find your 16-type", plStartP: "Four more drape comparisons with a selfie. No photo? Two questions work too.", plSelfie: "Start with a selfie", plStep: "Drape", plQ: "Which makes your face look brighter and clearer?",
+  plResult: "Your 16-type result", plLip: "Lip colors", plHair: "Hair colors", plAcc: "Metals", plSortT: "Your closet, sorted", plSortP: "{g} flattering · {m} neutral · {a} keep away from face ({p}% in your colors)",
+  plGood: "In your colors", plAway: "Wear away from your face (near bottoms or as accents)", plNone: "None yet.", plShopT: "Next to buy", plShopP: "Types you don't own yet, in your best colors.", plSelf: "This is a self-assessment guide based on your photo and answers. Lighting and cameras can change results.",
+  privacy: "Privacy & Terms",
   close: "Close", dataBtn: "Backup & move", bnSnap: "Snap",
   bkTag: "Protect your data", bkT: "Backup & moving phones", bkP: "Your closet lives only in this browser. Changing phones or clearing browsing data erases it, so save a backup file now and then.",
   bkLast: "Last backup", bkNever: "Never", bkNow: "Current data", bkUse: "Storage used",
@@ -174,7 +190,7 @@ en: {
   wkTitle: "Week planner", wkSub: "Seven outfits from the forecast, without repeating yesterday's clothes.", wkDay: "Weekdays", wkEnd: "Weekend", wkGo: "Plan my week", wkNeed: "Set a location first (here, or a city).", wkTap: "Tap a day for details.",
   dxTitle: "Closet type", dxSub: "Reads your style type and how far your clothes stretch.", dxGo: "Analyze", dxCombos: "Good outfits", dxWays: "ways", dxStar: "Your hardest-working piece", dxAdd: "Add this for", dxMore: "more outfits", dxColors: "Color balance",
   h_1: "Snap", p_1: "Photograph each item and the AI reads its type and color into your closet.", h_2: "Pick", p_2: "From where you're going and the weather, it finds the best match by color and dressiness.", h_3: "Stays with you", p_3: "The AI runs on this phone or computer. Photos are never uploaded; they stay in this browser.",
-  foot: "The starting items are samples. The AI data downloads once, the first time you add a photo (Wi-Fi recommended).", clearSample: "Remove samples", credit: "Weather data: Open-Meteo.com (CC BY 4.0) / Photo reading: CLIP (Transformers.js) / Chat-anything AI: LFM2.5-350M (Liquid AI)",
+  foot: "The starting items are samples. The AI data downloads once, the first time you add a photo (Wi-Fi recommended).", clearSample: "Remove samples", credit: "Weather data: MET Norway (CC BY 4.0) / Place search: © OpenStreetMap contributors / Photo reading: CLIP (Transformers.js) / Chat-anything AI: LFM2.5-350M (Liquid AI)",
   emptyT: "Add your clothes", emptyP: "Put clothes in your closet below, then tap Generate look to see your outfit here.",
   occs: ["Weekend", "Work", "Date", "Travel", "Formal event"], occW: ["weekend", "commute", "date", "travel look", "guest look"],
   dows: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], wx: { sun: "Sunny", cloud: "Cloudy", rain: "Rain", snow: "Snow", storm: "Storm", fog: "Fog" }
@@ -358,22 +374,47 @@ function explain(c, ctx) {
   return { title, why: s1 + " " + s2, tip: tips.length ? tips[Math.floor(Math.random() * tips.length)] : "", buy, buyQ };
 }
 
-/* ---------- 天気（Open-Meteo・無料・非商用） ---------- */
+/* ---------- 天気（MET Norway・商用でも無料・CC BY 4.0）／地名検索（OpenStreetMap Nominatim） ---------- */
 function wxType(code) { if (code >= 95) return "storm"; if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "snow"; if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return "rain"; if (code === 45 || code === 48) return "fog"; if (code <= 1) return "sun"; return "cloud"; }
 function wxIcon(type) {
   const s = { sun: `<circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>`, cloud: `<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/>`, rain: `<path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>`, snow: `<path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 14z"/><path d="M8 18h.01M12 20h.01M16 18h.01"/>`, storm: `<path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 14z"/><path d="M12 14l-2 4h4l-2 4"/>`, fog: `<path d="M4 9h16M6 13h12M4 17h16"/>` }[type];
   return `<svg class="wxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s}</svg>`;
 }
 const dayTemp = (mx, mn) => Math.round(mx * 0.65 + mn * 0.35);
-async function forecast(loc) {
-  const u = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7`;
-  const r = await fetch(u); if (!r.ok) throw new Error("wx"); const d = (await r.json()).daily;
-  return d.time.map((date, i) => ({ date, code: d.weather_code[i], max: Math.round(d.temperature_2m_max[i]), min: Math.round(d.temperature_2m_min[i]), pop: d.precipitation_probability_max?.[i] ?? 0 }));
+// MET Norwayの天気記号を、アプリの中で使う天気コード（WMO方式）に直す
+function metCode(sym) {
+  const s = String(sym || "").replace(/_(day|night|polartwilight)$/, "");
+  if (/thunder/.test(s)) return 95; if (/snowshowers/.test(s)) return 85; if (/snow/.test(s)) return /heavy/.test(s) ? 75 : /light/.test(s) ? 71 : 73;
+  if (/sleet/.test(s)) return 66; if (/rainshowers/.test(s)) return /heavy/.test(s) ? 82 : 80; if (/rain/.test(s)) return /heavy/.test(s) ? 65 : /light/.test(s) ? 61 : 63;
+  if (s === "fog") return 45; if (s === "cloudy") return 3; if (s === "partlycloudy") return 2; if (s === "fair") return 1; return 0;
 }
+const WX_RANK = c => c >= 95 ? 9 : c >= 85 ? 8 : c >= 71 ? 7 : c === 66 ? 6 : c >= 80 ? 5 : c >= 61 ? 4 : c === 45 ? 3 : c === 3 ? 2 : c === 2 ? 1 : 0;
+async function metDays(loc) {
+  const key = `wx:${(+loc.lat).toFixed(2)},${(+loc.lon).toFixed(2)}`;
+  try { const c = JSON.parse(localStorage.getItem(key) || "null"); if (c && Date.now() - c.at < 3 * 3600e3) return c.days; } catch (e) {}
+  const r = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${(+loc.lat).toFixed(3)}&lon=${(+loc.lon).toFixed(3)}`, { referrerPolicy: "origin" });
+  if (!r.ok) throw new Error("wx");
+  const ts = (await r.json()).properties.timeseries, off = Math.round(loc.lon / 15) * 3600e3, by = new Map();
+  for (const p of ts) {
+    const t0 = Date.parse(p.time) + off, dt = new Date(t0), date = dt.toISOString().slice(0, 10), hr = dt.getUTCHours();
+    const d = by.get(date) || { date, max: -99, min: 99, code: 0, rank: -1, pop: 0 }, det = p.data.instant.details, n6 = p.data.next_6_hours, n1 = p.data.next_1_hours;
+    const tx = n6?.details?.air_temperature_max ?? det.air_temperature, tn = n6?.details?.air_temperature_min ?? det.air_temperature;
+    d.max = Math.max(d.max, tx, det.air_temperature); d.min = Math.min(d.min, tn, det.air_temperature);
+    if (hr >= 6 && hr <= 18) { const sym = (n6 || n1)?.summary?.symbol_code; if (sym) { const c = metCode(sym), rk = WX_RANK(c); if (rk > d.rank) { d.rank = rk; d.code = c; } } }
+    const pp = n6?.details?.probability_of_precipitation ?? n1?.details?.probability_of_precipitation; if (pp != null) { d.pop = Math.max(d.pop, Math.round(pp)); d.hasP = true; }
+    if (hr >= 6 && hr <= 21) d.mm = (d.mm || 0) + (n1?.details?.precipitation_amount ?? (n6 && hr % 6 === 0 ? n6.details?.precipitation_amount || 0 : 0));
+    by.set(date, d);
+  }
+  // 降水確率が無い地域は、雨の量から目安を出す
+  const days = [...by.values()].filter(d => d.max > -99).map(d => ({ date: d.date, code: d.code, max: Math.round(d.max), min: Math.round(d.min), pop: d.hasP ? d.pop : d.mm >= 3 ? 80 : d.mm >= 1 ? 60 : d.mm >= 0.3 ? 40 : d.mm > 0 ? 20 : 0 }));
+  try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), days })); } catch (e) {}
+  return days;
+}
+async function forecast(loc) { const days = await metDays(loc), today = dayStr(); return days.filter(d => d.date >= today).slice(0, 7); }
 async function geocode(name) {
-  const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=${st.lang}`);
-  if (!r.ok) throw new Error("geo"); const j = await r.json(); const g = j.results?.[0]; if (!g) return null;
-  return { lat: +g.latitude.toFixed(3), lon: +g.longitude.toFixed(3), name: g.name };
+  const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=${st.lang}&q=${encodeURIComponent(name)}`, { referrerPolicy: "origin" });
+  if (!r.ok) throw new Error("geo"); const g = (await r.json())[0]; if (!g) return null;
+  return { lat: +(+g.lat).toFixed(3), lon: +(+g.lon).toFixed(3), name: g.name || String(g.display_name || name).split(",")[0] };
 }
 function here() {
   return new Promise((res, rej) => { if (!navigator.geolocation) return rej(new Error("geo")); navigator.geolocation.getCurrentPosition(p => res({ lat: +p.coords.latitude.toFixed(3), lon: +p.coords.longitude.toFixed(3), name: ja() ? "現在地" : "Here" }), rej, { timeout: 9000, maximumAge: 600000 }); });
@@ -563,7 +604,7 @@ function pcChoose(v) {
   else { const q = PCQ[pc.step - n]; if (q.ax === "t") pc.t += v; else pc.d += v; }
   pc.step++;
   if (pc.step >= n + PCQ.length) { const s = pcSeason(pc); st.pc = s; st.pcConf = Math.min(1, (Math.abs(pc.t) + Math.abs(pc.d)) / (pc.img ? 5 : 2)); save(); pc = null; }
-  renderPC(true);
+  renderPC(true); renderPlus();
 }
 function pcClothes(s) {
   const S = SEASONS[s], its = st.items.filter(i => !i.busy);
@@ -606,6 +647,130 @@ function renderPC(anim) {
   ${low ? `<p class="pcnote">${J ? "結果がはっきりしませんでした。明るい場所で、自撮りでもう一度試すと正確になります。" : "The result was borderline. Try again with a selfie in daylight for a clearer answer."}</p>` : ""}
   <p class="pcnote">${J ? "これからのコーデ選びでは、顔に近い服に似合う色を少し優先します。" : "From now on, outfit picks slightly favor your colors near your face."}</p>
   <div class="row sharerow"><button class="btn go" type="button" data-share="pc" data-k="img">${t("saveImg")}</button><button class="btn" type="button" data-share="pc" data-k="x">${t("shareX")}</button><button class="btn" type="button" data-share="pc" data-k="line">LINE</button><button class="btn" type="button" data-pcx="friend">${t("frBtn")}</button><button class="btn" type="button" data-pcx="redo">${J ? "もう一度" : "Retake"}</button></div>`;
+}
+
+/* ---------- 有料：くわしい診断パック（16タイプ） ---------- */
+// 売り場のURL：保護者の方が売り場を作ったら、ここに入れる（空のあいだは「準備中」）
+const BUY_URL = "";
+const PLUS_PRICE = "¥480";
+// 解除コードは、元の文字をここには書かず、確かめるための値（ハッシュ）だけを置く
+const PLUS_HASHES = new Set(["e74dfe216032c72ab4148d6bdede8eaf", "c2aaabd040344c226948c4deaf9b66bd", "d8f1ca8d33e85d4f5ff88bc9c112b51c", "1f00e140b9b853108884a844c28d7f3f", "f7223a5200cf0cc8c5e21b7e5832381c", "ac43a86ad88f972eb80785d7bdbe6835", "0d0d622c34925ec4b2035634d42c7ea0", "4f51ad994781aac70054aa044f5b2515", "64391f2069f68ec996ca566561d3fbc4", "43a96077f6465978ed124e67bf0dfb63", "8f7db46f6f275cb8441ecb5b0b4d2c41", "3f894483f958322cce12fcf890955140", "f6b26e4f9d3b529ccd1ee35d1af0e389", "164cbd8274327e7d69fe57522ca6e9e1", "40673950f033fea5115040afa3607063", "bd6cea20ffaa41e4c213fa05914f3242", "cfab587720865390f67b1642bce3f650", "e32a8b4e01b969128466c19515c19911", "95eb8693ff9828ba6f6aec596f4bab53", "033f2e4c2413c4313ee3062ed8a98a84", "7b278ad5fd5c7002a729f67d65075fa6", "619d59a8520ba9be10d47db98453d1f5", "9ce8750131752d713e202aae671c644c", "1a4b46fea32f5e114d8c504f397ad80d", "28cb49dba913dd8aacf5cf0aedda1530", "341f9f1620e774a4721ea208e278982b", "60d1d7653fb038f1bc69c87dd1de47ee", "b59ab7e272691ca3f1830cd32fc50e28", "70db1a5bf22f549213af702479c49e19", "e1d21cb32d256679eac57982ac4a73c0", "2db877cac9385cd4db61da4d8ac5e0d2", "eb437e4507cb7e2fbb6c42a72b31d2d5", "7c833d085a627bf26a6b302ca5044cc7", "18f11a0073db028ac31b9e8b05c55036", "79b7e1f3d13f018c02670e6e024a7ac3", "b7df0742c4fd26aaa95687c89d5f6575", "1ba0e1c98d2040524b99a368e57bf74c", "2755bba0f64d5204410a62364831ca77", "e1dee6ca8a069e161d903b288c5ea755", "b5efc4a431ee3bd1b04429f1675f8a91", "5242d601903dbb502681bf4f4538cabb", "d7a06ebe01a66ebdf478cb9874cc3562", "e597551844354cab453a1274be97fb26", "4d803cc86ea51ca0d13ea5da200a43b9", "335226656a58a15ead8cf4792afe4df7", "72ad96f20c7cd6f78eb47ad2313bb68e", "9e12b133c247d3849897d0d1531c67d2", "73c52ea9e589ee57d81aabb71fbeb0cf", "86164c48d7cfa88069c60ae47c5e5bfe", "d644a364e6d97afa56af25f5252a3861", "4d23dbdec669ed5289caf04a096ddf9d", "874e7bfebdfbb1769ccaba9aa2534f9d", "1cd40b0af3ed371adba97bd77fe8e28e", "4fe89fbf6410c73d2dee999790fbe012", "dfa22fd31c3cd121ca19c2340d976809", "665d1d5da3e2a362ab5a666061c8fa06", "9aaf15f1a20b0e77a538b7e24677a80e", "f5130cb3bdc379e8adb9f7f90565bd20", "a9f32cfa7de2c1fb57582a44370b7a4c", "c55226cc4651455be4ab21f8ed4bb95f"]);
+const isPlus = () => !!st.plus;
+async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 32); }
+async function redeem(raw) {
+  const code = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^CA/, "");
+  if (code.length !== 10) return false;
+  const full = `CA-${code.slice(0, 5)}-${code.slice(5)}`;
+  if (!PLUS_HASHES.has(await sha(full))) return false;
+  st.plus = { at: dayStr(), h: (await sha(full)).slice(0, 8) }; save(); return true;
+}
+const SUBS = {
+  light: { ja: "ライト", en: "Light", dJ: "明るくやわらかい色で、肌がいちばんきれいに見えます。濃すぎる色は少しだけにしましょう。", dE: "Light, airy shades flatter you most. Keep very dark colors small." },
+  bright: { ja: "ブライト", en: "Bright", dJ: "あざやかで、はっきりした色が得意です。にごった色より、すんだ色を選びましょう。", dE: "Clear, vivid colors are your strength. Choose clean shades over dusty ones." },
+  soft: { ja: "ソフト", en: "Soft", dJ: "少しくすんだ、おだやかな色で上品に見えます。あざやかすぎる色は小物に。", dE: "Gentle, slightly muted colors look elegant on you. Save neon-bright shades for accents." },
+  deep: { ja: "ディープ", en: "Deep", dJ: "深く濃い色で、顔立ちがくっきりします。白より生成りやグレーが合わせやすいです。", dE: "Deep, rich colors sharpen your features. Off-white and grey pair more easily than stark white." }
+};
+const SUB_DEF = { spring: "bright", summer: "soft", autumn: "deep", winter: "bright" };
+const SUB_DRAPES = {
+  spring: [["l", ["#FFD9B8", "ライトピーチ", "Light peach"], ["#C8642C", "テラコッタオレンジ", "Burnt orange"]], ["l", ["#FFF1A8", "クリームイエロー", "Cream yellow"], ["#B8862B", "マスタード", "Mustard"]], ["v", ["#FF6F3C", "あざやかなオレンジ", "Vivid orange"], ["#D9A88C", "くすみピーチ", "Dusty peach"]], ["v", ["#22C2A8", "ターコイズ", "Turquoise"], ["#8FB3A0", "セージ", "Sage"]]],
+  summer: [["l", ["#E8EEF8", "アイスブルー", "Ice blue"], ["#4A5F8C", "スレートブルー", "Slate blue"]], ["l", ["#F4D6E2", "ベビーピンク", "Baby pink"], ["#8C4A66", "プラム", "Plum"]], ["v", ["#4A90E2", "コバルトブルー", "Cobalt"], ["#9AA8BC", "ブルーグレー", "Blue grey"]], ["v", ["#E0607E", "ローズ", "Rose"], ["#C79AA8", "モーブ", "Mauve"]]],
+  autumn: [["l", ["#EBD3B0", "ベージュ", "Beige"], ["#5B3A29", "チョコレート", "Chocolate"]], ["l", ["#D9C27A", "ゴールドベージュ", "Golden beige"], ["#6B5A23", "オリーブ", "Olive"]], ["v", ["#E2681E", "パンプキン", "Pumpkin"], ["#A98C6E", "モカ", "Mocha"]], ["v", ["#1E8A6E", "ピーコックグリーン", "Peacock green"], ["#7A8A6A", "カーキグリーン", "Khaki green"]]],
+  winter: [["l", ["#E6E8F5", "アイシーグレー", "Icy grey"], ["#1A1A3A", "ミッドナイト", "Midnight"]], ["l", ["#F4E1F0", "アイシーピンク", "Icy pink"], ["#4B1F4F", "ダークパープル", "Dark purple"]], ["v", ["#0047FF", "ロイヤルブルー", "Royal blue"], ["#5C6A8A", "スモーキーブルー", "Smoky blue"]], ["v", ["#E6005C", "フューシャ", "Fuchsia"], ["#9A5A72", "くすみベリー", "Dusty berry"]]]
+};
+const SUB_Q = [
+  { ax: "l", qJ: "髪と目の色は、肌と比べてどうですか？", qE: "Compared with your skin, your hair and eyes are…", o: [["やわらかく、差が小さい", "Soft, low contrast", 0.8], ["濃くて、差がはっきり", "Dark, high contrast", -0.8], ["わからない", "Not sure", 0]] },
+  { ax: "v", qJ: "ほめられるのは、どちらの服の時？", qE: "You get more compliments in…", o: [["あざやかで、はっきりした色", "Vivid, clear colors", 0.8], ["おだやかで、落ち着いた色", "Calm, muted colors", -0.8], ["わからない", "Not sure", 0]] }
+];
+const MAKE = {
+  spring: { lip: [["コーラルピンク", "Coral pink", "#F27A6B"], ["オレンジベージュ", "Orange beige", "#E39A6E"], ["ピーチ", "Peach", "#F6A58A"], ["ウォームレッド", "Warm red", "#E0483A"]], hair: [["明るいブラウン", "Light brown"], ["ハニーベージュ", "Honey beige"]], acc: ["ゴールド・ピンクゴールド", "Gold, rose gold"] },
+  summer: { lip: [["ローズピンク", "Rose pink", "#D9668F"], ["ラベンダーピンク", "Lavender pink", "#C98BB9"], ["ベビーピンク", "Baby pink", "#EFA7C0"], ["ラズベリー", "Raspberry", "#B83C6A"]], hair: [["アッシュブラウン", "Ash brown"], ["ソフトブラック", "Soft black"]], acc: ["シルバー・プラチナ", "Silver, platinum"] },
+  autumn: { lip: [["テラコッタ", "Terracotta", "#B5553A"], ["ブリックレッド", "Brick red", "#9C3B2E"], ["モカ", "Mocha", "#9A6A55"], ["キャメル", "Camel", "#C08A4E"]], hair: [["ダークブラウン", "Dark brown"], ["カッパーブラウン", "Copper brown"]], acc: ["ゴールド・ブロンズ", "Gold, bronze"] },
+  winter: { lip: [["ボルドー", "Bordeaux", "#7A1F3D"], ["真っ赤", "True red", "#C8102E"], ["フューシャピンク", "Fuchsia pink", "#E6007E"], ["ベリー", "Berry", "#9A2A5A"]], hair: [["黒", "Black"], ["ダークアッシュ", "Dark ash"]], acc: ["シルバー・プラチナ", "Silver, platinum"] }
+};
+function subPalette(season, sub) {
+  return SEASONS[season].pal.concat(SUB_DRAPES[season].map(d => d[1][0]), SUB_DRAPES[season].map(d => d[2][0])).map(h => {
+    const c = hsl(h); let l = c.l, s = c.s;
+    if (sub === "light") l = Math.min(0.9, l + 0.12); if (sub === "deep") l = Math.max(0.12, l - 0.16);
+    if (sub === "bright") s = Math.min(1, s + 0.18); if (sub === "soft") { s = Math.max(0, s - 0.22); l = l * 0.92 + 0.04; }
+    return hslHex(c.h, s, l);
+  }).filter((h, k, arr) => arr.indexOf(h) === k).slice(0, 12);
+}
+function hslHex(h, s, l) { const f = n => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, "0"); }; return `#${f(0)}${f(8)}${f(4)}`; }
+const subName = (season, sub, J = ja()) => J ? `${SEASONS[season].ja}・${SUBS[sub].ja}` : `${SUBS[sub].en} ${SEASONS[season].en.split(" ")[1]}`;
+// 16タイプの追加テスト（布4回 または 質問2つ）
+let px = null;
+function plusStart() { if (!st.pc) return; px = { step: 0, l: 0, v: 0, img: null }; renderPlus(true); }
+function plusChoose(v) {
+  const D = SUB_DRAPES[st.pc], useD = !!px.img, list = useD ? D : SUB_Q, it = list[px.step];
+  const ax = useD ? it[0] : it.ax; if (ax === "l") px.l += v; else px.v += v; px.step++;
+  if (px.step >= list.length) {
+    const sub = Math.abs(px.l) < 0.5 && Math.abs(px.v) < 0.5 ? SUB_DEF[st.pc] : Math.abs(px.l) >= Math.abs(px.v) ? (px.l > 0 ? "light" : "deep") : (px.v > 0 ? "bright" : "soft");
+    st.pc16 = { season: st.pc, sub, at: dayStr() }; save(); px = null;
+  }
+  renderPlus(true);
+}
+async function plusPhoto(file) { if (!file) return; try { const im = await shrink(file); px = { step: 0, l: 0, v: 0, img: im.data }; renderPlus(true); } catch (e) { status(t("err")); } }
+function plusClothes(season) {
+  const S = SEASONS[season], its = st.items.filter(i => !i.busy), out = { good: [], mid: [], away: [] };
+  for (const i of its) { const c = near(col(i.color)).ja, face = ["top", "outer", "onepiece", "acc"].includes(i.cat);
+    if (S.good.includes(c)) out.good.push(i); else if (S.hard.includes(c) && face) out.away.push(i); else out.mid.push(i); }
+  return out;
+}
+function plusShopping(season) {
+  const S = SEASONS[season], J = ja(), have = new Set(st.items.filter(i => !i.busy && S.good.includes(near(col(i.color)).ja)).map(i => i.kind));
+  const kinds = ["shirt", "sweater", "tshirt", "cardigan", "scarf", "jacket", "dress", "bag"].filter(k => KINDS[k] && !have.has(k) && !(prof().wear === "m" && k === "dress"));
+  return kinds.slice(0, 5).map((k, n) => { const cn = S.good[n % S.good.length], p = PAL.find(x => x[0] === cn); return { name: J ? `${cn}の${KINDS[k][1]}` : `${p ? p[1] : cn} ${KINDS[k][2].toLowerCase()}`, q: J ? `${cn} ${KINDS[k][1]}` : `${p ? p[1] : cn} ${KINDS[k][2]}`, color: p ? p[2] : "#999" }; });
+}
+function renderPlus(anim) {
+  const box = $("plusout"); if (!box) return;
+  const J = ja(); box.hidden = !st.pc; if (!st.pc) return;
+  box.className = "pccard plcard glass" + (anim ? " pop" : "");
+  // 1. まだ買っていない：中身の紹介と、見本
+  if (!isPlus()) {
+    const S = SEASONS[st.pc];
+    box.innerHTML = `<div class="plushead"><span class="pill ai">${t("plTag")}</span><b class="price">${PLUS_PRICE}<small>${t("plOnce")}</small></b></div>
+    <h3>${t("plT")}</h3><p class="why">${t("plP").replace("{s}", J ? S.ja : S.en)}</p>
+    <div class="plteaser"><div class="blur"><b>${J ? S.ja + "・？？？" : "??? " + S.en.split(" ")[1]}</b><span class="pcpal">${subPalette(st.pc, SUB_DEF[st.pc]).slice(0, 8).map(c => `<i style="background:${c}"></i>`).join("")}</span></div><span class="lock">${t("plLock")}</span></div>
+    <ul class="plist">${["pl1", "pl2", "pl3", "pl4", "pl5"].map(k => `<li>${t(k)}</li>`).join("")}</ul>
+    <p class="pcnote">${t("plCompare")}</p>
+    <div class="row"><button class="btn go" type="button" data-pl="buy">${BUY_URL ? t("plBuy").replace("{p}", PLUS_PRICE) : t("plSoon")}</button><button class="btn" type="button" data-pl="code">${t("plHave")}</button></div>
+    <div class="plcode" id="plcode" hidden><input type="text" id="plin" placeholder="CA-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${t("plCodeA")}"><button class="btn go" type="button" data-pl="redeem">${t("plOpen")}</button></div>
+    <p class="pcnote">${t("plNote")} <a href="privacy.html">${t("privacy")}</a></p>`;
+    return;
+  }
+  // 2. 買った：16タイプのテスト中
+  if (px) {
+    const useD = !!px.img, list = useD ? SUB_DRAPES[st.pc] : SUB_Q, it = list[px.step];
+    const dots = `<div class="pcdots">${list.map((_, k) => `<i class="${k < px.step ? "on" : k === px.step ? "now" : ""}"></i>`).join("")}</div>`;
+    if (useD) {
+      const side = (c, v, tag) => `<button type="button" class="drape" data-plv="${v}" style="--dc:${c[0]}"><span class="face"><img src="${px.img}" alt=""></span><span class="cape"></span><b>${tag}　${J ? c[1] : c[2]}</b></button>`;
+      box.innerHTML = `${dots}<span class="pill ai">${t("plStep")} ${px.step + 1} / ${list.length}</span><h3>${t("plQ")}</h3><div class="drapes">${side(it[1], 1, "A")}${side(it[2], -1, "B")}</div><div class="row"><button class="btn sm" type="button" data-plv="0">${J ? "わからない" : "Can't tell"}</button><button class="btn sm" type="button" data-pl="quit">${J ? "やめる" : "Quit"}</button></div>`;
+    } else {
+      box.innerHTML = `${dots}<span class="pill ai">${t("plStep")} ${px.step + 1} / ${list.length}</span><h3>${J ? it.qJ : it.qE}</h3><div class="pcopts">${it.o.map(o => `<button type="button" class="btn" data-plv="${o[2]}">${J ? o[0] : o[1]}</button>`).join("")}</div><div class="row"><button class="btn sm" type="button" data-pl="quit">${J ? "やめる" : "Quit"}</button></div>`;
+    }
+    return;
+  }
+  // 3. 買った・まだ16タイプを出していない
+  if (!st.pc16 || st.pc16.season !== st.pc) {
+    box.innerHTML = `<span class="pill ai">${t("plMine")}</span><h3>${t("plStartT")}</h3><p class="why">${t("plStartP")}</p>
+    <div class="row"><button class="btn go" type="button" data-pl="selfie">${t("plSelfie")}</button><button class="btn" type="button" data-pl="photo">${J ? "写真を選ぶ" : "Choose a photo"}</button><button class="btn" type="button" data-pl="quiz">${J ? "質問だけでやる" : "Questions only"}</button></div>`;
+    return;
+  }
+  // 4. 結果：16タイプ・メイク・髪・アクセ・手持ち服の仕分け・次に買う服
+  const s = st.pc16.season, sub = st.pc16.sub, S = SEASONS[s], M = MAKE[s], pal = subPalette(s, sub), cl = plusClothes(s), shop = plusShopping(s), all2 = cl.good.length + cl.mid.length + cl.away.length;
+  const cards = l => l.length ? `<div class="chlook">${l.slice(0, 8).map(i => `<div class="it"><div class="ph${phc(i)}">${art(i)}</div><span>${esc(nm(i))}</span></div>`).join("")}</div>` : `<p class="pcnote">${t("plNone")}</p>`;
+  const lips = sub === "light" ? M.lip.slice(1, 4) : sub === "deep" ? [M.lip[3], M.lip[0], M.lip[1]] : M.lip.slice(0, 3);
+  const q = x => encodeURIComponent(x);
+  box.innerHTML = `<span class="pill ai">${t("plResult")}</span><h2 class="pcname">${subName(s, sub)}</h2><p class="pcsub">${J ? S.subJ : S.subE} · ${J ? SUBS[sub].ja : SUBS[sub].en}</p>
+  <div class="pcpal p12">${pal.map(c => `<i style="background:${c}" title="${c}"></i>`).join("")}</div>
+  <p class="why">${J ? SUBS[sub].dJ : SUBS[sub].dE}</p>
+  <div class="plgrid"><div><small class="lbl">${t("plLip")}</small>${lips.map(l => `<span class="sw2"><i style="background:${l[2]}"></i>${J ? l[0] : l[1]}</span>`).join("")}</div><div><small class="lbl">${t("plHair")}</small>${M.hair.map(h => `<span class="sw2">${J ? h[0] : h[1]}</span>`).join("")}<small class="lbl">${t("plAcc")}</small><span class="sw2">${J ? M.acc[0] : M.acc[1]}</span></div></div>
+  <div class="plsort"><b>${t("plSortT")}</b><div class="plbar"><i class="g" style="flex:${cl.good.length || 0.0001}"></i><i class="m" style="flex:${cl.mid.length || 0.0001}"></i><i class="a" style="flex:${cl.away.length || 0.0001}"></i></div>
+  <p class="pcnote">${t("plSortP").replace("{g}", cl.good.length).replace("{m}", cl.mid.length).replace("{a}", cl.away.length).replace("{p}", all2 ? Math.round(cl.good.length / all2 * 100) : 0)}</p>
+  <small class="lbl">${t("plGood")}</small>${cards(cl.good)}${cl.away.length ? `<small class="lbl">${t("plAway")}</small>${cards(cl.away)}` : ""}</div>
+  <div class="plshop"><b>${t("plShopT")}</b><p class="pcnote">${t("plShopP")}</p>${shop.map(x => `<div class="shopit"><i style="background:${x.color}"></i><span>${esc(x.name)}</span><a href="https://www.amazon.${J ? "co.jp" : "com"}/s?k=${q(x.q)}" target="_blank" rel="noopener">Amazon</a>${J ? `<a href="https://search.rakuten.co.jp/search/mall/${q(x.q)}/" target="_blank" rel="noopener">${J ? "楽天" : "Rakuten"}</a>` : ""}</div>`).join("")}</div>
+  <p class="pcnote">${t("plSelf")}</p>
+  <div class="row sharerow"><button class="btn go" type="button" data-share="pc16">${t("saveImg")}</button><button class="btn" type="button" data-pl="redo">${J ? "もう一度" : "Retake"}</button></div>`;
 }
 
 /* ---------- シェア画像（1080×1920） ---------- */
@@ -710,6 +875,7 @@ function shareText(what) {
   else if (what === "pc") { const S = SEASONS[st.pc]; text = J ? `わたしのパーソナルカラーは「${S?.ja}」でした。手持ちの服で似合うものもわかる #CLOSETAI #パーソナルカラー診断` : `My personal color is ${S?.en}. It even shows which of my clothes suit me #CLOSETAI`; }
   else if (what === "remix") { const r = rx?.result; text = J ? `憧れコーデ「${rx?.title}」を手持ちの服で再現したら、再現度${r?.score}%でした #CLOSETAI` : `Rebuilt "${rx?.title}" from my own closet: ${r?.score}% match #CLOSETAI`; }
   else if (what === "buy") { text = J ? `買う前にAIに聞いてみたら「${buyR ? t(VERD[buyR.verdict][1]) : ""}」（買い度${buyR?.score}）。手持ちの服とのコーデが${buyR?.more}通り増えるらしい #CLOSETAI` : `Asked AI before buying: "${buyR ? t(VERD[buyR.verdict][1]) : ""}" (buy score ${buyR?.score}), +${buyR?.more} outfits with my closet #CLOSETAI`; }
+  else if (what === "pc16") { const P = st.pc16; text = J ? `16タイプのパーソナルカラーは「${P ? subName(P.season, P.sub, true) : ""}」でした。手持ちの服の仕分けや、似合うリップまでわかる #CLOSETAI #パーソナルカラー診断` : `My 16-type personal color: ${P ? subName(P.season, P.sub, false) : ""}. It even sorted my closet #CLOSETAI`; }
   else if (what === "wrap") { const r = diagnose(); text = J ? `わたしのクローゼットをまとめてみた。${st.items.filter(i => !i.busy).length}着で${r?.combos}通りのコーデが組めるらしい #CLOSETAI` : `My closet, wrapped: ${st.items.filter(i => !i.busy).length} pieces, ${r?.combos} outfits #CLOSETAI`; }
   else { const r = diagnose(), ty = r && TYPES[r.type]; text = J ? `わたしのクローゼットは「${ty?.[0]}」タイプ。手持ちの服で${r?.combos}通りのコーデが組めるらしい #CLOSETAI` : `My closet type is "${ty?.[1]}" — ${r?.combos} outfits from what I already own #CLOSETAI`; }
   return text;
@@ -727,6 +893,7 @@ const FD = (w, s) => `${w} ${s}px Unbounded, "Zen Kaku Gothic New", sans-serif`,
 function seedRand(s) { let x = s || 1; return () => (x = (x * 16807) % 2147483647) / 2147483647; }
 function cardColors(kind) {
   if (kind === "pc" && st.pc && SEASONS[st.pc]) return SEASONS[st.pc].pal.slice(0, 4);
+  if (kind === "pc16" && st.pc16) return subPalette(st.pc16.season, st.pc16.sub).slice(0, 4);
   const L = st.look || { ids: DEF_LOOK }, its = (kind === "look" ? lookItems(L) : st.items.filter(i => !i.busy)).map(i => col(i.color));
   const vivid = its.filter(h => hsl(h).s > 0.25 && hsl(h).l > 0.2 && hsl(h).l < 0.8);
   return (vivid.length ? vivid : its.length ? its : ["#a99bff", "#7cf7ff"]).slice(0, 3);
@@ -893,11 +1060,28 @@ async function drawWrap(x, W, H, T, th, story) {
     let yy = y + 110; for (const [k, v] of lines) { x.fillStyle = T.sub; x.font = FB(600, 26); x.fillText(k, 80 + pw + 60, yy); x.fillStyle = T.ink; x.font = FB(700, 36); let vv = v; while (vv.length > 1 && x.measureText(vv).width > W - 80 - (80 + pw + 60)) vv = vv.slice(0, -2) + "…"; x.fillText(vv, 80 + pw + 60, yy + 46); yy += 110; }
   } else { let yy = y + 20; for (const [k, v] of lines) { x.fillStyle = T.sub; x.font = FB(600, 26); x.fillText(k, 80, yy); x.fillStyle = T.ink; x.font = FB(700, 36); x.fillText(v, 330, yy); yy += 60; } }
 }
+async function drawPC16(x, W, H, T, th, story) {
+  const P = st.pc16, J = ja(); if (!P) throw new Error("none"); const S = SEASONS[P.season], M = MAKE[P.season], pal = subPalette(P.season, P.sub);
+  const box = chrome(x, W, H, T, th, story, J ? "16タイプで、もっとくわしく似合う色を知った" : "My 16-type personal color");
+  let y = box.top + (story ? 50 : 10);
+  x.fillStyle = T.sub; x.font = FB(700, 34); x.fillText(J ? "わたしのパーソナルカラー（16タイプ）" : "My personal color (16 types)", 80, y + 30);
+  const name = subName(P.season, P.sub), ts = fitTitle(x, name, W - 160, story ? 150 : 120, 70, 2); x.font = FD(700, ts);
+  x.fillStyle = th === "color" ? T.ink : (() => { const g = x.createLinearGradient(80, 0, W - 80, 0); pal.slice(0, 4).forEach((c, k) => g.addColorStop(k / 3, c)); return th === "night" ? holoGrad(x, 80, W - 80) : g; })();
+  y = wrap(x, name, 74, y + 50 + ts, W - 160, ts * 1.08);
+  x.fillStyle = T.ink; x.font = FB(700, 38); y = wrap(x, J ? SUBS[P.sub].dJ : SUBS[P.sub].dE, 80, y + 50, W - 160, 52);
+  const n = 12, cols = 6, gap = 12, cw = (W - 160 - gap * (cols - 1)) / cols; y += 36;
+  pal.forEach((c, k) => { const X = 80 + (k % cols) * (cw + gap), Y = y + Math.floor(k / cols) * (cw + gap); x.save(); x.shadowColor = "#00000033"; x.shadowBlur = 10; x.fillStyle = c; rr(x, X, Y, cw, cw, 16); x.fill(); x.restore(); });
+  y += cw * 2 + gap + 70;
+  const lips = P.sub === "light" ? M.lip.slice(1, 4) : P.sub === "deep" ? [M.lip[3], M.lip[0], M.lip[1]] : M.lip.slice(0, 3);
+  x.fillStyle = T.sub; x.font = FB(700, 30); x.fillText(J ? "似合うリップ" : "Lip colors", 80, y); y += 30;
+  let xx = 80; for (const l of lips) { x.fillStyle = l[2]; x.beginPath(); x.arc(xx + 28, y + 30, 28, 0, Math.PI * 2); x.fill(); x.fillStyle = T.ink; x.font = FB(700, 30); const lab = J ? l[0] : l[1]; x.fillText(lab, xx + 70, y + 41); xx += 70 + x.measureText(lab).width + 40; }
+  y += 110; x.fillStyle = T.sub; x.font = FB(700, 30); x.fillText((J ? "髪：" : "Hair: ") + M.hair.map(h => J ? h[0] : h[1]).join(J ? "・" : ", ") + (J ? "　アクセ：" : "   Metals: ") + (J ? M.acc[0] : M.acc[1]), 80, y);
+}
 async function makeCard2(kind, fmt = "story", th = "night") {
   await document.fonts?.ready;
   const W = 1080, H = fmt === "story" ? 1920 : 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
   const T = paintBg(x, W, H, th, kind), story = fmt === "story";
-  if (kind === "look") await drawLook(x, W, H, T, th, story); else if (kind === "pc") await drawPC(x, W, H, T, th, story);
+  if (kind === "look") await drawLook(x, W, H, T, th, story); else if (kind === "pc") await drawPC(x, W, H, T, th, story); else if (kind === "pc16") await drawPC16(x, W, H, T, th, story);
   else if (kind === "wrap") await drawWrap(x, W, H, T, th, story); else await drawDx(x, W, H, T, th, story);
   return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("blob")), "image/png"));
 }
@@ -905,7 +1089,7 @@ async function makeCard2(kind, fmt = "story", th = "night") {
 /* シェアのスタジオ：見た目を選んで、そのまま保存・シェア */
 let studio = null;
 async function openStudio(kind) {
-  const J = ja(), fancy = ["look", "pc", "dx", "wrap"].includes(kind);
+  const J = ja(), fancy = ["look", "pc", "pc16", "dx", "wrap"].includes(kind);
   studio = { kind, fmt: st.shFmt || "story", th: st.shTh || "night", blob: null, n: (studio?.n || 0) + 1 };
   const w = sheet(`<span class="pill ai">${t("shTag")}</span><h2>${t("shT")}</h2>
   <div class="shprev" id="shprev"><div class="shload"><span class="typing"><i></i><i></i><i></i></span></div></div>
@@ -924,7 +1108,7 @@ async function renderStudio() {
   const s = studio, my = ++s.n, box = $("shprev"); if (!box) return;
   box.classList.add("busy"); s.blob = null;
   try {
-    const fancy = ["look", "pc", "dx", "wrap"].includes(s.kind);
+    const fancy = ["look", "pc", "pc16", "dx", "wrap"].includes(s.kind);
     const blob = fancy ? await makeCard2(s.kind, s.fmt, s.th) : await makeCard(s.kind);
     if (my !== s.n) return; s.blob = blob;
     const url = URL.createObjectURL(blob); box.innerHTML = `<img src="${url}" alt="${t("shAlt")}">`; box.classList.remove("busy");
@@ -1193,16 +1377,12 @@ function renderLog() {
 }
 
 /* ---------- 旅行の荷物リスト ---------- */
-async function forecastRange(loc, from, to) {
-  const u = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&start_date=${from}&end_date=${to}`;
-  const r = await fetch(u); if (!r.ok) throw new Error("wx"); const d = (await r.json()).daily;
-  return d.time.map((date, i) => ({ date, code: d.weather_code[i], max: Math.round(d.temperature_2m_max[i]), min: Math.round(d.temperature_2m_min[i]), pop: d.precipitation_probability_max?.[i] ?? 0 }));
-}
+async function forecastRange(loc, from, to) { const days = await metDays(loc); return days.filter(d => d.date >= from && d.date <= to); }
 async function planPack() {
   const J = ja(), city = $("pkcity").value.trim(), n = +$("pkdays").value, from = $("pkdate").value;
   if (!from) return;
   const a = daysAgo(from); if (a > 0) { $("pkst").textContent = t("pkPast"); return; }
-  if (-a + n - 1 > 15) { $("pkst").textContent = t("pkFar"); return; }
+  if (-a + n - 1 > 9) { $("pkst").textContent = t("pkFar"); return; }
   $("pkgo").disabled = true; $("pkst").textContent = t("thinking");
   try {
     const loc = city ? await geocode(city) : st.loc;
@@ -2016,7 +2196,7 @@ function fillPk() {
   d.innerHTML = [2, 3, 4, 5, 6, 7].map(k => `<option value="${k}">${J ? `${k}日間（${k - 1}泊）` : `${k} days`}</option>`).join(""); d.value = dv;
   if (!$("pkdate").value) { const x = new Date(); x.setDate(x.getDate() + 1); $("pkdate").value = dayStr(x); }
 }
-function all(anim) { $("csearch").placeholder = t("csearchPh"); $("csort").innerHTML = ["new", "worn", "sleep", "color", "kind"].map(k => `<option value="${k}"${(st.csort || "new") === k ? " selected" : ""}>${t("so" + k[0].toUpperCase() + k.slice(1))}</option>`).join(""); renderPC(); renderStarter(); renderNudge(); renderJump(); renderStreak(); $("help").setAttribute("aria-label", t("help")); $("help").title = t("help"); renderText(); renderLook(anim); renderWeek(false); renderCloset(); renderWx(); renderCredits(); if (st.tab === "dx") renderDx(false); if (st.tab === "remix") renderLooks(); renderChat(false); renderLLM(); fillPk(); if (buyC && !buyC.busy) buyRun(false); else renderBuy(); renderLog(); renderPack(); document.dispatchEvent(new Event("ca:lang")); }
+function all(anim) { renderPlus(); $("csearch").placeholder = t("csearchPh"); $("csort").innerHTML = ["new", "worn", "sleep", "color", "kind"].map(k => `<option value="${k}"${(st.csort || "new") === k ? " selected" : ""}>${t("so" + k[0].toUpperCase() + k.slice(1))}</option>`).join(""); renderPC(); renderStarter(); renderNudge(); renderJump(); renderStreak(); $("help").setAttribute("aria-label", t("help")); $("help").title = t("help"); renderText(); renderLook(anim); renderWeek(false); renderCloset(); renderWx(); renderCredits(); if (st.tab === "dx") renderDx(false); if (st.tab === "remix") renderLooks(); renderChat(false); renderLLM(); fillPk(); if (buyC && !buyC.busy) buyRun(false); else renderBuy(); renderLog(); renderPack(); document.dispatchEvent(new Event("ca:lang")); }
 function relang(l) {
   st.lang = l;
   const re = L => { if (!L || L.sample) return; Object.assign(L, explain(lookItems(L), { tp: L.tp, occ: L.occ, rain: L.rain })); };
@@ -2062,8 +2242,19 @@ $("pcout").addEventListener("click", e => {
   if (b.dataset.pc != null) { if (pc) pcChoose(+b.dataset.pc); return; }
   const k = b.dataset.pcx;
   if (k === "selfie") $("pcself").click(); else if (k === "photo") $("pcfile").click(); else if (k === "quiz") pcStart(null);
-  else if (k === "quit") { pc = null; renderPC(); } else if (k === "friend") shareFriend(); else if (k === "redo") { st.pc = null; save(); renderPC(true); }
+  else if (k === "quit") { pc = null; renderPC(); } else if (k === "friend") shareFriend(); else if (k === "redo") { st.pc = null; save(); renderPC(true); renderPlus(); }
 });
+$("plusout").addEventListener("click", async e => {
+  const v = e.target.closest("[data-plv]"); if (v) { if (px) plusChoose(+v.dataset.plv); return; }
+  const b = e.target.closest("[data-pl]"); if (!b) return; const k = b.dataset.pl;
+  if (k === "buy") { if (BUY_URL) open(BUY_URL, "_blank", "noopener"); else status(t("plSoonMsg")); }
+  else if (k === "code") { $("plcode").hidden = false; $("plin").focus(); }
+  else if (k === "redeem") { b.disabled = true; const ok = await redeem($("plin").value); b.disabled = false; if (ok) { status(t("plThanks")); renderPlus(true); renderStarter(); } else status(t("plBad")); }
+  else if (k === "quit") { px = null; renderPlus(); } else if (k === "selfie") $("plself").click(); else if (k === "photo") $("plfile").click(); else if (k === "quiz") plusStart();
+  else if (k === "redo") { st.pc16 = null; save(); renderPlus(true); }
+});
+$("plusout").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "plin") $("plusout").querySelector("[data-pl=redeem]").click(); });
+["plself", "plfile"].forEach(id => $(id).addEventListener("change", e => { plusPhoto(e.target.files[0]); e.target.value = ""; }));
 ["pcself", "pcfile"].forEach(id => $(id).addEventListener("change", e => { pcUpload(e.target.files[0]); e.target.value = ""; }));
 $("bycam").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) buyUpload(f); });
 $("byfile").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) buyUpload(f); });
