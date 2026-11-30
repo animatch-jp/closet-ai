@@ -28,6 +28,8 @@ ja: {
   itSample: "見本", itMine: "自分の服", itWorn: "着た回数", itLast: "最後に着た日", itCombos: "組めるコーデ", itPairs: "よく合う服",
   itLook: "この服でコーデを作る", itEdit: "名前・種類・色を直す", itSave: "直す", itSaved: "直しました。",
   itPcGood: "パーソナルカラーで、あなたに似合う色の服です。顔の近くに着ると映えます。", itPcHard: "パーソナルカラーでは少し苦手な色です。顔から離して、ボトムスに近い位置で使うのがおすすめです。",
+  shTag: "SNSにシェア", shT: "画像を作りました", shFmt: "大きさ", shStory: "ストーリー 9:16", shPost: "投稿 4:5", shTheme: "デザイン", thNight: "ナイト", thPaper: "ペーパー", thColor: "カラー",
+  shSave: "画像を保存・シェア", shHint: "ストーリーは、SNSのボタンが重なる上下をさけて、大事な文字を真ん中に置いています。", shAlt: "シェア用の画像", wrapBtn: "まとめを画像にする",
   close: "閉じる", dataBtn: "保存・引っ越し", bnSnap: "撮る",
   bkTag: "データを守る", bkT: "保存と引っ越し", bkP: "服のデータは、このブラウザの中だけに保存されています。スマホを変えたり、ブラウザの履歴を消したりすると消えてしまうので、ときどきファイルに保存しておきましょう。",
   bkLast: "最後に保存", bkNever: "まだ保存していません", bkNow: "いまのデータ", bkUse: "保存場所の使用量",
@@ -113,6 +115,8 @@ en: {
   itSample: "Sample", itMine: "Mine", itWorn: "Times worn", itLast: "Last worn", itCombos: "Outfits", itPairs: "Goes well with",
   itLook: "Build a look with this", itEdit: "Fix name, type or color", itSave: "Save", itSaved: "Updated.",
   itPcGood: "This is one of your personal colors. Wear it near your face.", itPcHard: "A less flattering color for you. Keep it away from your face, like on the bottom.",
+  shTag: "Share", shT: "Your image is ready", shFmt: "Size", shStory: "Story 9:16", shPost: "Post 4:5", shTheme: "Design", thNight: "Night", thPaper: "Paper", thColor: "Color",
+  shSave: "Save / share image", shHint: "For stories, key text stays clear of the top and bottom where app buttons sit.", shAlt: "Share image", wrapBtn: "Make a closet recap image",
   close: "Close", dataBtn: "Backup & move", bnSnap: "Snap",
   bkTag: "Protect your data", bkT: "Backup & moving phones", bkP: "Your closet lives only in this browser. Changing phones or clearing browsing data erases it, so save a backup file now and then.",
   bkLast: "Last backup", bkNever: "Never", bkNow: "Current data", bkUse: "Storage used",
@@ -395,7 +399,7 @@ function renderLook(anim) {
   const wx = L.wx ? `<span class="pill wxp">${wxIcon(wxType(L.wx.code))}${t("wx")[wxType(L.wx.code)]}</span>` : "";
   const q = show.buyQ ? encodeURIComponent(show.buyQ) : "";
   const shops = q ? `<div class="shops"><a href="https://www.amazon.${ja() ? "co.jp" : "com"}/s?k=${q}" target="_blank" rel="noopener">Amazon${t("findAt")}</a>${ja() ? `<a href="https://search.rakuten.co.jp/search/mall/${q}/" target="_blank" rel="noopener">楽天${t("findAt")}</a>` : ""}<a href="https://www.pinterest.com/search/pins/?q=${encodeURIComponent((ja() ? "コーデ " : "outfit ") + show.buyQ)}" target="_blank" rel="noopener">${t("inspo")}</a></div>` : "";
-  $("look").innerHTML = `<div class="meta"><span class="pill ${L.sample ? "" : "ai"}">${L.sample ? t("sampleTag") : L.day === dayStr() && !L.date ? t("dailyTag") : t("aiTag")}</span>${L.date ? `<span class="pill">${esc(fmtDay(L.date))}</span>` : ""}<span class="pill">${esc(t("occs")[L.occ ?? st.occ])}</span><span class="pill">${esc(L.tp)}°C</span>${wx}<span class="pill">${its.length} ${t("items")}</span></div>
+  $("look").innerHTML = `<div class="meta"><span class="pill ${L.sample ? "" : "ai"}">${L.sample ? t("sampleTag") : L.day === dayStr() && !L.date ? t("dailyTag") : t("aiTag")}</span>${L.date ? `<span class="pill">${esc(fmtDay(L.date))}</span>` : ""}<span class="pill">${esc(t("occs")[L.occ ?? st.occ])}</span><span class="pill">${esc(L.tp)}°C</span>${wx}<span class="pill">${its.length} ${t("items")}</span>${L.rate ? `<span class="pill rate">${t("rTotal")} <b>${L.rate.total}</b>${t("rPts")}</span>` : ""}</div>
   <h2 class="ltitle">${esc(show.title)}</h2><p class="why">${esc(show.why)}</p>
   <div class="rig" id="rig">${its.map((i, n) => { const lk = (st.lock || []).includes(i.id); return `<div class="card${lk ? " locked" : ""}" style="--r:${rot[n % 6]}deg;--z:${z[n % 6]}px;--i:${n}"><div class="ph${phc(i)}">${art(i)}</div><p>${esc(nm(i))}</p><small>${t(i.cat)}</small>${L.sample ? "" : `<button type="button" class="lk" data-lock="${esc(i.id)}" aria-pressed="${lk}" aria-label="${lk ? t("lockOffA") : t("lockOnA")}" title="${lk ? t("lockOffA") : t("lockOnA")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="${lk ? "M8 11V7a4 4 0 0 1 8 0v4" : "M8 11V7a4 4 0 0 1 7.5-2"}"/></svg></button>`}</div>`; }).join("")}</div>
   <div class="notes">${!L.sample && repeatNote(L.ids) ? `<div class="note warn"><b>${t("repeatT")}</b>${esc(repeatNote(L.ids))}</div>` : ""}${show.tip ? `<div class="note"><b>${t("tip")}</b>${esc(show.tip)}</div>` : ""}${!L.sample && trendNote(L.ids) ? `<div class="note trend"><b>${t("trendT")}</b>${esc(trendNote(L.ids))}</div>` : ""}${show.buy ? `<div class="note"><b>${t("buy")}</b>${esc(show.buy)}${shops}</div>` : ""}</div>`;
@@ -416,7 +420,7 @@ function gen(again, quiet) {
     if (!r && locks.length) { r = buildLook(base); if (r) setTimeout(() => status(t("lockFail")), 30); }
     $("stage").classList.remove("busy"); $("gen").disabled = $("again").disabled = false;
     if (!r) { status(t("need")); return; }
-    st.look = { ids: r.c.map(i => i.id), occ: st.occ, tp, wx: wx ? { code: wx.code } : null, rain: !!r.ctx.rain, day: dayStr(), ...explain(r.c, r.ctx) };
+    st.look = { ids: r.c.map(i => i.id), occ: st.occ, tp, wx: wx ? { code: wx.code } : null, rain: !!r.ctx.rain, day: dayStr(), rate: rateLook(r.c, r.ctx), ...explain(r.c, r.ctx) };
     save(); renderLook(true); status(quiet ? (prof().name ? (ja() ? t("dailyMsg").replace("おはようございます。", `おはようございます、${prof().name}さん。`) : t("dailyMsg").replace("Good morning.", `Good morning, ${prof().name}.`)) : t("dailyMsg")) : "");
     if (!quiet && innerWidth < 880) $("stage").scrollIntoView({ behavior: "smooth", block: "start" });
   }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 50 : 900);
@@ -690,24 +694,248 @@ async function makeCard(kind) {
   x.fillStyle = holo; x.fillRect(80, H - 150, W - 160, 4);
   return new Promise(res => c.toBlob(res, "image/png"));
 }
-async function share(what, how) {
-  const J = ja(), url = location.href.split("#")[0];
+function shareText(what) {
+  const J = ja();
   let text;
   if (what === "look") { const L = st.look, show = L && !L.sample ? L : sampleTx[st.lang]; text = J ? `今日のコーデは「${show?.title}」。手持ちの服からAIが組んでくれた #CLOSETAI` : `Today's look: "${show?.title}", built by AI from my own closet #CLOSETAI`; }
   else if (what === "pc") { const S = SEASONS[st.pc]; text = J ? `わたしのパーソナルカラーは「${S?.ja}」でした。手持ちの服で似合うものもわかる #CLOSETAI #パーソナルカラー診断` : `My personal color is ${S?.en}. It even shows which of my clothes suit me #CLOSETAI`; }
   else if (what === "remix") { const r = rx?.result; text = J ? `憧れコーデ「${rx?.title}」を手持ちの服で再現したら、再現度${r?.score}%でした #CLOSETAI` : `Rebuilt "${rx?.title}" from my own closet: ${r?.score}% match #CLOSETAI`; }
   else if (what === "buy") { text = J ? `買う前にAIに聞いてみたら「${buyR ? t(VERD[buyR.verdict][1]) : ""}」（買い度${buyR?.score}）。手持ちの服とのコーデが${buyR?.more}通り増えるらしい #CLOSETAI` : `Asked AI before buying: "${buyR ? t(VERD[buyR.verdict][1]) : ""}" (buy score ${buyR?.score}), +${buyR?.more} outfits with my closet #CLOSETAI`; }
+  else if (what === "wrap") { const r = diagnose(); text = J ? `わたしのクローゼットをまとめてみた。${st.items.filter(i => !i.busy).length}着で${r?.combos}通りのコーデが組めるらしい #CLOSETAI` : `My closet, wrapped: ${st.items.filter(i => !i.busy).length} pieces, ${r?.combos} outfits #CLOSETAI`; }
   else { const r = diagnose(), ty = r && TYPES[r.type]; text = J ? `わたしのクローゼットは「${ty?.[0]}」タイプ。手持ちの服で${r?.combos}通りのコーデが組めるらしい #CLOSETAI` : `My closet type is "${ty?.[1]}" — ${r?.combos} outfits from what I already own #CLOSETAI`; }
+  return text;
+}
+
+/* ---------- シェア画像 2：SNSで映える新デザイン（ストーリー9:16／投稿4:5 × 3テーマ） ---------- */
+// ストーリーは上250px・下340pxにSNSのボタンが重なるので、大事な文字はその内側に置く
+const THEMES = {
+  night: { bg: "#07080d", ink: "#ffffff", sub: "#a3a9c2", line: "#ffffff26", frame: "#ffffff", fink: "#14161f", stamp: null },
+  paper: { bg: "#f3efe7", ink: "#141414", sub: "#6e685f", line: "#14141422", frame: "#ffffff", fink: "#141414", stamp: "#e8432e" },
+  color: { bg: null, ink: null, sub: null, line: null, frame: "#ffffff", fink: "#141414", stamp: null }
+};
+const lum = h => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const FD = (w, s) => `${w} ${s}px Unbounded, "Zen Kaku Gothic New", sans-serif`, FB = (w, s) => `${w} ${s}px Inter, "Zen Kaku Gothic New", sans-serif`;
+function seedRand(s) { let x = s || 1; return () => (x = (x * 16807) % 2147483647) / 2147483647; }
+function cardColors(kind) {
+  if (kind === "pc" && st.pc && SEASONS[st.pc]) return SEASONS[st.pc].pal.slice(0, 4);
+  const L = st.look || { ids: DEF_LOOK }, its = (kind === "look" ? lookItems(L) : st.items.filter(i => !i.busy)).map(i => col(i.color));
+  const vivid = its.filter(h => hsl(h).s > 0.25 && hsl(h).l > 0.2 && hsl(h).l < 0.8);
+  return (vivid.length ? vivid : its.length ? its : ["#a99bff", "#7cf7ff"]).slice(0, 3);
+}
+function paintBg(x, W, H, th, kind) {
+  const T = { ...THEMES[th] };
+  if (th === "color") {
+    const cs = cardColors(kind), g = x.createLinearGradient(0, 0, W * 0.4, H);
+    cs.forEach((c, k) => g.addColorStop(cs.length === 1 ? 0 : k / (cs.length - 1), c)); if (cs.length === 1) g.addColorStop(1, cs[0]);
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const avg = cs.reduce((s, c) => s + lum(c), 0) / cs.length, dark = avg < 0.32;
+    x.fillStyle = dark ? "#00000033" : "#ffffff40"; x.fillRect(0, 0, W, H);
+    Object.assign(T, { ink: dark ? "#ffffff" : "#141414", sub: dark ? "#ffffffcc" : "#141414b3", line: dark ? "#ffffff33" : "#14141426" });
+  } else {
+    x.fillStyle = T.bg; x.fillRect(0, 0, W, H);
+    if (th === "night") [["#1e5cff", 0.15, 0.16, 0.65], ["#ff3fb4", 0.92, 0.12, 0.55], ["#27e8d0", 0.55, 0.82, 0.6]].forEach(([cc, cx, cy, r]) => { const g = x.createRadialGradient(cx * W, cy * H, 0, cx * W, cy * H, r * W); g.addColorStop(0, cc + "55"); g.addColorStop(1, cc + "00"); x.fillStyle = g; x.fillRect(0, 0, W, H); });
+  }
+  // 紙のような細かいざらつき
+  const R = seedRand(7); x.save(); x.globalAlpha = th === "night" ? 0.05 : 0.07;
+  for (let k = 0; k < 2600; k++) { x.fillStyle = R() > 0.5 ? "#000" : "#fff"; x.fillRect(R() * W, R() * H, 2, 2); }
+  x.restore();
+  return T;
+}
+function holoGrad(x, x0, x1) { const g = x.createLinearGradient(x0, 0, x1, 0); ["#7cf7ff", "#a99bff", "#ff7ad9", "#e4ff6b"].forEach((s, i) => g.addColorStop(i / 3, s)); return g; }
+function chrome(x, W, H, T, th, story, tagline) {
+  const top = story ? 150 : 70;
+  x.fillStyle = holoGrad(x, 80, 132); rr(x, 80, top - 26, 52, 52, 13); x.fill();
+  x.fillStyle = T.ink; x.font = FD(700, 34); x.textBaseline = "middle"; x.fillText("CLOSET.AI", 148, top); x.textBaseline = "alphabetic";
+  const d = new Date(), J = ja();
+  x.textAlign = "right"; x.fillStyle = T.sub; x.font = FB(600, 28); x.fillText(`${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`, W - 80, top + 10); x.textAlign = "left";
+  if (story) { x.save(); x.globalAlpha = th === "paper" ? 0.08 : 0.12; x.fillStyle = T.ink; x.font = FD(800, 200); const ww = x.measureText("CLOSET.AI").width, fs = Math.floor(200 * (W - 60) / ww); x.font = FD(800, fs); x.textAlign = "center"; x.fillText("CLOSET.AI", W / 2, H - 90); x.restore(); x.textAlign = "left"; }
+  const by = story ? H - 340 - 10 : H - 70;
+  x.strokeStyle = T.line; x.lineWidth = 2; x.beginPath(); x.moveTo(80, by - 64); x.lineTo(W - 80, by - 64); x.stroke();
+  x.fillStyle = T.ink; x.font = FB(700, 30); x.fillText(tagline, 80, by - 18);
+  x.fillStyle = T.sub; x.font = FB(400, 26); x.fillText(location.host + location.pathname.replace(/index\.html$/, ""), 80, by + 20);
+  x.textAlign = "right"; x.fillStyle = T.ink; x.font = FD(700, 30); x.fillText("#CLOSETAI", W - 80, by - 18); x.textAlign = "left";
+  return { top: top + 80, bottom: by - 100 };
+}
+// ポラロイド風の写真フレーム（テープつき）
+async function polaroid(x, item, cx, cy, w, rot, T, label) {
+  const h = w + 74;
+  x.save(); x.translate(cx, cy); x.rotate(rot * Math.PI / 180);
+  x.shadowColor = "#0000004d"; x.shadowBlur = 30; x.shadowOffsetY = 14;
+  x.fillStyle = T.frame; x.fillRect(-w / 2, -h / 2, w, h); x.shadowColor = "transparent";
+  const p = 16, iw = w - p * 2;
+  x.save(); x.beginPath(); x.rect(-w / 2 + p, -h / 2 + p, iw, iw); x.clip(); x.fillStyle = "#e9e6df"; x.fillRect(-w / 2 + p, -h / 2 + p, iw, iw);
+  try { const im = await loadItem(item); const svg = /^data:image\/svg/.test(im.src) || !srcOf(item) || /svg/.test(srcOf(item));
+    if (svg) { x.fillStyle = "#1b1e2c"; x.fillRect(-w / 2 + p, -h / 2 + p, iw, iw); const s = iw * 0.8 / Math.max(im.width || 100, im.height || 100); x.drawImage(im, -((im.width || 100) * s) / 2, -h / 2 + p + (iw - (im.height || 100) * s) / 2, (im.width || 100) * s, (im.height || 100) * s); }
+    else { const s = Math.max(iw / im.width, iw / im.height); x.drawImage(im, -im.width * s / 2, -h / 2 + p + (iw - im.height * s) / 2, im.width * s, im.height * s); } } catch (e) {}
+  x.restore();
+  x.fillStyle = T.fink; x.font = FB(700, Math.round(w * 0.075)); let lab = label; while (lab.length > 1 && x.measureText(lab).width > iw) lab = lab.slice(0, -2) + "…";
+  x.textAlign = "center"; x.fillText(lab, 0, h / 2 - 24); x.textAlign = "left";
+  x.fillStyle = "#ffffffb3"; x.save(); x.translate(0, -h / 2); x.rotate(-3 * Math.PI / 180); x.fillRect(-w * 0.16, -16, w * 0.32, 34); x.restore();
+  x.restore();
+}
+function stamp(x, cx, cy, big, small1, small2, T, th) {
+  x.save(); x.translate(cx, cy); x.rotate(-12 * Math.PI / 180);
+  const r = 108, col0 = th === "paper" ? T.stamp : th === "night" ? null : T.ink;
+  x.lineWidth = 6; x.strokeStyle = col0 || holoGrad(x, -r, r); x.fillStyle = th === "night" ? "#07080dcc" : th === "paper" ? "#f3efe7e6" : "#ffffff26";
+  x.beginPath(); x.arc(0, 0, r, 0, Math.PI * 2); x.fill(); x.stroke();
+  x.setLineDash([6, 8]); x.lineWidth = 3; x.beginPath(); x.arc(0, 0, r - 16, 0, Math.PI * 2); x.stroke(); x.setLineDash([]);
+  x.textAlign = "center"; x.fillStyle = col0 || holoGrad(x, -r, r);
+  x.font = FB(700, 24); x.fillText(small1, 0, -42); x.font = FD(700, 82); x.fillText(big, 0, 34); x.font = FB(700, 24); x.fillText(small2, 0, 70);
+  x.restore(); x.textAlign = "left";
+}
+function fitTitle(x, text, maxW, maxSize, minSize, lines) {
+  if (lines > 1) { x.font = FD(700, maxSize); const w1 = x.measureText(text).width, s1 = Math.floor(maxSize * maxW / w1); if (s1 >= maxSize * 0.68) return Math.min(maxSize, s1); }
+  let s = maxSize; for (; s > minSize; s -= 4) { x.font = FD(700, s); let n = 1, line = ""; for (const ch of [...text]) { const tst = line + ch; if (x.measureText(tst).width > maxW && line) { n++; line = ch; } else line = tst; } if (n <= lines) break; }
+  return s;
+}
+async function drawLook(x, W, H, T, th, story) {
+  const L = st.look || { ids: DEF_LOOK, sample: true, occ: 0, tp: 16 }, its = lookItems(L).slice(0, 6), show = L.sample ? sampleTx[st.lang] : L, J = ja();
+  const box = chrome(x, W, H, T, th, story, J ? "手持ちの服から、AIが選んだ今日のコーデ" : "Today's look, picked by AI from my closet");
+  let y = box.top + (story ? 40 : 10);
+  const d = L.date ? new Date(L.date + "T12:00:00") : new Date(), dw = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"][d.getDay()];
+  x.fillStyle = T.ink; x.font = FD(700, story ? 120 : 96); x.fillText(`${d.getMonth() + 1}.${d.getDate()}`, 76, y + (story ? 100 : 80));
+  const dx0 = 76 + x.measureText(`${d.getMonth() + 1}.${d.getDate()}`).width + 20;
+  x.font = FD(700, story ? 40 : 34); x.fillStyle = T.sub; x.fillText(dw, dx0, y + (story ? 96 : 76));
+  y += story ? 150 : 118;
+  const info = [st.loc && L.wx ? st.loc.name : null, L.wx ? t("wx")[wxType(L.wx.code)] : null, `${L.tp}°C`, t("occs")[L.occ ?? 0]].filter(Boolean).join("  ·  ");
+  x.font = FB(600, 30); x.fillStyle = T.sub; x.fillText(info, 80, y);
+  y += story ? 40 : 30;
+  const ts = fitTitle(x, show.title, W - 160, story ? 92 : 76, 52, 2); x.font = FD(700, ts); x.fillStyle = T.ink; y = wrap(x, show.title, 80, y + ts, W - 160, ts * 1.12);
+  // 服の写真を、体の順（上→下）に、左右交互に少しずらして並べる
+  const whyH = story ? 110 : 0, area = { x: 80, y: y + 36, w: W - 160, h: box.bottom - y - 36 - whyH };
+  const n = its.length, ord = its.slice().sort((a, b) => ORDER[a.cat] - ORDER[b.cat]), rows = n <= 1 ? 1 : Math.ceil(n / 2);
+  const pw = Math.max(180, Math.min(area.w * (n <= 2 ? 0.5 : 0.47), (area.h - (rows - 1) * 20) / rows - 74));
+  const ph = pw + 74, step = rows > 1 ? (area.h - ph) / (rows - 1) : 0, off = Math.max(0, Math.min(56, area.h - rows * ph - (rows - 1) * 20));
+  const R = seedRand(n * 31 + (L.ids || []).join("").length);
+  for (let k = 0; k < n; k++) {
+    const row = Math.floor(k / 2), left = k % 2 === 0, last = k === n - 1 && n % 2 === 1;
+    const cx = last ? area.x + area.w / 2 : area.x + (left ? pw / 2 + 10 : area.w - pw / 2 - 10) + (R() - 0.5) * 24;
+    const cy = area.y + ph / 2 + row * step + (left || last ? 0 : off) + (R() - 0.5) * 6;
+    await polaroid(x, ord[k], cx, cy, pw, (R() - 0.5) * 10, T, nm(ord[k]));
+  }
+  if (L.rate) stamp(x, W - 80 - 108, box.top + (story ? 40 : 10) + (story ? 70 : 52), String(L.rate.total), J ? "相性" : "MATCH", J ? "点" : "/100", T, th);
+  if (story) { x.fillStyle = T.ink; x.font = FB(600, 30); const why = show.why || ""; wrap(x, why.length > 58 ? why.slice(0, 56) + "…" : why, 80, box.bottom - 50, W - 160, 44); }
+}
+async function drawPC(x, W, H, T, th, story) {
+  const S = SEASONS[st.pc], J = ja(); if (!S) throw new Error("none");
+  const box = chrome(x, W, H, T, th, story, J ? "自撮りで、似合う色を見つけた" : "Found my colors with one selfie");
+  let y = box.top + (story ? 60 : 20);
+  x.fillStyle = T.sub; x.font = FB(700, 34); x.fillText(J ? "わたしのパーソナルカラーは" : "My personal color is", 80, y + 30);
+  const ts = fitTitle(x, J ? S.ja : S.en, W - 160, story ? 210 : 170, 90, 1); x.font = FD(700, ts);
+  x.fillStyle = th === "color" ? T.ink : (th === "paper" ? S.pal[0] === "#111111" ? "#141414" : (() => { const g = x.createLinearGradient(80, 0, W - 80, 0); S.pal.slice(0, 4).forEach((c, k) => g.addColorStop(k / 3, c)); return g; })() : holoGrad(x, 80, W - 80));
+  y += 40 + ts; x.fillText(J ? S.ja : S.en, 72, y);
+  x.fillStyle = T.ink; x.font = FB(700, 40); y = wrap(x, J ? S.subJ : S.subE, 80, y + 70, W - 160, 54);
+  // 色見本（ペンキの色見本カード風）
+  const n = 8, gap = 14, cw = (W - 160 - gap * 3) / 4, ch = cw * 0.8; y += 40;
+  for (let k = 0; k < n; k++) {
+    const X = 80 + (k % 4) * (cw + gap), Y = y + Math.floor(k / 4) * (ch + gap);
+    x.save(); x.shadowColor = "#00000033"; x.shadowBlur = 16; x.shadowOffsetY = 6; x.fillStyle = "#fff"; rr(x, X, Y, cw, ch, 14); x.fill(); x.restore();
+    x.fillStyle = S.pal[k]; rr(x, X + 8, Y + 8, cw - 16, ch - 52, 9); x.fill();
+    x.fillStyle = "#6e685f"; x.font = FB(600, 20); x.fillText(S.pal[k].toUpperCase(), X + 14, Y + ch - 18);
+  }
+  y += ch * 2 + gap + 60;
+  const cl = pcClothes(st.pc).good.slice(0, 3);
+  const pwc = Math.min(260, box.bottom - y - 30 - 74 - 20);
+  if (cl.length && story && pwc > 150) {
+    x.fillStyle = T.sub; x.font = FB(700, 30); x.fillText(J ? "クローゼットの中の、似合う服" : "From my closet, in my colors", 80, y); y += 30;
+    const pw = pwc; for (let k = 0; k < cl.length; k++) await polaroid(x, cl[k], 80 + (W - 160) / 6 + k * (W - 160) / 3, y + (pw + 74) / 2 + 10, pw, [-4, 3, -2][k], T, nm(cl[k]));
+    y += pw + 120;
+  }
+  else { x.fillStyle = T.sub; x.font = FB(400, 32); wrap(x, J ? S.tipJ : S.tipE, 80, Math.min(y, box.bottom - 40), W - 160, 46); }
+}
+async function drawDx(x, W, H, T, th, story) {
+  const r = diagnose(), J = ja(); if (!r) throw new Error("none"); const ty = TYPES[r.type];
+  const box = chrome(x, W, H, T, th, story, J ? "手持ちの服で、クローゼット診断" : "My closet, diagnosed");
+  let y = box.top + (story ? 60 : 20);
+  x.fillStyle = T.sub; x.font = FB(700, 34); x.fillText(J ? "わたしのクローゼットは" : "My closet type", 80, y + 30);
+  const ts = fitTitle(x, J ? ty[0] : ty[1], W - 160, story ? 140 : 116, 70, 2); x.font = FD(700, ts); x.fillStyle = th === "night" ? holoGrad(x, 80, W - 80) : T.ink;
+  y = wrap(x, J ? ty[0] : ty[1], 76, y + 50 + ts, W - 160, ts * 1.1);
+  x.fillStyle = T.ink; x.font = FB(400, 36); y = wrap(x, J ? ty[2] : ty[3], 80, y + 50, W - 160, 52);
+  y += 40; await bigStats(x, W, y, T, th, [[String(r.n), J ? "着の服" : "pieces"], [String(r.combos), J ? "通りのコーデ" : "outfits"]]);
+  y += 230; colorStrip(x, 80, y, W - 160, 56, st.items.filter(i => !i.busy));
+  if (r.star && story) { y += 120; const pw = Math.min(300, box.bottom - y - 74 - 10); if (pw > 160) { x.fillStyle = T.sub; x.font = FB(700, 30); x.fillText(J ? "いちばん活躍する服" : "Hardest-working piece", 80, y + 40); await polaroid(x, r.star, W - 80 - pw / 2 - 20, y + (pw + 74) / 2 - 10, pw, 4, T, nm(r.star)); } }
+}
+function bigStats(x, W, y, T, th, arr) {
+  const cw = (W - 160 - 30) / arr.length;
+  arr.forEach(([v, l], k) => { const X = 80 + k * (cw + 30); x.strokeStyle = T.line; x.lineWidth = 2; rr(x, X, y, cw, 190, 26); x.stroke();
+    x.fillStyle = th === "night" ? holoGrad(x, X, X + cw) : T.ink; x.font = FD(700, v.length > 3 ? 84 : 104); x.fillText(v, X + 30, y + 118); x.fillStyle = T.sub; x.font = FB(700, 28); x.fillText(l, X + 32, y + 166); });
+}
+function colorStrip(x, X, Y, w, h, items) {
+  const cs = items.map(i => col(i.color)).sort((a, b) => hsl(a).h - hsl(b).h); if (!cs.length) return;
+  x.save(); rr(x, X, Y, w, h, h / 2); x.clip(); const sw = w / cs.length; cs.forEach((c, k) => { x.fillStyle = c; x.fillRect(X + k * sw, Y, sw + 1, h); }); x.restore();
+  x.strokeStyle = "#ffffff55"; x.lineWidth = 2; rr(x, X, Y, w, h, h / 2); x.stroke();
+}
+// クローゼットのまとめ（年まとめ風）
+async function drawWrap(x, W, H, T, th, story) {
+  const J = ja(), its = st.items.filter(i => !i.busy), r = diagnose(), Wi = wearInfo(), p = prof();
+  const box = chrome(x, W, H, T, th, story, J ? "わたしのクローゼット、まとめてみた" : "My closet, wrapped");
+  let y = box.top + (story ? 50 : 10);
+  x.fillStyle = T.sub; x.font = FB(700, 34); x.fillText(p.name ? (J ? `${p.name}の` : `${p.name}'s`) : (J ? "わたしの" : "MY"), 80, y + 30);
+  x.font = FD(700, story ? 132 : 110); x.fillStyle = th === "night" ? holoGrad(x, 80, W - 80) : T.ink; x.fillText("CLOSET", 72, y + 40 + (story ? 120 : 100));
+  x.font = FD(700, story ? 132 : 110); x.fillText(String(new Date().getFullYear()), 72, y + 40 + (story ? 250 : 210));
+  y += story ? 330 : 270;
+  await bigStats(x, W, y, T, th, [[String(its.length), J ? "着の服" : "pieces"], [String(r ? r.combos : 0), J ? "通りのコーデ" : "outfits"]]);
+  y += 230; colorStrip(x, 80, y, W - 160, 60, its); y += 100;
+  const top = its.filter(i => Wi.cnt[i.id]).sort((a, b) => Wi.cnt[b.id] - Wi.cnt[a.id])[0] || (r && r.star);
+  const lines = [[J ? "タイプ" : "Type", r ? (J ? TYPES[r.type][0] : TYPES[r.type][1]) : "—"], [J ? "似合う色" : "Colors", st.pc && SEASONS[st.pc] ? (J ? SEASONS[st.pc].ja : SEASONS[st.pc].en) : (J ? "まだ診断していない" : "Not tested")], [J ? "着た記録" : "Days logged", (st.log || []).length ? `${(st.log || []).length}${J ? "日" : ""}` : (J ? "これから" : "Starting now")]];
+  if (story && top) {
+    const pw = 330; await polaroid(x, top, 80 + pw / 2, y + (pw + 74) / 2 + 10, pw, -4, T, nm(top));
+    x.fillStyle = T.sub; x.font = FB(700, 28); x.fillText(Wi.cnt[top.id] ? (J ? `いちばん着た服・${Wi.cnt[top.id]}回` : `Most worn · ${Wi.cnt[top.id]}×`) : (J ? "いちばん活躍する服" : "MVP piece"), 80 + pw + 60, y + 50);
+    let yy = y + 110; for (const [k, v] of lines) { x.fillStyle = T.sub; x.font = FB(600, 26); x.fillText(k, 80 + pw + 60, yy); x.fillStyle = T.ink; x.font = FB(700, 36); let vv = v; while (vv.length > 1 && x.measureText(vv).width > W - 80 - (80 + pw + 60)) vv = vv.slice(0, -2) + "…"; x.fillText(vv, 80 + pw + 60, yy + 46); yy += 110; }
+  } else { let yy = y + 20; for (const [k, v] of lines) { x.fillStyle = T.sub; x.font = FB(600, 26); x.fillText(k, 80, yy); x.fillStyle = T.ink; x.font = FB(700, 36); x.fillText(v, 330, yy); yy += 60; } }
+}
+async function makeCard2(kind, fmt = "story", th = "night") {
+  await document.fonts?.ready;
+  const W = 1080, H = fmt === "story" ? 1920 : 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  const T = paintBg(x, W, H, th, kind), story = fmt === "story";
+  if (kind === "look") await drawLook(x, W, H, T, th, story); else if (kind === "pc") await drawPC(x, W, H, T, th, story);
+  else if (kind === "wrap") await drawWrap(x, W, H, T, th, story); else await drawDx(x, W, H, T, th, story);
+  return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("blob")), "image/png"));
+}
+
+/* シェアのスタジオ：見た目を選んで、そのまま保存・シェア */
+let studio = null;
+async function openStudio(kind) {
+  const J = ja(), fancy = ["look", "pc", "dx", "wrap"].includes(kind);
+  studio = { kind, fmt: st.shFmt || "story", th: st.shTh || "night", blob: null, n: (studio?.n || 0) + 1 };
+  const w = sheet(`<span class="pill ai">${t("shTag")}</span><h2>${t("shT")}</h2>
+  <div class="shprev" id="shprev"><div class="shload"><span class="typing"><i></i><i></i><i></i></span></div></div>
+  ${fancy ? `<div class="shopt"><div class="seg" role="group" aria-label="${t("shFmt")}">${[["story", t("shStory")], ["post", t("shPost")]].map(([v, l]) => `<button type="button" data-shf="${v}" aria-pressed="${studio.fmt === v}">${l}</button>`).join("")}</div>
+  <div class="seg" role="group" aria-label="${t("shTheme")}">${[["night", t("thNight")], ["paper", t("thPaper")], ["color", t("thColor")]].map(([v, l]) => `<button type="button" data-sht="${v}" aria-pressed="${studio.th === v}"><i class="sw ${v}"></i>${l}</button>`).join("")}</div></div>` : ""}
+  <div class="row"><button class="btn go" type="button" id="shsave">${t("shSave")}</button></div>
+  <div class="row shlinks"><button class="btn sm" type="button" data-sh="x">X</button><button class="btn sm" type="button" data-sh="th">Threads</button><button class="btn sm" type="button" data-sh="line">LINE</button><button class="btn sm" type="button" data-close>${t("close")}</button></div>
+  <p class="gsmall">${t("shHint")}</p>`, "shsheet");
+  w.querySelectorAll("[data-shf]").forEach(b => b.onclick = () => { studio.fmt = st.shFmt = b.dataset.shf; save(); w.querySelectorAll("[data-shf]").forEach(z => z.setAttribute("aria-pressed", z === b)); renderStudio(); });
+  w.querySelectorAll("[data-sht]").forEach(b => b.onclick = () => { studio.th = st.shTh = b.dataset.sht; save(); w.querySelectorAll("[data-sht]").forEach(z => z.setAttribute("aria-pressed", z === b)); renderStudio(); });
+  w.querySelectorAll("[data-sh]").forEach(b => b.onclick = () => share(kind, b.dataset.sh));
+  $("shsave").onclick = studioSave;
+  renderStudio();
+}
+async function renderStudio() {
+  const s = studio, my = ++s.n, box = $("shprev"); if (!box) return;
+  box.classList.add("busy"); s.blob = null;
+  try {
+    const fancy = ["look", "pc", "dx", "wrap"].includes(s.kind);
+    const blob = fancy ? await makeCard2(s.kind, s.fmt, s.th) : await makeCard(s.kind);
+    if (my !== s.n) return; s.blob = blob;
+    const url = URL.createObjectURL(blob); box.innerHTML = `<img src="${url}" alt="${t("shAlt")}">`; box.classList.remove("busy");
+    box.dataset.fmt = fancy ? s.fmt : "story";
+  } catch (e) { box.innerHTML = `<p class="gsmall">${t("madeFail")}</p>`; box.classList.remove("busy"); }
+}
+async function studioSave() {
+  const s = studio; if (!s || !s.blob) return;
+  const file = new File([s.blob], `closet-ai-${s.kind}-${s.fmt}.png`, { type: "image/png" }), text = shareText(s.kind);
+  try { if (navigator.canShare && navigator.canShare({ files: [file] }) && (isIOS() || isAndroid())) { await navigator.share({ files: [file], text }); st.shared = (st.shared || 0) + 1; save(); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(s.blob); a.download = file.name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000); st.shared = (st.shared || 0) + 1; save(); status(t("made"));
+}
+
+async function share(what, how) {
+  const url = location.origin + location.pathname, text = shareText(what);
   if (how === "x") return void window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, "_blank", "noopener");
   if (how === "th") return void window.open(`https://www.threads.net/intent/post?text=${encodeURIComponent(text + " " + url)}`, "_blank", "noopener");
   if (how === "line") return void window.open(`https://line.me/R/share?text=${encodeURIComponent(text + " " + url)}`, "_blank", "noopener");
-  try {
-    const blob = await makeCard(what); const file = new File([blob], `closet-ai-${what}.png`, { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    const prev = $("preview"); prev.src = URL.createObjectURL(blob); prev.hidden = false; status(t("made"));
-  } catch (e) { if (e?.name !== "AbortError") status(t("madeFail")); }
+  openStudio(what);
 }
 
 /* ---------- クローゼット ---------- */
@@ -1621,7 +1849,7 @@ async function shareFriend() {
 }
 function friendFromURL() {
   const m = location.search.match(/[?&]f=([a-z0-9.\-]+)/i); if (!m) return null;
-  const f = {}; m[1].split("-").forEach(x => { const [k, v] = x.split("."); if (k === "pc" && SEASONS[v]) f.pc = v; if (k === "ty" && TYPES[+v]) f.ty = +v; });
+  const f = {}; m[1].split("-").forEach(x => { const [k, v] = x.split("."); if (k === "pc" && SEASONS[v]) f.pc = v; if (k === "ty" && TYPES[v]) f.ty = v; });
   return f.pc || f.ty != null ? f : null;
 }
 function showFriend() {
@@ -1707,6 +1935,7 @@ function renderOverview() {
   <div class="ovnums"><div><b>${all2.length}</b><small>${t("ovAll")}</small></div><div><b>${d ? d.combos : 0}</b><small>${t("ovCombos")}</small></div><div><b>${own.length ? Math.round(used / own.length * 100) : 0}<em>%</em></b><small>${t("ovUsed")}</small></div></div>
   <div class="ovcats">${per.map(([c, n]) => `<button type="button" data-f="${c}" class="${n ? "" : "zero"}" aria-pressed="${st.filter === c}"><b>${n}</b><small>${t(c)}</small></button>`).join("")}</div>
   ${colors.length ? `<div class="ovcol" title="${t("ovColT")}">${colors.map(c => `<i style="background:${c}"></i>`).join("")}</div><small class="lbl">${t("ovColT")}${d ? `：${t("famN")[Object.keys(d.fam).sort((a, b) => d.fam[b] - d.fam[a])[0]]}` : ""}</small>` : ""}
+  <button class="btn sm go wrapbtn" type="button" data-share="wrap">${t("wrapBtn")}</button>
   ${missing.length ? `<p class="ovmiss">${t("ovMiss").replace("{x}", missing.join(J ? "・" : ", "))}</p>` : d && d.add ? `<p class="ovmiss ok">${t("ovNext").replace("{x}", esc(d.add.name)).replace("{n}", d.add.more)}</p>` : ""}`;
   $("ovprof").onclick = () => openProf();
 }
