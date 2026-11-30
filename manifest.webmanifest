@@ -1,7 +1,7 @@
 {
   "name": "CLOSET.AI 手持ちの服でAIコーデ",
   "short_name": "CLOSET.AI",
-  "description": "手持ちの服を撮るだけで、天気と予定に合わせたコーデをAIが提案。",
+  "description": "手持ちの服を撮るだけで、天気と予定に合わせたコーデをAIが提案。AI outfits from the clothes you already own.",
   "lang": "ja",
   "start_url": "./?src=app",
   "scope": "./",

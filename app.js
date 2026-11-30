@@ -30,6 +30,7 @@ ja: {
   itPcGood: "パーソナルカラーで、あなたに似合う色の服です。顔の近くに着ると映えます。", itPcHard: "パーソナルカラーでは少し苦手な色です。顔から離して、ボトムスに近い位置で使うのがおすすめです。",
   shTag: "SNSにシェア", shT: "画像を作りました", shFmt: "大きさ", shStory: "ストーリー 9:16", shPost: "投稿 4:5", shTheme: "デザイン", thNight: "ナイト", thPaper: "ペーパー", thColor: "カラー",
   shSave: "画像を保存・シェア", shHint: "ストーリーは、SNSのボタンが重なる上下をさけて、大事な文字を真ん中に置いています。", shAlt: "シェア用の画像", wrapBtn: "まとめを画像にする",
+  unitA: "気温の単位を切りかえる", unitC: "気温を°Cで表示します。", unitF: "気温を°Fで表示します。",
   close: "閉じる", dataBtn: "保存・引っ越し", bnSnap: "撮る",
   bkTag: "データを守る", bkT: "保存と引っ越し", bkP: "服のデータは、このブラウザの中だけに保存されています。スマホを変えたり、ブラウザの履歴を消したりすると消えてしまうので、ときどきファイルに保存しておきましょう。",
   bkLast: "最後に保存", bkNever: "まだ保存していません", bkNow: "いまのデータ", bkUse: "保存場所の使用量",
@@ -117,6 +118,7 @@ en: {
   itPcGood: "This is one of your personal colors. Wear it near your face.", itPcHard: "A less flattering color for you. Keep it away from your face, like on the bottom.",
   shTag: "Share", shT: "Your image is ready", shFmt: "Size", shStory: "Story 9:16", shPost: "Post 4:5", shTheme: "Design", thNight: "Night", thPaper: "Paper", thColor: "Color",
   shSave: "Save / share image", shHint: "For stories, key text stays clear of the top and bottom where app buttons sit.", shAlt: "Share image", wrapBtn: "Make a closet recap image",
+  unitA: "Switch temperature unit", unitC: "Showing temperatures in °C.", unitF: "Showing temperatures in °F.",
   close: "Close", dataBtn: "Backup & move", bnSnap: "Snap",
   bkTag: "Protect your data", bkT: "Backup & moving phones", bkP: "Your closet lives only in this browser. Changing phones or clearing browsing data erases it, so save a backup file now and then.",
   bkLast: "Last backup", bkNever: "Never", bkNow: "Current data", bkUse: "Storage used",
@@ -208,7 +210,14 @@ const near = h => { if (nearMemo.has(h)) return nearMemo.get(h); const [r, g, b]
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 
 let st = { lang: "ja", items: SAMPLE.slice(), look: null, occ: 0, filter: "all", loc: null, wkOcc: [1, 0], week: null, tab: "today" };
-try { const s = JSON.parse(localStorage.getItem("closet.v5") || "null"); if (s && Array.isArray(s.items)) st = Object.assign(st, s); } catch (e) {}
+// 気温の単位：アメリカなどは°F。中では°Cで計算して、表示だけ切りかえる
+const F_REGIONS = /-(US|LR|MM|BS|BZ|KY|PW|FM|MH)$/i;
+const useF = () => (st.unit || (F_REGIONS.test(navigator.language || "") ? "F" : "C")) === "F";
+const deg = (c, unit = true) => { const v = Math.round(+c); return useF() ? `${Math.round(v * 9 / 5 + 32)}°${unit ? "F" : ""}` : `${v}°${unit ? "C" : ""}`; };
+let savedState = null;
+try { const s = JSON.parse(localStorage.getItem("closet.v5") || "null"); if (s && Array.isArray(s.items)) { st = Object.assign(st, s); savedState = s; } } catch (e) {}
+// 言語：URLの ?lang= が最優先。はじめての人は、スマホの言語に合わせる
+{ const q = (location.search.match(/[?&]lang=(ja|en)\b/) || [])[1]; if (q) st.lang = q; else if (!savedState) st.lang = /^ja\b/i.test(navigator.language || "ja") ? "ja" : "en"; }
 let sampleTx = {}, lastDel = null, pendingImg = null, clf = null, clfLoading = null, wxToday = null;
 const t = k => T[st.lang][k] ?? k;
 const ja = () => st.lang === "ja";
@@ -323,9 +332,9 @@ function explain(c, ctx) {
   else { title = J ? `カラフルな${occ}` : `Colorful ${occ}`; s1 = J ? "色を重ねて、明るく元気な印象にしました。" : "Layering colors keeps it bright and upbeat."; }
   const outer = A.find(a => a.k.cat === "outer"), top = A.find(a => a.k.cat === "top" || a.k.cat === "onepiece");
   let s2;
-  if (outer) s2 = J ? `${ctx.tp}°Cなので、${nm(outer.i)}を羽織って調節できるようにしました。` : `At ${ctx.tp}°C, the ${nm(outer.i).toLowerCase()} lets you layer up or down.`;
-  else if (ctx.tp >= 24) s2 = J ? `${ctx.tp}°Cと暖かいので、軽い${kn(top)}で涼しく過ごせます。` : `At ${ctx.tp}°C, a light ${kn(top)} keeps you cool.`;
-  else s2 = J ? `${ctx.tp}°Cなら、羽織りなしでちょうどいい重さです。` : `At ${ctx.tp}°C, no extra layer is needed.`;
+  if (outer) s2 = J ? `${deg(ctx.tp)}なので、${nm(outer.i)}を羽織って調節できるようにしました。` : `At ${deg(ctx.tp)}, the ${nm(outer.i).toLowerCase()} lets you layer up or down.`;
+  else if (ctx.tp >= 24) s2 = J ? `${deg(ctx.tp)}と暖かいので、軽い${kn(top)}で涼しく過ごせます。` : `At ${deg(ctx.tp)}, a light ${kn(top)} keeps you cool.`;
+  else s2 = J ? `${deg(ctx.tp)}なら、羽織りなしでちょうどいい重さです。` : `At ${deg(ctx.tp)}, no extra layer is needed.`;
   const tips = [], has = k => A.some(a => a.i.kind === k);
   const sh = A.find(a => a.k.cat === "shoes"), bg = A.find(a => a.k.cat === "acc");
   if (ctx.rain) tips.push(J ? `雨の予報なので、${sh ? nm(sh.i) + "なら足もとも安心。" : "濡れても平気な靴で。"}折りたたみ傘を忘れずに。` : `Rain is forecast, so ${sh ? "the " + nm(sh.i).toLowerCase() + " keep your feet safe" : "pick shoes that can get wet"}. Bring an umbrella.`);
@@ -374,7 +383,7 @@ async function applyLocation(loc) {
   st.loc = loc; save();
   try {
     const days = await forecast(loc); wxToday = days[0]; st.days = days; save();
-    $("temp").value = dayTemp(wxToday.max, wxToday.min); $("tv").textContent = $("temp").value + "°C";
+    $("temp").value = dayTemp(wxToday.max, wxToday.min); $("tv").textContent = deg(+$("temp").value);
     renderWx(); status("");
     return days;
   } catch (e) { status(t("wxFail")); throw e; }
@@ -382,7 +391,7 @@ async function applyLocation(loc) {
 function renderWx() {
   const box = document.querySelectorAll(".wxnow");
   const d = wxToday, loc = st.loc;
-  box.forEach(b => { b.innerHTML = d && loc ? `${wxIcon(wxType(d.code))}<b>${esc(loc.name)}</b><span>${t("wx")[wxType(d.code)]} ${d.max}° / ${d.min}°${d.pop ? ` ・ ${ja() ? "降水" : "rain"} ${d.pop}%` : ""}</span>` : ""; b.hidden = !(d && loc); });
+  box.forEach(b => { b.innerHTML = d && loc ? `${wxIcon(wxType(d.code))}<b>${esc(loc.name)}</b><span>${t("wx")[wxType(d.code)]} ${deg(d.max, false)} / ${deg(d.min, false)}${d.pop ? ` ・ ${ja() ? "降水" : "rain"} ${d.pop}%` : ""}</span>` : ""; b.hidden = !(d && loc); });
 }
 async function locHere() { try { status("…"); await applyLocation(await here()); } catch (e) { status(t("geoFail")); } }
 async function locCity(name) { if (!name.trim()) return; try { status("…"); const g = await geocode(name.trim()); if (!g) { status(t("noCity")); return; } await applyLocation(g); } catch (e) { status(t("wxFail")); } }
@@ -399,7 +408,7 @@ function renderLook(anim) {
   const wx = L.wx ? `<span class="pill wxp">${wxIcon(wxType(L.wx.code))}${t("wx")[wxType(L.wx.code)]}</span>` : "";
   const q = show.buyQ ? encodeURIComponent(show.buyQ) : "";
   const shops = q ? `<div class="shops"><a href="https://www.amazon.${ja() ? "co.jp" : "com"}/s?k=${q}" target="_blank" rel="noopener">Amazon${t("findAt")}</a>${ja() ? `<a href="https://search.rakuten.co.jp/search/mall/${q}/" target="_blank" rel="noopener">楽天${t("findAt")}</a>` : ""}<a href="https://www.pinterest.com/search/pins/?q=${encodeURIComponent((ja() ? "コーデ " : "outfit ") + show.buyQ)}" target="_blank" rel="noopener">${t("inspo")}</a></div>` : "";
-  $("look").innerHTML = `<div class="meta"><span class="pill ${L.sample ? "" : "ai"}">${L.sample ? t("sampleTag") : L.day === dayStr() && !L.date ? t("dailyTag") : t("aiTag")}</span>${L.date ? `<span class="pill">${esc(fmtDay(L.date))}</span>` : ""}<span class="pill">${esc(t("occs")[L.occ ?? st.occ])}</span><span class="pill">${esc(L.tp)}°C</span>${wx}<span class="pill">${its.length} ${t("items")}</span>${L.rate ? `<span class="pill rate">${t("rTotal")} <b>${L.rate.total}</b>${t("rPts")}</span>` : ""}</div>
+  $("look").innerHTML = `<div class="meta"><span class="pill ${L.sample ? "" : "ai"}">${L.sample ? t("sampleTag") : L.day === dayStr() && !L.date ? t("dailyTag") : t("aiTag")}</span>${L.date ? `<span class="pill">${esc(fmtDay(L.date))}</span>` : ""}<span class="pill">${esc(t("occs")[L.occ ?? st.occ])}</span><span class="pill">${deg(L.tp)}</span>${wx}<span class="pill">${its.length} ${t("items")}</span>${L.rate ? `<span class="pill rate">${t("rTotal")} <b>${L.rate.total}</b>${t("rPts")}</span>` : ""}</div>
   <h2 class="ltitle">${esc(show.title)}</h2><p class="why">${esc(show.why)}</p>
   <div class="rig" id="rig">${its.map((i, n) => { const lk = (st.lock || []).includes(i.id); return `<div class="card${lk ? " locked" : ""}" style="--r:${rot[n % 6]}deg;--z:${z[n % 6]}px;--i:${n}"><div class="ph${phc(i)}">${art(i)}</div><p>${esc(nm(i))}</p><small>${t(i.cat)}</small>${L.sample ? "" : `<button type="button" class="lk" data-lock="${esc(i.id)}" aria-pressed="${lk}" aria-label="${lk ? t("lockOffA") : t("lockOnA")}" title="${lk ? t("lockOffA") : t("lockOnA")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="${lk ? "M8 11V7a4 4 0 0 1 8 0v4" : "M8 11V7a4 4 0 0 1 7.5-2"}"/></svg></button>`}</div>`; }).join("")}</div>
   <div class="notes">${!L.sample && repeatNote(L.ids) ? `<div class="note warn"><b>${t("repeatT")}</b>${esc(repeatNote(L.ids))}</div>` : ""}${show.tip ? `<div class="note"><b>${t("tip")}</b>${esc(show.tip)}</div>` : ""}${!L.sample && trendNote(L.ids) ? `<div class="note trend"><b>${t("trendT")}</b>${esc(trendNote(L.ids))}</div>` : ""}${show.buy ? `<div class="note"><b>${t("buy")}</b>${esc(show.buy)}${shops}</div>` : ""}</div>`;
@@ -450,7 +459,7 @@ function renderWeek(anim) {
   const g = $("weekgrid");
   if (!st.week) { g.innerHTML = ""; return; }
   g.classList.toggle("drop", !!anim);
-  g.innerHTML = st.week.map((d, n) => { const its = lookItems(d); return `<button type="button" class="day glass" data-day="${n}" style="--i:${n}"><span class="dh"><b>${esc(fmtDay(d.date))}</b>${wxIcon(wxType(d.code))}</span><span class="dt">${d.max}° / ${d.min}°${d.pop >= 30 ? ` ・ ${d.pop}%` : ""}</span><span class="dthumbs">${its.slice(0, 4).map(i => `<span class="ph${phc(i)}">${art(i)}</span>`).join("")}</span><span class="dn">${esc(d.title)}</span><span class="pill">${esc(t("occs")[d.occ])}</span></button>`; }).join("");
+  g.innerHTML = st.week.map((d, n) => { const its = lookItems(d); return `<button type="button" class="day glass" data-day="${n}" style="--i:${n}"><span class="dh"><b>${esc(fmtDay(d.date))}</b>${wxIcon(wxType(d.code))}</span><span class="dt">${deg(d.max, false)} / ${deg(d.min, false)}${d.pop >= 30 ? ` ・ ${d.pop}%` : ""}</span><span class="dthumbs">${its.slice(0, 4).map(i => `<span class="ph${phc(i)}">${art(i)}</span>`).join("")}</span><span class="dn">${esc(d.title)}</span><span class="pill">${esc(t("occs")[d.occ])}</span></button>`; }).join("");
 }
 
 /* ---------- 画面：診断 ---------- */
@@ -619,7 +628,7 @@ async function makeCard(kind) {
   if (kind === "look") {
     const L = st.look || { ids: DEF_LOOK, sample: true, occ: 0, tp: 16 }, its = lookItems(L);
     const show = L.sample ? sampleTx[st.lang] : L;
-    x.fillStyle = "#9aa1bb"; x.font = B(36); x.fillText(`${t("occs")[L.occ ?? 0]} ・ ${L.tp}°C${L.wx ? " ・ " + t("wx")[wxType(L.wx.code)] : ""}`, 80, 270);
+    x.fillStyle = "#9aa1bb"; x.font = B(36); x.fillText(`${t("occs")[L.occ ?? 0]} ・ ${deg(L.tp)}${L.wx ? " ・ " + t("wx")[wxType(L.wx.code)] : ""}`, 80, 270);
     if (L.rate) { x.save(); x.textAlign = "right"; let rx0 = W - 80; x.font = B(32); x.fillStyle = "#9aa1bb"; const u = t("rPts"); x.fillText(u, rx0, 285); rx0 -= x.measureText(u).width + 8; x.font = F(700, 64); x.fillStyle = holo; x.fillText(String(L.rate.total), rx0, 285); rx0 -= x.measureText(String(L.rate.total)).width + 14; x.font = B(32); x.fillStyle = "#9aa1bb"; x.fillText(t("rTotal"), rx0, 285); x.restore(); }
     x.fillStyle = "#fff"; x.font = F(700, 76); let y = wrap(x, show.title, 80, 370, W - 160, 92);
     const n = Math.min(its.length, 6), cols = n <= 4 ? 2 : 3, gap = 30, cw = (W - 160 - gap * (cols - 1)) / cols;
@@ -797,7 +806,7 @@ async function drawLook(x, W, H, T, th, story) {
   const dx0 = 76 + x.measureText(`${d.getMonth() + 1}.${d.getDate()}`).width + 20;
   x.font = FD(700, story ? 40 : 34); x.fillStyle = T.sub; x.fillText(dw, dx0, y + (story ? 96 : 76));
   y += story ? 150 : 118;
-  const info = [st.loc && L.wx ? st.loc.name : null, L.wx ? t("wx")[wxType(L.wx.code)] : null, `${L.tp}°C`, t("occs")[L.occ ?? 0]].filter(Boolean).join("  ·  ");
+  const info = [st.loc && L.wx ? st.loc.name : null, L.wx ? t("wx")[wxType(L.wx.code)] : null, `${deg(L.tp)}`, t("occs")[L.occ ?? 0]].filter(Boolean).join("  ·  ");
   x.font = FB(600, 30); x.fillStyle = T.sub; x.fillText(info, 80, y);
   y += story ? 40 : 30;
   const ts = fitTitle(x, show.title, W - 160, story ? 92 : 76, 52, 2); x.font = FD(700, ts); x.fillStyle = T.ink; y = wrap(x, show.title, 80, y + ts, W - 160, ts * 1.12);
@@ -1225,7 +1234,7 @@ function renderPack(anim) {
   const total = its.length + P.extras.length, done = Object.values(P.done).filter(Boolean).length;
   box.classList.toggle("pop", !!anim);
   box.innerHTML = `<div class="pkhead"><div><span class="pill ai">${esc(P.name)}</span><h3>${J ? `${P.plan.length}日間で、服は${its.length}点だけ` : `${P.plan.length} days, just ${its.length} pieces`}</h3><p class="why sm">${t("pkSub2")}</p></div><div class="pkprog"><b>${done}</b>/${total}<small>${t("pkReady")}</small></div></div>
-  <div class="pkdays">${P.plan.map(d => { const L = d.ids.map(byId).filter(Boolean).sort((a, b) => ORDER[a.cat] - ORDER[b.cat]); return `<div class="pkd"><span class="dh"><b>${esc(fmtDay(d.date))}</b>${wxIcon(wxType(d.code))}</span><span class="dt">${d.max}° / ${d.min}°${d.pop >= 30 ? ` ・ ${d.pop}%` : ""}</span><span class="dthumbs">${L.slice(0, 5).map(i => `<span class="ph${phc(i)}">${art(i)}</span>`).join("")}</span></div>`; }).join("")}</div>
+  <div class="pkdays">${P.plan.map(d => { const L = d.ids.map(byId).filter(Boolean).sort((a, b) => ORDER[a.cat] - ORDER[b.cat]); return `<div class="pkd"><span class="dh"><b>${esc(fmtDay(d.date))}</b>${wxIcon(wxType(d.code))}</span><span class="dt">${deg(d.max, false)} / ${deg(d.min, false)}${d.pop >= 30 ? ` ・ ${d.pop}%` : ""}</span><span class="dthumbs">${L.slice(0, 5).map(i => `<span class="ph${phc(i)}">${art(i)}</span>`).join("")}</span></div>`; }).join("")}</div>
   <div class="pklists"><div><b class="lbl">${t("pkClothes")}</b>${its.map(i => `<label class="pki"><input type="checkbox" data-pk="${esc(i.id)}"${P.done[i.id] ? " checked" : ""}><span class="ph${phc(i)}">${art(i)}</span><span>${esc(nm(i))}</span></label>`).join("")}</div>
   <div><b class="lbl">${t("pkOther")}</b>${P.extras.map((x, k) => `<label class="pki"><input type="checkbox" data-pk="x${k}"${P.done["x" + k] ? " checked" : ""}><span>${esc(x)}</span></label>`).join("")}</div></div>`;
 }
@@ -1289,8 +1298,9 @@ const OPP = { bright: "calm", calm: "bright", smart: "casual", casual: "smart" }
 const tagsOf = s => Object.keys(TAGW).filter(k => moodOf(s)[k]);
 function lookReq(q) {
   const di = dayOf(q), d = di != null && st.days ? st.days[di] : null, ev = eventOf(q);
-  const num = q.match(/(-?\d{1,2})\s*(度|℃|°|c\b)/i);
-  let tp = num ? +num[1] : d ? dayTemp(d.max, d.min) : +$("temp").value;
+  const num = q.match(/(-?\d{1,3})\s*(度|℃|℉|°\s*[cf]?|[cf]\b|degrees?)/i);
+  const isF = num && (/℉|f/i.test(num[2]) || (useF() && !/℃|c/i.test(num[2])));
+  let tp = num ? (isF ? Math.round((+num[1] - 32) * 5 / 9) : +num[1]) : d ? dayTemp(d.max, d.min) : +$("temp").value;
   if (!num && !d) { if (/寒|冷え|cold|freezing/i.test(q)) tp = Math.min(tp, 8); else if (/暑|hot/i.test(q)) tp = Math.max(tp, 28); else if (/涼し|cool/i.test(q)) tp = 18; }
   if (!num && /スキー|スノボ|雪山|ski|snowboard/i.test(q)) tp = Math.min(tp, 2);
   const an = anchorOf(q), tags = tagsOf(q + " " + (ev ? ev.mood : ""));
@@ -1410,7 +1420,7 @@ const dayWord = r => r.day == null || r.day === 0 ? (ja() ? "今日" : "today") 
 function helloText() { const p = prof(), h = helloText0(); if (!p.name) return h; return ja() ? h.replace(/^こんにちは！/, `こんにちは、${p.name}さん！`) : h.replace(/^Hi!/, `Hi ${p.name}!`); }
 function helloText0() {
   const J = ja(), d = wxToday, loc = st.loc;
-  if (d && loc) return J ? `こんにちは！今日の${loc.name}は${t("wx")[wxType(d.code)]}、最高${d.max}°C・最低${d.min}°Cです。「今日なに着る？」と聞いてくれれば、天気に合わせてすぐ選びます。` : `Hi! ${loc.name} today: ${t("wx")[wxType(d.code)].toLowerCase()}, ${d.max}° / ${d.min}°. Ask "what should I wear today?" and I'll match the weather.`;
+  if (d && loc) return J ? `こんにちは！今日の${loc.name}は${t("wx")[wxType(d.code)]}、最高${deg(d.max)}・最低${deg(d.min)}です。「今日なに着る？」と聞いてくれれば、天気に合わせてすぐ選びます。` : `Hi! ${loc.name} today: ${t("wx")[wxType(d.code)].toLowerCase()}, ${deg(d.max, false)} / ${deg(d.min, false)}. Ask "what should I wear today?" and I'll match the weather.`;
   return t("chHello");
 }
 function lookAnswer(r, mode, did) {
@@ -1424,7 +1434,7 @@ function lookAnswer(r, mode, did) {
   else if (r.ev && r.ev.ja) ex.title = ex.title.replace(t("occW")[r.occ], J ? r.ev.ja : r.ev.en.replace(/^(a|an|the) /, ""));
   const ids = res.c.slice().sort((a, b) => ORDER[a.cat] - ORDER[b.cat]).map(i => i.id), rate = rateLook(res.c, res.ctx);
   lastQ = { r, ids };
-  const wx = r.d ? `${t("wx")[wxType(r.d.code)]}・${r.tp}°C` : `${r.tp}°C`;
+  const wx = r.d ? `${t("wx")[wxType(r.d.code)]}・${deg(r.tp)}` : `${deg(r.tp)}`;
   const place = r.ev && r.ev.ja ? (J ? r.ev.ja : r.ev.en) : t("occW")[r.occ];
   let lead;
   if (mode === "again") lead = pick(J ? ["では、こちらはどうでしょう。", "ちがう組み合わせも作ってみました。", "こういうのもありです。"] : ["How about this one instead?", "Here's a different take.", "This works too."]);
@@ -1475,7 +1485,7 @@ function ruleAnswer(q, intent) {
   }
   if (intent === "wx") {
     if (!st.days || !st.loc) { out.text = J ? "場所がまだわかりません。下のボタンで現在地を使うか、「今日」のページで都市名を入れてください。" : "I don't know where you are yet. Use your location below, or type a city on the Today page."; out.acts = ["here"]; return out; }
-    out.text = st.days.slice(0, 3).map((d, n) => `${n === 0 ? (J ? "今日" : "Today") : n === 1 ? (J ? "明日" : "Tomorrow") : fmtDay(d.date)}：${t("wx")[wxType(d.code)]} ${d.max}° / ${d.min}°${d.pop >= 30 ? (J ? `（雨 ${d.pop}%）` : ` (rain ${d.pop}%)`) : ""}`).join("\n") + "\n" + (J ? `（${st.loc.name}）「明日の服は？」と聞いてくれれば、天気に合わせて選びます。` : `(${st.loc.name}) Ask "what should I wear tomorrow?" and I'll match the forecast.`);
+    out.text = st.days.slice(0, 3).map((d, n) => `${n === 0 ? (J ? "今日" : "Today") : n === 1 ? (J ? "明日" : "Tomorrow") : fmtDay(d.date)}：${t("wx")[wxType(d.code)]} ${deg(d.max, false)} / ${deg(d.min, false)}${d.pop >= 30 ? (J ? `（雨 ${d.pop}%）` : ` (rain ${d.pop}%)`) : ""}`).join("\n") + "\n" + (J ? `（${st.loc.name}）「明日の服は？」と聞いてくれれば、天気に合わせて選びます。` : `(${st.loc.name}) Ask "what should I wear tomorrow?" and I'll match the forecast.`);
     return out;
   }
   if (intent === "hi") { out.text = J ? (/おはよ/.test(q) ? "おはようございます！" : /こんばん/.test(q) ? "こんばんは！" : "") + helloText().replace(/^こんにちは！/, (/おはよ|こんばん/.test(q) ? "" : "こんにちは！")) : helloText(); return out; }
@@ -1515,7 +1525,7 @@ function closetText() {
 }
 function sysPrompt(rule) {
   const J = ja(), d = st.days && st.days[0];
-  const wx = d && st.loc ? (J ? `今日の天気（${st.loc.name}）：${t("wx")[wxType(d.code)]}、最高${d.max}°C、最低${d.min}°C` : `Today's weather (${st.loc.name}): ${t("wx")[wxType(d.code)]}, high ${d.max}°C, low ${d.min}°C`) : "";
+  const wx = d && st.loc ? (J ? `今日の天気（${st.loc.name}）：${t("wx")[wxType(d.code)]}、最高${deg(d.max)}、最低${deg(d.min)}` : `Today's weather (${st.loc.name}): ${t("wx")[wxType(d.code)]}, high ${deg(d.max)}, low ${deg(d.min)}`) : "";
   const base = J ? `あなたは「CLOSET.AI」のAIスタイリストです。明るく、やさしい日本語で、短く（3文くらい）答えます。むずかしい言葉や、たとえ話・詩のような言い方は使いません。服の話では、色の相性・きちんと感・気温など、具体的な理由を言います。\nユーザーの手持ちの服：\n${closetText()}\n${wx}\n手持ちにない服を、持っているように言ってはいけません。`
     : `You are the AI stylist inside CLOSET.AI. Reply in friendly, simple English in about 3 sentences. No metaphors or poetic language; give concrete reasons (color match, dressiness, temperature).\nThe user's closet:\n${closetText()}\n${wx}\nNever pretend the user owns clothes that aren't listed.`;
   if (!rule || !rule.look || rule.look.only) return base + (rule && rule.text ? (J ? `\n参考情報：${rule.text}` : `\nFacts to use: ${rule.text}`) : "");
@@ -1818,11 +1828,19 @@ const TRENDS = [
   { k: ["coat"], ja: "ダッフルなどクラシックなコート", en: "Classic coats", pJ: "ダッフルコートのような、昔ながらのコートを今の着方で。", pE: "Traditional coats like the duffle, styled the modern way." },
   { c: ["緑", "茶色", "グレー", "赤", "えんじ"], ja: "今季の色：緑・茶色・グレー・赤", en: "Season colors: green, brown, grey, red", pJ: "グリーンとブラウンは秋冬の注目色。メンズではあざやかな赤も話題です。1点だけ差し色に使うのが簡単です。", pE: "Green and brown lead the season, and bold red stands out in menswear. Use one as an accent." }
 ];
+const TRENDS_INTL = [
+  { k: ["blazer", "jacket"], ja: "細身のテーラリング", en: "Slim tailoring", pJ: "海外のランウェイでは、すっきりした細身のジャケットが主役でした。", pE: "Slim tailoring and structured shapes ruled the Fall 2026 runways. A sharp jacket is the easiest way in." },
+  { k: ["coat", "down", "jacket"], ja: "主役になるアウター", en: "Statement outerwear", pJ: "目立つアウターが今季のカギです。", pE: "Statement outerwear is the key buy of the season, often with an '80s feel." },
+  { k: ["sweater", "cardigan"], ja: "定番ニット", en: "Timeless knits", pJ: "フェアアイル柄など、昔ながらのニットが人気です。", pE: "Timeless knitwear, Fair Isle included, is back. An old favorite sweater is right on trend." },
+  { k: ["onepiece", "dress"], ja: "ミニマルなワンピース", en: "The minimalist dress", pJ: "シンプルなワンピースが注目されています。", pE: "The clean, minimalist dress is a key piece this season." },
+  { c: ["紫", "緑", "赤", "えんじ", "黄色", "キャメル"], ja: "今季の色：紫・深い緑・黄土色・赤", en: "Season colors: purple, bottle green, ochre, red", pJ: "紫や深い緑、赤が今季の色です。", pE: "Purple, bottle green, ochre and red are the standout colors. Use one as an accent with neutrals." }
+];
+const trendSet = () => ja() ? TRENDS : TRENDS_INTL;
 function trendAnswer() {
-  const J = ja(), its = st.items.filter(i => !i.busy);
-  const hits = TRENDS.map(T => ({ T, items: its.filter(i => (T.k && T.k.includes(i.kind)) || (T.c && T.c.includes(near(col(i.color)).ja))) })).filter(x => x.items.length);
-  const lines = TRENDS.slice(0, 5).map(T => `・${J ? T.ja : T.en}`).join("\n");
-  const head = J ? `2026-27年の秋冬は「クラシック」と「エレガンス」への回帰がキーワードです。\n${lines}` : `Fall/Winter 2026-27 is all about a return to classic and elegant.\n${lines}`;
+  const J = ja(), its = st.items.filter(i => !i.busy), TRENDS = trendSet();
+  const hits = TRENDS.map(T => ({ T, items: its.filter(i => (T.k && (T.k.includes(i.kind) || T.k.includes(i.cat))) || (T.c && T.c.includes(near(col(i.color)).ja))) })).filter(x => x.items.length);
+  const lines = TRENDS.slice(0, 5).map(T => `${J ? "・" : "• "}${J ? T.ja : T.en}`).join("\n");
+  const head = J ? `2026-27年の秋冬は「クラシック」と「エレガンス」への回帰がキーワードです。\n${lines}` : `The Fall 2026 runways favored polished, wearable pieces over extreme trends.\n${lines}`;
   if (!hits.length) return { text: head + (J ? "\nあなたのクローゼットには、まだトレンドの服が見つかりませんでした。「買う前チェック」で、トレンドの服が手持ちに合うか調べられます。" : "\nNothing in your closet matches yet. Use Before you buy to see if a trend piece fits your wardrobe."), acts: [] };
   const best = hits[0], piece = best.items[0];
   const res = lookAnswer({ ...lookReq(""), must: piece.id }, "look");
@@ -1830,8 +1848,8 @@ function trendAnswer() {
   return res;
 }
 function trendNote(ids) {
-  const its = ids.map(byId).filter(Boolean);
-  for (const T of TRENDS) { const i = its.find(x => (T.k && T.k.includes(x.kind)) || (T.c && T.c.includes(near(col(x.color)).ja))); if (i) return (ja() ? `「${nm(i)}」は今季（2026-27秋冬）の注目。${T.pJ}` : `Your ${nm(i).toLowerCase()} is on trend for FW 2026-27. ${T.pE}`); }
+  const its = ids.map(byId).filter(Boolean), TRENDS = trendSet();
+  for (const T of TRENDS) { const i = its.find(x => (T.k && T.k.includes(x.kind)) || (T.c && T.c.includes(near(col(x.color)).ja))); if (i) return (ja() ? `「${nm(i)}」は今季（2026-27秋冬）の注目。${T.pJ}` : `Your ${nm(i).toLowerCase()} is on trend for Fall 2026. ${T.pE}`); }
   return "";
 }
 
@@ -1972,6 +1990,10 @@ function renderText() {
   document.documentElement.lang = st.lang;
   document.querySelectorAll("[data-t]").forEach(e => { const v = t(e.dataset.t); if (e.hasAttribute("data-html")) e.innerHTML = v; else e.textContent = v; });
   document.querySelectorAll("[data-ph]").forEach(e => e.placeholder = t(e.dataset.ph));
+  document.querySelectorAll('[data-t="hWx"]').forEach(e => { e.textContent = e.textContent.replace(/16°C/, deg(16)); });
+  document.title = ja() ? "CLOSET.AI｜手持ちの服でAIコーデ" : "CLOSET.AI | AI outfits from your own closet";
+  if ($("unit")) { $("unit").textContent = useF() ? "°F" : "°C"; $("unit").setAttribute("aria-label", t("unitA")); }
+  if ($("tv") && $("temp")) $("tv").textContent = deg(+$("temp").value);
   $("l-ja").setAttribute("aria-pressed", ja()); $("l-en").setAttribute("aria-pressed", !ja());
   $("occ").innerHTML = t("occs").map((o, n) => `<button type="button" class="chip" data-o="${n}" aria-pressed="${n === st.occ}">${o}</button>`).join("");
   ["wkd", "wke"].forEach((id, n) => { $(id).innerHTML = t("occs").map((o, k) => `<option value="${k}"${st.wkOcc[n] === k ? " selected" : ""}>${o}</option>`).join(""); });
@@ -2004,7 +2026,8 @@ function relang(l) {
 /* ---------- 操作 ---------- */
 $("ctl").addEventListener("submit", e => { e.preventDefault(); gen(false); });
 $("again").addEventListener("click", () => gen(true));
-$("temp").addEventListener("input", e => { $("tv").textContent = e.target.value + "°C"; });
+$("temp").addEventListener("input", e => { $("tv").textContent = deg(+e.target.value); });
+$("unit").addEventListener("click", () => { st.unit = useF() ? "C" : "F"; save(); all(false); status(t(useF() ? "unitF" : "unitC")); });
 $("occ").addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (!b) return; st.occ = +b.dataset.o; save(); renderText(); });
 $("flt").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; st.filter = st.filter === b.dataset.f && b.dataset.f !== "all" ? "all" : b.dataset.f; renderCloset(); });
 $("rack").addEventListener("click", e => {

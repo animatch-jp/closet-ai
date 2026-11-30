@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CLOSET.AI</title>
-<meta name="description" content="手持ちの服を撮るだけで、天気と予定に合わせたコーデをAIが提案。1週間コーデやクローゼット診断も。">
+<title>CLOSET.AI｜手持ちの服でAIコーデ</title>
+<meta name="description" content="手持ちの服を撮るだけで、天気と予定に合わせたコーデをAIが提案。AI outfits from the clothes you already own: daily picks for your weather, personal color test and more. Free.">
 <meta name="theme-color" content="#06070b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -13,8 +13,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CLOSET.AI">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta property="og:title" content="CLOSET.AI">
-<meta property="og:description" content="手持ちの服を撮るだけで、今日のコーデをAIが提案。">
+<meta property="og:title" content="CLOSET.AI｜手持ちの服でAIコーデ / AI outfits from your own closet">
+<meta property="og:description" content="手持ちの服を撮るだけで、今日のコーデをAIが提案。Snap your clothes and get today's outfit from AI. Free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://animatch-jp.github.io/closet-ai/">
+<meta property="og:image" content="https://animatch-jp.github.io/closet-ai/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://animatch-jp.github.io/closet-ai/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <style>
@@ -612,6 +619,7 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
 .shlinks{justify-content:center}.shlinks .btn{flex:0 1 auto!important;min-height:44px!important}
 .wrapbtn{justify-self:start}
 .pill.rate{border-color:#a99bff66}.pill.rate b{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:15px;margin:0 1px}
+.unitbtn{margin-left:8px;min-height:28px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:#ffffff0a;color:var(--ink);font:700 12px Inter,sans-serif;cursor:pointer;vertical-align:middle}.unitbtn:focus-visible{outline:2px solid #7cf7ff}
 </style>
 </head>
 <body>
@@ -698,7 +706,7 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
         <div class="wxnow" hidden></div>
       </div>
       <div><span class="lbl" data-t="occ">どこに着ていく？</span><div class="chips" id="occ"></div></div>
-      <div><label class="lbl" for="temp" data-t="temp">気温</label><div class="temp"><output id="tv" for="temp">16°C</output><input type="range" id="temp" min="-5" max="35" step="1" value="16"></div></div>
+      <div><label class="lbl" for="temp" data-t="temp">気温</label><button type="button" class="unitbtn" id="unit">°C</button><div class="temp"><output id="tv" for="temp">16°C</output><input type="range" id="temp" min="-5" max="35" step="1" value="16"></div></div>
       <div><label class="lbl" for="mood" data-t="mood">気分・リクエスト（任意）</label><input type="text" id="mood" data-ph="moodph" placeholder="例：明るめの色、たくさん歩く日"></div>
       <div class="row"><button class="btn go" id="gen" type="submit" data-t="gen">コーデを生成</button><button class="btn" id="again" type="button" data-t="again">別の案</button></div>
     </form>
