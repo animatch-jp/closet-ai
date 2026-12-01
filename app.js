@@ -256,28 +256,10 @@ function art(i) {
 window.__fb = el => { const it = byId(el.dataset.id) || (window.__tmpItems || []).find(x => x.id === el.dataset.id); const ph = el.parentElement; if (it && ph) { ph.classList.remove("photo"); el.outerHTML = svgArt(it); } };
 const phc = i => i.img ? " photo" : "";
 function svgArt(i) {
-  const c = col(i.color), g = "g" + String(i.id).replace(/\W/g, ""), cat = i.cat, d = i.kind === "skirt" ? "M33 14H67L80 86Q50 93 20 86Z" : i.kind === "shorts" ? "M27 14H73L77 60H54L50 36L46 60H23Z" : SH[cat] || SH.top, ln = "rgba(0,0,0,.25)", lo = shade(c, -0.4), k = i.kind;
-  let ex = "";
-  if (cat === "top") {
-    if (i.id === "s2") ex = `<clipPath id="${g}c"><path d="${d}"/></clipPath><g clip-path="url(#${g}c)" stroke="#f2f2f2" stroke-width="3.4">${[30, 40, 50, 60, 70, 80].map(y => `<path d="M10 ${y}H90"/>`).join("")}</g>`;
-    else if (k === "sweater" || k === "hoodie") ex = `<path d="M42 14Q50 22 58 14" fill="none" stroke="${lo}" stroke-width="3"/><rect x="30" y="82" width="40" height="6" fill="${lo}" opacity=".55"/><path d="M14 36L23 46M86 36L77 46" stroke="${lo}" stroke-width="4" opacity=".6"/>`;
-    else if (k === "shirt" || k === "blouse") ex = `<path d="M41 13L50 25L59 13" fill="none" stroke="${ln}" stroke-width="1.8"/><path d="M50 25V88" stroke="${ln}" stroke-width="1.2"/>${[35, 47, 59, 71].map(y => `<circle cx="50" cy="${y}" r="1.3" fill="${ln}"/>`).join("")}`;
-  } else if (cat === "outer") {
-    ex = `<path d="M42 10L46 42L50 32L54 42L58 10" fill="${lo}" opacity=".5"/><path d="M50 32V91" stroke="${ln}" stroke-width="1.4"/><circle cx="53" cy="52" r="1.6" fill="${ln}"/><circle cx="53" cy="64" r="1.6" fill="${ln}"/>`;
-    if (k === "coat") ex += `<rect x="26" y="56" width="48" height="5" fill="${lo}"/><rect x="47" y="55" width="7" height="7" fill="none" stroke="#2a1d10" stroke-width="1.2"/>`;
-  } else if (cat === "bottom") {
-    ex = k === "skirt" ? `<path d="M33 16H67" stroke="${lo}" stroke-width="3"/><path d="M42 20L36 86M58 20L64 86M50 20V88" stroke="${ln}" stroke-width="1"/>` : k === "shorts" ? `<path d="M27 16H73" stroke="${lo}" stroke-width="3"/>` : `<path d="M30 15H70" stroke="${lo}" stroke-width="3"/><path d="M39 44L35 88M61 44L65 88" stroke="${ln}" stroke-width="1"/>`;
-    if (k === "jeans") ex += `<path d="M33 18Q38 30 46 22M67 18Q62 30 54 22" fill="none" stroke="#d9984a" stroke-width="1.2" stroke-dasharray="2 1.6"/>`;
-  } else if (cat === "onepiece") {
-    ex = `<path d="M44 9L50 18L56 9" fill="none" stroke="${ln}" stroke-width="1.6"/><path d="M36 33H64" stroke="${lo}" stroke-width="3.5"/><path d="M50 18V33" stroke="${ln}"/>`;
-  } else if (cat === "shoes") {
-    const so = hsl(c).l > 0.6 ? "#dedede" : "#0c0c0e";
-    const body = k === "boots" ? `<path d="M22 20H44V52Q58 58 80 62Q91 64 89 72H12Q12 52 22 46Z" fill="url(#${g})" stroke="rgba(0,0,0,.3)"/>` : "";
-    ex = body + `<path d="M12 71H89V77Q89 80 86 80H15Q12 80 12 77Z" fill="${so}"/>` + (k === "leather" ? `<path d="M42 53Q52 49 62 56" fill="none" stroke="${shade(c, 0.25)}" stroke-width="2.2"/>` : k === "boots" ? "" : `<path d="M38 50L46 54M42 47L50 52M46 45L53 50" stroke="#bdbdbd" stroke-width="1.6"/>`);
-  } else if (cat === "acc") {
-    ex = `<path d="M36 42Q36 18 50 18Q64 18 64 42" fill="none" stroke="${lo}" stroke-width="4.5"/>`;
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="${shade(c, 0.3)}"/><stop offset="1" stop-color="${shade(c, -0.3)}"/></linearGradient><linearGradient id="${g}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><ellipse cx="50" cy="95" rx="34" ry="3" fill="#000" opacity=".5"/><path d="${d}" fill="url(#${g})" stroke="rgba(0,0,0,.3)" stroke-width="1"/>${ex}<path d="${d}" fill="url(#${g}h)"/></svg>`;
+  // 写真がない服は、絵をかかずに「色」と「種類の名前」だけで見せる（作りものの絵に見えないように）
+  const c = col(i.color), k = kindOf(i), name = ja() ? k.ja : k.en, len = [...name].length;
+  const fs = Math.min(15, ja() ? 74 / len : 74 / (len * 0.6)), ink = hsl(c).l > 0.62 ? "#1a1c24" : "#ffffff";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="16" fill="${c}" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><text x="50" y="${50 + fs * 0.36}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="${ink}" font-family="Zen Kaku Gothic New, Hiragino Sans, Noto Sans JP, sans-serif">${esc(name)}</text></svg>`;
 }
 
 /* ---------- コーデを組むしくみ ---------- */
