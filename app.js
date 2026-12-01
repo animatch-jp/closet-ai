@@ -205,6 +205,8 @@ const KINDS = {
   sneakers: ["shoes", "スニーカー", "sneakers", 1, 1, "sneakers"], leather: ["shoes", "革靴", "leather shoes", 4, 1, "leather dress shoes"], boots: ["shoes", "ブーツ", "boots", 2, 2, "boots"], sandals: ["shoes", "サンダル", "sandals", 0, 0, "sandals"],
   bag: ["acc", "バッグ", "bag", 2, 0, "a bag"], cap: ["acc", "キャップ", "cap", 0, 0, "a cap or hat"], scarf: ["acc", "マフラー", "scarf", 2, 2, "a scarf"]
 };
+Object.assign(T.ja, { slotBtn: "くじ引きで決める", slotT: "くじ引きコーデ", rvT: "わたしのクローゼット", rvSampT: "見本の服", rvSub: "{n}着が流れています。カードを押すと、その服でコーデを作れます", rvStop: "止める", rvGo: "動かす", showBtn: "動画用に再生", showT: "動画用に再生", showP: "15秒ほどの動きが自動で流れます。スマホの画面収録を始めてから「スタート」を押してください。最初のカウントと最後のボタンは、編集で切ってください。", showGo: "スタート", showAgain: "もう一度", shHook1: "服{n}着で", shHook2: "{c}通りのコーデ", shCap2: "撮るだけで、<br>AIがクローゼットに", shCap3: "今日のコーデを、<br>AIが決める", shCap4: "別の案も、何通りでも", shCap4pc: "似合う色まで分かる", shEnd1: "手持ちの服で、<br>AIコーデ", shFree: "今だけ無料", shEnd2: "「CLOSET.AI」で検索", tagOk: "AIが読み取り", rv10: "10着そろいました！ 組めるコーデがぐっと増えました。" });
+Object.assign(T.en, { slotBtn: "Spin it", slotT: "OUTFIT SLOT", rvT: "My closet", rvSampT: "Sample clothes", rvSub: "{n} pieces on parade. Tap one to build an outfit around it", rvStop: "Pause", rvGo: "Play", showBtn: "Play for video", showT: "Play for video", showP: "A ~15-second animation plays on its own. Start your phone's screen recording, then tap Start. Trim the countdown and the end buttons when you edit.", showGo: "Start", showAgain: "Replay", shHook1: "{n} pieces of clothing", shHook2: "{c} outfits", shCap2: "Just snap.<br>AI hangs it in your closet", shCap3: "AI picks today's outfit", shCap4: "More ideas, endlessly", shCap4pc: "It even finds your colors", shEnd1: "AI outfits from your own closet", shFree: "Free for now", shEnd2: "Search “CLOSET.AI”", tagOk: "AI tagged", rv10: "10 pieces in! Way more outfits unlocked." });
 const NOT = ["a person's face", "food", "an animal", "a room interior", "a landscape", "a screenshot of text"];
 const DEF = { top: "tshirt", outer: "jacket", bottom: "trousers", onepiece: "dress", shoes: "sneakers", acc: "bag" };
 const K = k => { const a = KINDS[k]; return { cat: a[0], ja: a[1], en: a[2], f: a[3], w: a[4], label: a[5] }; };
@@ -455,6 +457,7 @@ function renderLook(anim) {
   <h2 class="ltitle">${esc(show.title)}</h2><p class="why">${esc(show.why)}</p>
   <div class="rig" id="rig">${its.map((i, n) => { const lk = (st.lock || []).includes(i.id); return `<div class="card${lk ? " locked" : ""}" style="--r:${rot[n % 6]}deg;--z:${z[n % 6]}px;--i:${n}"><div class="ph${phc(i)}">${art(i)}</div><p>${esc(nm(i))}</p><small>${t(i.cat)}</small>${L.sample ? "" : `<button type="button" class="lk" data-lock="${esc(i.id)}" aria-pressed="${lk}" aria-label="${lk ? t("lockOffA") : t("lockOnA")}" title="${lk ? t("lockOffA") : t("lockOnA")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="${lk ? "M8 11V7a4 4 0 0 1 8 0v4" : "M8 11V7a4 4 0 0 1 7.5-2"}"/></svg></button>`}</div>`; }).join("")}</div>
   <div class="notes">${!L.sample && repeatNote(L.ids) ? `<div class="note warn"><b>${t("repeatT")}</b>${esc(repeatNote(L.ids))}</div>` : ""}${show.tip ? `<div class="note"><b>${t("tip")}</b>${esc(show.tip)}</div>` : ""}${!L.sample && trendNote(L.ids) ? `<div class="note trend"><b>${t("trendT")}</b>${esc(trendNote(L.ids))}</div>` : ""}${show.buy ? `<div class="note"><b>${t("buy")}</b>${esc(show.buy)}${shops}</div>` : ""}</div>`;
+  if (anim && L.rate && !L.sample) countUp($("look").querySelector(".pill.rate b"), L.rate.total, 900);
   $("share").hidden = false;
   const wd = (st.log || []).find(x => x.d === dayStr());
   renderStreak();
@@ -1153,10 +1156,11 @@ function renderCloset() {
   $("cnt").textContent = `${st.items.length} ${t("items")}`;
   $("flt").innerHTML = ["all", ...(own && st.items.some(i => i.sample) ? ["mine"] : []), ...(CATS.includes(f) ? [f] : [])].map(c => `<button type="button" class="chip" data-f="${c}" aria-pressed="${c === f}">${c === "mine" ? t("fMine") : t(c)}${CATS.includes(c) ? " ×" : ""}</button>`).join("");
   $("rack").innerHTML = `<label class="addtile" for="file"><svg viewBox="0 0 40 40" fill="none" stroke="url(#hg)" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="10" width="30" height="22" rx="6"/><circle cx="20" cy="21" r="6"/><path d="M14 10l2-4h8l2 4"/></svg>${t("addPhoto")}<small>${t("addHint")}</small></label><label class="addtile" for="fcam"><svg viewBox="0 0 40 40" fill="none" stroke="url(#hg)" stroke-width="2.4" stroke-linecap="round"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="5"/></svg>${t("camTile")}<small>${t("camHint")}</small></label><button type="button" class="addtile" id="addText"><svg viewBox="0 0 40 40" fill="none" stroke="url(#hg)" stroke-width="2.4" stroke-linecap="round"><path d="M20 9v22M9 20h22"/></svg>${t("addText")}</button>` +
-    list.map(i => { const w = W.cnt[i.id] || 0, la = W.last[i.id]; return `<div class="tile${i.busy ? " busy" : ""}${i.sample ? " samp" : ""}${(st.lock || []).includes(i.id) ? " locked" : ""}">${i.busy ? "" : `<button type="button" class="tilebtn" data-item="${esc(i.id)}" aria-label="${esc(nm(i))}"></button>`}<div class="ph${phc(i)}">${art(i)}</div>${i.sample ? `<span class="sbadge">${t("itSample")}</span>` : ""}<div class="nm">${esc(i.busy ? t("tagging") : nm(i))}</div><div class="ct"><i style="background:${col(i.color)}"></i>${t(i.cat)}</div>${i.busy || i.sample ? "" : `<div class="wr">${w ? `${t("tWorn").replace("{n}", w)}${la ? ` · ${daysAgo(la) === 0 ? (ja() ? "今日" : "today") : daysAgo(la) + (ja() ? "日前" : "d ago")}` : ""}` : t("tNever")}</div>`}${i.busy ? "" : `<button class="x" type="button" data-del="${esc(i.id)}" aria-label="${t("del")}">×</button>`}</div>`; }).join("") +
+    list.map(i => { const w = W.cnt[i.id] || 0, la = W.last[i.id]; return `<div class="tile${i.busy ? " busy" : ""}${i.sample ? " samp" : ""}${fresh.has(i.id) ? " fresh" : ""}${(st.lock || []).includes(i.id) ? " locked" : ""}">${i.busy ? "" : `<button type="button" class="tilebtn" data-item="${esc(i.id)}" aria-label="${esc(nm(i))}"></button>`}<div class="ph${phc(i)}">${art(i)}</div>${fresh.has(i.id) ? tagPop(i) : ""}${i.sample ? `<span class="sbadge">${t("itSample")}</span>` : ""}<div class="nm">${esc(i.busy ? t("tagging") : nm(i))}</div><div class="ct"><i style="background:${col(i.color)}"></i>${t(i.cat)}</div>${i.busy || i.sample ? "" : `<div class="wr">${w ? `${t("tWorn").replace("{n}", w)}${la ? ` · ${daysAgo(la) === 0 ? (ja() ? "今日" : "today") : daysAgo(la) + (ja() ? "日前" : "d ago")}` : ""}` : t("tNever")}</div>`}${i.busy ? "" : `<button class="x" type="button" data-del="${esc(i.id)}" aria-label="${t("del")}">×</button>`}</div>`; }).join("") +
     (q && !list.length ? `<p class="cempty">${t("cNone")}</p>` : "");
   $("clr").hidden = !st.items.some(i => i.sample);
   renderOverview();
+  renderRiver();
 }
 async function loadAI() {
   if (clf) return clf; if (clfLoading) return clfLoading;
@@ -1195,7 +1199,8 @@ async function addPhoto(file) {
     const out = await c(sm.data, labels, { hypothesis_template: "a product photo of {}" });
     const k = keys.find(k => KINDS[k][5] === out[0].label);
     if (!k) { st.items = st.items.filter(i => i !== item); status(t("notCloth")); }
-    else { Object.assign(item, { kind: k, cat: KINDS[k][0], name: autoName(k, sm.color), busy: false }); status(""); }
+    else { Object.assign(item, { kind: k, cat: KINDS[k][0], name: autoName(k, sm.color), busy: false }); status(""); fresh.add(item.id); setTimeout(() => fresh.delete(item.id), 5000); vib(15);
+      if (ownCount() >= 10 && !st.cel10) { st.cel10 = dayStr(); setTimeout(() => { status(t("rv10")); const r = $("river"); if (r && !r.hidden) { r.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); setTimeout(() => confetti(r), 500); } }, 400); } }
   } catch (e) { console.warn(e); st.items = st.items.filter(i => i !== item); manual(sm.data, sm.color); status(t("aiFail")); }
   save(); renderCloset();
 }
@@ -2172,6 +2177,147 @@ function openItem(id) {
   };
   $("itdel").onclick = () => { $("dsheet").hidden = true; const n2 = st.items.findIndex(x => x.id === id); if (n2 < 0) return; lastDel = { item: st.items[n2], n: n2 }; st.items.splice(n2, 1); save(); renderCloset(); status(`${t("deleted")}：${nm(lastDel.item)}`, () => { st.items.splice(lastDel.n, 0, lastDel.item); save(); renderCloset(); status(""); }); };
 }
+
+/* ---------- 動く見せ方：流れる服のカード・くじ引きコーデ・動画用に再生 ---------- */
+const fresh = new Set();
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vib = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+function countUp(el, to, ms = 900) {
+  if (!el) return; if (calm()) { el.textContent = to; return; }
+  const t0 = performance.now(), step = now => { const p = Math.min(1, (now - t0) / ms); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function confetti(host) {
+  if (calm() || !host) return;
+  const r = host.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), c = document.createElement("canvas");
+  c.className = "confetti"; c.width = r.width * dpr; c.height = r.height * dpr; host.append(c);
+  const x = c.getContext("2d"); x.scale(dpr, dpr);
+  const cols = ["#7cf7ff", "#a99bff", "#ff7ad9", "#e4ff6b", "#ffffff"];
+  const ps = Array.from({ length: 120 }, () => ({ x: r.width / 2 + (Math.random() - 0.5) * 80, y: r.height * 0.45, vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 14 - 4, s: 5 + Math.random() * 7, a: Math.random() * 6, va: (Math.random() - 0.5) * 0.4, c: cols[Math.floor(Math.random() * cols.length)] }));
+  const t0 = performance.now(), step = now => {
+    const k = (now - t0) / 1800; x.clearRect(0, 0, r.width, r.height);
+    for (const p of ps) { p.vy += 0.42; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.globalAlpha = Math.max(0, 1 - k); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }
+    if (k < 1) requestAnimationFrame(step); else c.remove();
+  };
+  requestAnimationFrame(step);
+}
+
+// 流れる服のカード
+function riverItems() { const own = st.items.filter(i => !i.busy && !i.sample); return (own.length >= 3 ? own : st.items.filter(i => !i.busy)).slice(0, 24); }
+const TILT = [-6, 4, -3, 7, -5, 3, -7, 5];
+const rvCard = (i, n, dup) => `<button type="button" class="rvc"${dup ? ' tabindex="-1" aria-hidden="true"' : ""} data-item="${esc(i.id)}" style="--r:${TILT[n % 8]}deg;--y:${(n % 3 - 1) * 10}px"><div class="ph${phc(i)}">${art(i)}</div><b>${esc(nm(i))}</b><small><i style="background:${col(i.color)}"></i>${t(i.cat)}</small></button>`;
+let rvKey = "";
+function renderRiver(force) {
+  const box = $("river"); if (!box) return;
+  const its = riverItems(), stop = !!st.rvStop || calm();
+  const key = [st.lang, stop, its.map(i => i.id + nm(i) + i.color + i.cat).join()].join("|");
+  if (!force && key === rvKey) return; rvKey = key;
+  if (its.length < 3) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false; box.classList.toggle("stop", stop);
+  const own = its.some(i => !i.sample);
+  box.innerHTML = `<div class="rvhead"><div><b>${own ? t("rvT") : t("rvSampT")}</b><small>${t("rvSub").replace("{n}", its.length)}</small></div><div class="rvbtns">${calm() ? "" : `<button class="btn sm" type="button" data-rv="stop" aria-pressed="${stop}">${stop ? t("rvGo") : t("rvStop")}</button>`}<button class="btn sm go" type="button" data-rv="show">${t("showBtn")}</button></div></div>
+  <div class="rvtrack"><div class="rvrow" style="--dur:${its.length * 2.8}s">${its.map((i, n) => rvCard(i, n)).join("")}${stop ? "" : its.map((i, n) => rvCard(i, n, true)).join("")}</div></div>`;
+}
+const tagPop = i => `<div class="tagpop">${[near(col(i.color))[ja() ? "ja" : "en"], kindOf(i)[ja() ? "ja" : "en"], t("tagOk")].map((s, n) => `<span style="--d:${(n * 0.2).toFixed(1)}s">${esc(s)}</span>`).join("")}</div>`;
+
+// くじ引きコーデ
+let spinning = false;
+function reelPlan(c) {
+  const left = c.slice(), take = cats => { const i = left.find(x => cats.includes(x.cat)); if (i) left.splice(left.indexOf(i), 1); return i; };
+  return [take(["top", "onepiece"]), take(["bottom", "outer"]), take(["shoes", "outer", "acc"])].filter(Boolean);
+}
+function playSlot(host, c, total, done, o = {}) {
+  const reels = reelPlan(c), pool = st.items.filter(i => !i.busy), N = 16;
+  const strips = reels.map(tg => { const same = pool.filter(i => i.cat === tg.cat && i.id !== tg.id), src = same.length ? same : pool.filter(i => i.id !== tg.id), s = []; for (let k = 0; k < N - 1; k++) s.push(src.length ? src[Math.floor(Math.random() * src.length)] : tg); s.push(tg); return s; });
+  host.innerHTML = `<div class="slot${o.big ? " big" : ""}">${o.noHead ? "" : `<p class="slhead">${t("slotT")}</p>`}<div class="reels">${strips.map(s => `<div class="reel"><div class="strip">${s.map(i => `<div class="cell"><div class="ph${phc(i)}">${art(i)}</div></div>`).join("")}</div><span class="rlab">${esc(t(s[N - 1].cat))}</span></div>`).join("")}</div><div class="slscore"><span>${t("rTotal")}</span><b>0</b><em>${t("rPts")}</em></div></div>`;
+  const slot = host.querySelector(".slot"), els = [...slot.querySelectorAll(".strip")], T0 = [];
+  const go = () => els.forEach((el, k) => { const d = 1.25 + k * 0.55; el.style.transition = `transform ${d}s cubic-bezier(.12,.7,.22,1.06)`; el.style.transform = `translateY(-${((N - 1) / N * 100).toFixed(4)}%)`; T0.push(setTimeout(() => { el.parentElement.classList.add("hit"); vib(12); }, d * 1000)); });
+  requestAnimationFrame(() => requestAnimationFrame(go));
+  const end = (1.25 + (els.length - 1) * 0.55) * 1000 + 120;
+  setTimeout(() => { slot.classList.add("done"); countUp(slot.querySelector(".slscore b"), total, 800); }, end);
+  setTimeout(() => { if (total >= 80) confetti(o.fx || host.closest(".stage") || host); }, end + 650);
+  setTimeout(done, end + (o.hold ?? 1700));
+}
+function spinLook() {
+  if (spinning) return;
+  const has = c => st.items.some(i => i.cat === c && !i.busy);
+  if (!(has("onepiece") || (has("top") && has("bottom")))) { status(t("need")); return; }
+  const tp = +$("temp").value, wx = wxToday && Math.abs(dayTemp(wxToday.max, wxToday.min) - tp) <= 1 ? wxToday : null;
+  const locks = (st.lock || []).filter(id => byId(id) && !byId(id).busy), base = { occ: st.occ, tp, rain: isRain(wx), mood: $("mood").value, again: true, prevIds: st.look?.ids, recent: recentFromLog() };
+  let r = buildLook({ ...base, musts: locks }); if (!r && locks.length) r = buildLook(base);
+  if (!r) { status(t("need")); return; }
+  const rate = rateLook(r.c, r.ctx);
+  const commit = () => { st.look = { ids: r.c.map(i => i.id), occ: st.occ, tp, wx: wx ? { code: wx.code } : null, rain: !!r.ctx.rain, day: dayStr(), rate, ...explain(r.c, r.ctx) }; save(); renderLook(true); };
+  if (calm()) { commit(); return; }
+  spinning = true; $("share").hidden = true; status(""); $("slot").disabled = true;
+  if (innerWidth < 880) $("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+  playSlot($("look"), r.c, rate.total, () => { spinning = false; $("slot").disabled = false; commit(); });
+}
+
+// 動画用に再生（15秒ほど。画面収録して、そのままSNSに使える）
+let showOn = false, showRun = 0, showTimers = [];
+const shWait = ms => new Promise(res => showTimers.push(setTimeout(res, ms)));
+function openShow() {
+  if (showOn) return;
+  const has = c => st.items.some(i => i.cat === c && !i.busy);
+  if (riverItems().length < 3 || !(has("onepiece") || (has("top") && has("bottom")))) { status(t("need")); return; }
+  showOn = true;
+  const ov = document.createElement("div"); ov.id = "show"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", t("showT"));
+  ov.innerHTML = `<div class="shframe"><div class="shintro"><p class="shlogo">CLOSET.AI</p><h2>${t("showT")}</h2><p>${t("showP")}</p><div class="row"><button class="btn go" type="button" data-sh="go">${t("showGo")}</button><button class="btn" type="button" data-sh="x">${t("close")}</button></div></div></div>`;
+  document.body.append(ov); document.documentElement.classList.add("noscroll");
+  ov.addEventListener("click", e => { const b = e.target.closest("[data-sh]"); if (!b) return; if (b.dataset.sh === "x") closeShow(); else runShow(ov.querySelector(".shframe")); });
+  ov.querySelector("[data-sh=go]").focus();
+}
+function closeShow() { showRun++; showTimers.forEach(clearTimeout); showTimers = []; const ov = $("show"); if (ov) ov.remove(); showOn = false; document.documentElement.classList.remove("noscroll"); }
+async function runShow(fr) {
+  const run = ++showRun, alive = () => run === showRun && !!$("show");
+  showTimers.forEach(clearTimeout); showTimers = [];
+  const J = ja(), its = riverItems(), d = diagnose(), tp = +$("temp").value;
+  fr.innerHTML = `<div class="shcount" aria-hidden="true">3</div>`;
+  for (const k of [3, 2, 1]) { fr.querySelector(".shcount").textContent = k; await shWait(700); if (!alive()) return; }
+  fr.innerHTML = "";
+  const scene = (cls, html) => { const s = document.createElement("div"); s.className = "shs " + cls; s.innerHTML = html; fr.append(s); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("in"))); return s; };
+  const out = s => { s.classList.add("out"); showTimers.push(setTimeout(() => s.remove(), 650)); };
+  // 1. 最初の1コマ：数字で止める
+  const spots = [[-8, 6, -9], [62, 4, 8], [-12, 40, 6], [70, 38, -7], [-6, 74, 9], [64, 76, -5], [26, -4, 4], [30, 86, -6]];
+  const bg = its.slice(0, 8).map((i, k) => `<div class="shbgc" style="left:${spots[k][0]}cqw;top:${spots[k][1]}cqh;--r:${spots[k][2]}deg;animation-delay:${k * 60}ms"><div class="ph${phc(i)}">${art(i)}</div></div>`).join("");
+  let s = scene("sh1", `<div class="shbg">${bg}</div><p class="shbig"><span>${t("shHook1").replace("{n}", '<b class="num">0</b>')}</span><span>${t("shHook2").replace("{c}", '<b class="num">0</b>')}</span></p>`);
+  const nums = s.querySelectorAll(".num"); countUp(nums[0], its.length, 700); showTimers.push(setTimeout(() => countUp(nums[1], d ? d.combos : 0, 1000), 450));
+  await shWait(2800); if (!alive()) return; out(s);
+  // 2. 自分の服が流れる
+  const row = (list, cls) => `<div class="shriv ${cls}"><div class="rvrow">${list.map((i, n) => rvCard(i, n, true)).join("")}${list.map((i, n) => rvCard(i, n, true)).join("")}</div></div>`;
+  const half = Math.ceil(its.length / 2), a = its.slice(0, Math.max(4, half)), b = its.slice(half).length >= 3 ? its.slice(half) : its.slice().reverse();
+  s = scene("sh2", `<p class="shcap">${t("shCap2")}</p>${row(a, "a")}${row(b, "b")}`);
+  await shWait(3600); if (!alive()) return; out(s);
+  // 3. くじ引きコーデ
+  const r = buildLook({ occ: st.occ, tp, rain: false, again: true, recent: recentFromLog() }) || buildLook({ occ: st.occ, tp });
+  if (r) {
+    s = scene("sh3", `<p class="shcap">${t("shCap3")}</p><div class="shslot"></div>`);
+    await new Promise(res => playSlot(s.querySelector(".shslot"), r.c, rateLook(r.c, r.ctx).total, res, { big: true, noHead: true, fx: fr, hold: 1500 }));
+    if (!alive()) return; out(s);
+  }
+  // 4. 似合う色、または別の案
+  if (st.pc && SEASONS[st.pc]) {
+    const S = SEASONS[st.pc];
+    s = scene("sh4", `<p class="shcap">${t("shCap4pc")}</p><p class="shseason">${esc(J ? S.ja : S.en)}</p><div class="shpal">${S.pal.map((c, k) => `<i style="background:${c};--k:${k}"></i>`).join("")}</div>`);
+  } else {
+    const looks = []; let prev = r ? r.c.map(i => i.id) : null;
+    for (let k = 0; k < 3; k++) { const x = buildLook({ occ: (st.occ + k) % 3, tp, again: true, prevIds: prev }); if (x) { looks.push(x.c); prev = x.c.map(i => i.id); } }
+    s = scene("sh4", `<p class="shcap">${t("shCap4")}</p><div class="shlooks">${looks.map((c, k) => `<div class="shlk" style="--k:${k}">${c.slice().sort((p, q) => ORDER[p.cat] - ORDER[q.cat]).filter(i => i.cat !== "acc").slice(0, 3).map(i => `<div class="ph${phc(i)}">${art(i)}</div>`).join("")}</div>`).join("")}</div>`);
+  }
+  await shWait(2700); if (!alive()) return; out(s);
+  // 5. 最後：名前と「今だけ無料」
+  s = scene("sh5", `<p class="shlogo big">CLOSET.AI</p><p class="shtag">${t("shEnd1")}</p><span class="shfree">${t("shFree")}</span><p class="shsearch">${t("shEnd2")}</p>`);
+  await shWait(3000); if (!alive()) return;
+  s.insertAdjacentHTML("beforeend", `<div class="row shend"><button class="btn go" type="button" data-sh="go">${t("showAgain")}</button><button class="btn" type="button" data-sh="x">${t("close")}</button></div>`);
+}
+$("slot").addEventListener("click", spinLook);
+$("river").addEventListener("click", e => {
+  const b = e.target.closest("[data-rv]");
+  if (b) { if (b.dataset.rv === "stop") { st.rvStop = !st.rvStop; save(); renderRiver(true); } else openShow(); return; }
+  const it = e.target.closest("[data-item]"); if (it) openItem(it.dataset.item);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && showOn) closeShow(); });
 
 /* ---------- 言葉・タブ ---------- */
 function renderText() {

@@ -636,6 +636,83 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
 .shopit a{font-size:12px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
 @media(max-width:560px){.plgrid{grid-template-columns:1fr}.pcpal.p12{grid-template-columns:repeat(6,1fr)}}
 .freetag{display:grid;gap:4px;padding:12px 14px;border-radius:14px;background:linear-gradient(90deg,#7cf7ff1f,#ff7ad91f);border:1px solid #7cf7ff55}.freetag b{font-size:15px}.freetag span{font-size:13px;color:#c9cde3;line-height:1.55}
+
+/* 動く見せ方：流れる服のカード・くじ引き・動画用に再生 */
+.river{margin:0 0 14px;padding:14px 0 4px;overflow:hidden;position:relative}
+.rvhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:0 16px 4px}
+.rvhead b{display:block;font:700 17px "Zen Kaku Gothic New",Inter,sans-serif}.rvhead small{color:var(--mute);font-size:13px}
+.rvbtns{display:flex;gap:8px;flex-wrap:wrap}
+.rvtrack{overflow:hidden;padding:22px 0 26px;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.rvrow{display:flex;gap:18px;width:max-content;padding:0 9px;animation:rv var(--dur,40s) linear infinite}
+@media(hover:hover){.river:hover .rvrow{animation-play-state:paused}}
+.river.stop .rvtrack{overflow-x:auto;scrollbar-width:none}.river.stop .rvrow{animation:none}
+@keyframes rv{to{transform:translateX(-50%)}}
+.rvc{flex:none;width:150px;padding:8px 8px 10px;border-radius:18px;border:1px solid #ffffff2e;background:linear-gradient(160deg,#2b2f45f2,#12141ff2);box-shadow:0 22px 34px -16px #000d,inset 0 1px 0 #ffffff33;color:var(--ink);text-align:left;cursor:pointer;font:inherit;transform:translateY(var(--y)) rotate(var(--r));transition:transform .3s cubic-bezier(.2,.9,.25,1.2)}
+.rvc:hover,.rvc:focus-visible{transform:translateY(calc(var(--y) - 8px)) rotate(0deg) scale(1.04)}
+.rvc .ph{aspect-ratio:1;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#2a2e44,#11131d)}
+.rvc .ph.photo{background:#eceae6}.rvc .ph img{width:100%;height:100%;object-fit:cover}.rvc .ph svg{width:80%;height:80%}
+.rvc b{display:block;margin:9px 2px 2px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvc small{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12px;margin:0 2px}.rvc small i{width:10px;height:10px;border-radius:50%;border:1px solid #fff4;flex:none}
+@media(max-width:600px){.rvc{width:122px}.rvc b{font-size:13px}}
+.tile.fresh{border-color:#7cf7ff88;box-shadow:0 0 0 1px #7cf7ff55,0 0 26px #7cf7ff33}
+.tagpop{position:absolute;left:12px;right:12px;top:12px;display:flex;flex-wrap:wrap;gap:5px;pointer-events:none;z-index:2}
+.tagpop span{font:700 11px "Zen Kaku Gothic New",Inter,sans-serif;padding:3px 8px;border-radius:999px;background:#06070bd9;color:#fff;border:1px solid #7cf7ff99;opacity:0;animation:tagin .45s cubic-bezier(.2,.9,.3,1.4) var(--d) forwards,tagout .5s ease calc(var(--d) + 3.6s) forwards}
+@keyframes tagin{from{opacity:0;transform:translateY(6px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes tagout{to{opacity:0}}
+.slotbtn{flex-basis:100%}
+.slot{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 0 8px;--ch:150px}
+.slhead{font:800 15px Unbounded,"Zen Kaku Gothic New",sans-serif;letter-spacing:.08em;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+.reels{display:flex;gap:12px;justify-content:center}
+.reel{position:relative;width:var(--ch);height:var(--ch);border-radius:18px;overflow:hidden;background:#0b0d16;border:1px solid #ffffff30;box-shadow:inset 0 10px 18px #000a,inset 0 -10px 18px #000a;transition:border-color .2s,box-shadow .2s}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(#06070bcc,transparent 24%,transparent 76%,#06070bcc);pointer-events:none;transition:opacity .3s}
+.strip{will-change:transform}
+.cell{height:var(--ch);padding:8px;box-sizing:border-box}
+.cell .ph{width:100%;height:100%;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#2a2e44,#11131d)}
+.cell .ph.photo{background:#eceae6}.cell .ph img{width:100%;height:100%;object-fit:cover}.cell .ph svg{width:80%;height:80%}
+.reel.hit{animation:hit .45s cubic-bezier(.2,.9,.3,1.5);border-color:#7cf7ff;box-shadow:0 0 0 1px #7cf7ff,0 0 30px #7cf7ff66}
+.reel.hit::after{opacity:.15}
+.rlab{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:11px;font-weight:700;color:#fff;z-index:2;text-shadow:0 1px 4px #000;opacity:0;transition:opacity .3s}.reel.hit .rlab{opacity:1}
+@keyframes hit{40%{transform:scale(1.08)}}
+.slscore{display:flex;align-items:baseline;gap:6px;opacity:.3;transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.4)}
+.slscore span,.slscore em{color:var(--mute);font-size:14px;font-style:normal}
+.slscore b{font:800 54px Unbounded,Inter,sans-serif;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;min-width:2ch;text-align:center}
+.slot.done .slscore{opacity:1;transform:scale(1.1)}
+@media(max-width:600px){.slot{--ch:96px}.reels{gap:8px}}
+.confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+html.noscroll{overflow:hidden}
+#show{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center}
+.shframe{position:relative;width:min(100vw,calc(100dvh * 9 / 16));height:min(100dvh,calc(100vw * 16 / 9));overflow:hidden;container-type:size;background:radial-gradient(120% 70% at 15% 0%,#2a1f5a 0%,transparent 60%),radial-gradient(120% 70% at 100% 100%,#123a4a 0%,transparent 60%),#06070b;color:var(--ink);font-family:"Zen Kaku Gothic New",Inter,sans-serif}
+@media(max-aspect-ratio:10/16){.shframe{width:100vw;height:100dvh}}
+.shintro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:8cqw}
+.shintro h2{font-size:clamp(22px,7cqw,34px);margin:0}.shintro p{color:var(--mute);line-height:1.8;margin:0}
+.shlogo{font:800 clamp(18px,6cqw,30px) Unbounded,sans-serif;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+.shlogo.big{font-size:13cqw}
+.shcount{position:absolute;left:50%;bottom:6cqh;transform:translateX(-50%);font:700 4cqw Inter,sans-serif;color:#ffffff40}
+.shs{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqh;opacity:0;transform:scale(1.05);transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.shs.in{opacity:1;transform:none}.shs.out{opacity:0;transform:scale(.96)}
+.shbig{position:relative;display:flex;flex-direction:column;align-items:center;gap:1cqh;margin:0;text-align:center;font-weight:900;font-size:9.5cqw;line-height:1.1;z-index:2;text-shadow:0 4px 30px #000}
+.shbig b.num{font:800 17cqw Unbounded,Inter,sans-serif;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em;filter:drop-shadow(0 4px 24px #0009)}
+.shbg{position:absolute;inset:0}
+.shbgc{position:absolute;width:40cqw;aspect-ratio:1;border-radius:5cqw;overflow:hidden;opacity:.34;transform:rotate(var(--r));animation:drift 2.8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drift{from{opacity:0;transform:rotate(var(--r)) translateY(8cqh) scale(.85)}}
+.shbgc .ph{width:100%;height:100%;display:grid;place-items:center;background:#2a2e44}.shbgc .ph.photo{background:#eceae6}.shbgc img{width:100%;height:100%;object-fit:cover}.shbgc svg{width:80%}
+.shcap{font-weight:900;font-size:7.4cqw;text-align:center;margin:0 6cqw;line-height:1.3;text-shadow:0 3px 20px #000}
+.shriv{width:100%}
+.shriv .rvrow{gap:4cqw;padding:0;animation:rv 8s linear infinite}
+.shriv.b .rvrow{animation-direction:reverse}
+.shriv .rvc{width:36cqw;pointer-events:none;padding:2cqw 2cqw 2.6cqw;border-radius:5cqw}.shriv .rvc b{font-size:3.8cqw;margin-top:2cqw}.shriv .rvc small{font-size:3.2cqw}
+.shslot .slot{--ch:27cqw;padding:0;gap:4cqh}.shslot .reels{gap:3cqw}.shslot .reel{border-radius:5cqw}.shslot .slscore b{font-size:18cqw}.shslot .slscore span,.shslot .slscore em{font-size:4.4cqw}.shslot .rlab{font-size:3.4cqw}
+.shseason{font:900 12cqw "Zen Kaku Gothic New",sans-serif;margin:0;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shpal{display:grid;grid-template-columns:repeat(4,16cqw);gap:4cqw}.shpal i{aspect-ratio:1;border-radius:50%;box-shadow:0 8px 20px #0008,inset 0 0 0 2px #ffffff30;animation:popin .5s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:calc(var(--k) * 90ms)}
+@keyframes popin{from{opacity:0;transform:scale(.3)}}
+.shlooks{display:flex;flex-direction:column;gap:2.4cqh}
+.shlk{display:flex;gap:3cqw;padding:3cqw;border-radius:5cqw;background:#ffffff10;border:1px solid #ffffff26;animation:popin .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--k) * 450ms)}
+.shlk .ph{width:22cqw;aspect-ratio:1;border-radius:3cqw;overflow:hidden;display:grid;place-items:center;background:#2a2e44}.shlk .ph.photo{background:#eceae6}.shlk img{width:100%;height:100%;object-fit:cover}.shlk svg{width:80%}
+.shtag{font-weight:900;font-size:8cqw;line-height:1.3;margin:0;text-align:center}
+.shfree{font-weight:800;font-size:5.4cqw;padding:1.4cqw 6cqw;border-radius:999px;background:var(--holo);color:#06070b;animation:popin .6s cubic-bezier(.2,.9,.3,1.5) .5s both}
+.shsearch{color:var(--mute);font-size:4.6cqw;margin:0}
+.shend{position:absolute;bottom:5cqh;left:6cqw;right:6cqw;justify-content:center;display:flex;gap:10px}.shend .btn{flex:1}
+@media(prefers-reduced-motion:reduce){.rvrow,.shriv .rvrow{animation:none}.tagpop span{animation:none;opacity:1}.shs{transition:none}}
 </style>
 </head>
 <body>
@@ -724,7 +801,7 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
       <div><span class="lbl" data-t="occ">どこに着ていく？</span><div class="chips" id="occ"></div></div>
       <div><label class="lbl" for="temp" data-t="temp">気温</label><button type="button" class="unitbtn" id="unit">°C</button><div class="temp"><output id="tv" for="temp">16°C</output><input type="range" id="temp" min="-5" max="35" step="1" value="16"></div></div>
       <div><label class="lbl" for="mood" data-t="mood">気分・リクエスト（任意）</label><input type="text" id="mood" data-ph="moodph" placeholder="例：明るめの色、たくさん歩く日"></div>
-      <div class="row"><button class="btn go" id="gen" type="submit" data-t="gen">コーデを生成</button><button class="btn" id="again" type="button" data-t="again">別の案</button></div>
+      <div class="row"><button class="btn go" id="gen" type="submit" data-t="gen">コーデを生成</button><button class="btn" id="again" type="button" data-t="again">別の案</button><button class="btn slotbtn" id="slot" type="button" data-t="slotBtn">くじ引きで決める</button></div>
     </form>
   </div>
 
@@ -794,6 +871,7 @@ input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
       <div style="display:flex;gap:12px;align-items:end"><div><label class="lbl" for="acol" data-t="color">色</label><input type="color" id="acol" value="#8a8f9e"></div><img class="pv" id="apv" alt="" hidden></div>
       <div class="row"><button class="btn go" type="submit" data-t="save">追加する</button><button class="btn" type="button" id="acancel" data-t="cancel">やめる</button></div>
     </form>
+    <div id="river" class="river glass" hidden></div>
     <div id="cover" class="cover glass"></div>
     <div class="ctools"><input type="search" id="csearch" placeholder="服をさがす" aria-label="Search" autocomplete="off" enterkeyhint="search"><select id="csort" aria-label="Sort"></select></div>
     <div class="rack" id="rack"></div>
