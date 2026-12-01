@@ -39,6 +39,7 @@ ja: {
   plResult: "16タイプの結果", plLip: "似合うリップ", plHair: "似合う髪色", plAcc: "似合うアクセ", plSortT: "手持ちの服の仕分け", plSortP: "似合う色 {g}点・どちらでもない {m}点・顔から離したい {a}点（似合う色の服は {p}%）",
   plGood: "似合う色の服", plAway: "顔から離して着たい服（ボトムスや小物の近くで使う）", plNone: "まだありません。", plShopT: "次に買う服リスト", plShopP: "似合う色で、まだ持っていない種類を選びました。", plSelf: "この診断は、写真と答えをもとにしたセルフ診断の目安です。光や写真によって結果が変わることがあります。",
   privacy: "プライバシーと使い方のきまり",
+  frFree: "今だけ無料（先行公開）", frFreeP: "いつかは有料（{p}）になる予定です。先行公開中に使った人は、有料になったあともずっと無料のままです。",
   close: "閉じる", dataBtn: "保存・引っ越し", bnSnap: "撮る",
   bkTag: "データを守る", bkT: "保存と引っ越し", bkP: "服のデータは、このブラウザの中だけに保存されています。スマホを変えたり、ブラウザの履歴を消したりすると消えてしまうので、ときどきファイルに保存しておきましょう。",
   bkLast: "最後に保存", bkNever: "まだ保存していません", bkNow: "いまのデータ", bkUse: "保存場所の使用量",
@@ -135,6 +136,7 @@ en: {
   plResult: "Your 16-type result", plLip: "Lip colors", plHair: "Hair colors", plAcc: "Metals", plSortT: "Your closet, sorted", plSortP: "{g} flattering · {m} neutral · {a} keep away from face ({p}% in your colors)",
   plGood: "In your colors", plAway: "Wear away from your face (near bottoms or as accents)", plNone: "None yet.", plShopT: "Next to buy", plShopP: "Types you don't own yet, in your best colors.", plSelf: "This is a self-assessment guide based on your photo and answers. Lighting and cameras can change results.",
   privacy: "Privacy & Terms",
+  frFree: "Free during early access", frFreeP: "This will become paid ({p}) later. Anyone who uses it during early access keeps it free for good.",
   close: "Close", dataBtn: "Backup & move", bnSnap: "Snap",
   bkTag: "Protect your data", bkT: "Backup & moving phones", bkP: "Your closet lives only in this browser. Changing phones or clearing browsing data erases it, so save a backup file now and then.",
   bkLast: "Last backup", bkNever: "Never", bkNow: "Current data", bkUse: "Storage used",
@@ -655,7 +657,10 @@ const BUY_URL = "";
 const PLUS_PRICE = "¥480";
 // 解除コードは、元の文字をここには書かず、確かめるための値（ハッシュ）だけを置く
 const PLUS_HASHES = new Set(["e74dfe216032c72ab4148d6bdede8eaf", "c2aaabd040344c226948c4deaf9b66bd", "d8f1ca8d33e85d4f5ff88bc9c112b51c", "1f00e140b9b853108884a844c28d7f3f", "f7223a5200cf0cc8c5e21b7e5832381c", "ac43a86ad88f972eb80785d7bdbe6835", "0d0d622c34925ec4b2035634d42c7ea0", "4f51ad994781aac70054aa044f5b2515", "64391f2069f68ec996ca566561d3fbc4", "43a96077f6465978ed124e67bf0dfb63", "8f7db46f6f275cb8441ecb5b0b4d2c41", "3f894483f958322cce12fcf890955140", "f6b26e4f9d3b529ccd1ee35d1af0e389", "164cbd8274327e7d69fe57522ca6e9e1", "40673950f033fea5115040afa3607063", "bd6cea20ffaa41e4c213fa05914f3242", "cfab587720865390f67b1642bce3f650", "e32a8b4e01b969128466c19515c19911", "95eb8693ff9828ba6f6aec596f4bab53", "033f2e4c2413c4313ee3062ed8a98a84", "7b278ad5fd5c7002a729f67d65075fa6", "619d59a8520ba9be10d47db98453d1f5", "9ce8750131752d713e202aae671c644c", "1a4b46fea32f5e114d8c504f397ad80d", "28cb49dba913dd8aacf5cf0aedda1530", "341f9f1620e774a4721ea208e278982b", "60d1d7653fb038f1bc69c87dd1de47ee", "b59ab7e272691ca3f1830cd32fc50e28", "70db1a5bf22f549213af702479c49e19", "e1d21cb32d256679eac57982ac4a73c0", "2db877cac9385cd4db61da4d8ac5e0d2", "eb437e4507cb7e2fbb6c42a72b31d2d5", "7c833d085a627bf26a6b302ca5044cc7", "18f11a0073db028ac31b9e8b05c55036", "79b7e1f3d13f018c02670e6e024a7ac3", "b7df0742c4fd26aaa95687c89d5f6575", "1ba0e1c98d2040524b99a368e57bf74c", "2755bba0f64d5204410a62364831ca77", "e1dee6ca8a069e161d903b288c5ea755", "b5efc4a431ee3bd1b04429f1675f8a91", "5242d601903dbb502681bf4f4538cabb", "d7a06ebe01a66ebdf478cb9874cc3562", "e597551844354cab453a1274be97fb26", "4d803cc86ea51ca0d13ea5da200a43b9", "335226656a58a15ead8cf4792afe4df7", "72ad96f20c7cd6f78eb47ad2313bb68e", "9e12b133c247d3849897d0d1531c67d2", "73c52ea9e589ee57d81aabb71fbeb0cf", "86164c48d7cfa88069c60ae47c5e5bfe", "d644a364e6d97afa56af25f5252a3861", "4d23dbdec669ed5289caf04a096ddf9d", "874e7bfebdfbb1769ccaba9aa2534f9d", "1cd40b0af3ed371adba97bd77fe8e28e", "4fe89fbf6410c73d2dee999790fbe012", "dfa22fd31c3cd121ca19c2340d976809", "665d1d5da3e2a362ab5a666061c8fa06", "9aaf15f1a20b0e77a538b7e24677a80e", "f5130cb3bdc379e8adb9f7f90565bd20", "a9f32cfa7de2c1fb57582a44370b7a4c", "c55226cc4651455be4ab21f8ed4bb95f"]);
-const isPlus = () => !!st.plus;
+// 先行公開：今はだれでも無料。この期間に使った人は、有料になったあともずっと無料（st.early）
+const FREE_PERIOD = true;
+const isPlus = () => !!st.plus || !!st.early || FREE_PERIOD;
+function markEarly() { if (FREE_PERIOD && !st.early) { st.early = { at: dayStr() }; save(); } }
 async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 32); }
 async function redeem(raw) {
   const code = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^CA/, "");
@@ -725,6 +730,8 @@ function renderPlus(anim) {
   const box = $("plusout"); if (!box) return;
   const J = ja(); box.hidden = !st.pc; if (!st.pc) return;
   box.className = "pccard plcard glass" + (anim ? " pop" : "");
+  if (FREE_PERIOD || st.early) markEarly();
+  const freeTag = st.plus ? "" : `<div class="freetag"><b>${t("frFree")}</b><span>${t("frFreeP").replace("{p}", PLUS_PRICE)}</span></div>`;
   // 1. まだ買っていない：中身の紹介と、見本
   if (!isPlus()) {
     const S = SEASONS[st.pc];
@@ -752,7 +759,8 @@ function renderPlus(anim) {
   }
   // 3. 買った・まだ16タイプを出していない
   if (!st.pc16 || st.pc16.season !== st.pc) {
-    box.innerHTML = `<span class="pill ai">${t("plMine")}</span><h3>${t("plStartT")}</h3><p class="why">${t("plStartP")}</p>
+    box.innerHTML = `<span class="pill ai">${t("plMine")}</span>${freeTag}<h3>${t("plStartT")}</h3><p class="why">${t("plStartP")}</p>
+    <ul class="plist">${["pl1", "pl2", "pl3", "pl4", "pl5"].map(k => `<li>${t(k)}</li>`).join("")}</ul>
     <div class="row"><button class="btn go" type="button" data-pl="selfie">${t("plSelfie")}</button><button class="btn" type="button" data-pl="photo">${J ? "写真を選ぶ" : "Choose a photo"}</button><button class="btn" type="button" data-pl="quiz">${J ? "質問だけでやる" : "Questions only"}</button></div>`;
     return;
   }
@@ -761,7 +769,7 @@ function renderPlus(anim) {
   const cards = l => l.length ? `<div class="chlook">${l.slice(0, 8).map(i => `<div class="it"><div class="ph${phc(i)}">${art(i)}</div><span>${esc(nm(i))}</span></div>`).join("")}</div>` : `<p class="pcnote">${t("plNone")}</p>`;
   const lips = sub === "light" ? M.lip.slice(1, 4) : sub === "deep" ? [M.lip[3], M.lip[0], M.lip[1]] : M.lip.slice(0, 3);
   const q = x => encodeURIComponent(x);
-  box.innerHTML = `<span class="pill ai">${t("plResult")}</span><h2 class="pcname">${subName(s, sub)}</h2><p class="pcsub">${J ? S.subJ : S.subE} · ${J ? SUBS[sub].ja : SUBS[sub].en}</p>
+  box.innerHTML = `<span class="pill ai">${t("plResult")}</span>${freeTag}<h2 class="pcname">${subName(s, sub)}</h2><p class="pcsub">${J ? S.subJ : S.subE} · ${J ? SUBS[sub].ja : SUBS[sub].en}</p>
   <div class="pcpal p12">${pal.map(c => `<i style="background:${c}" title="${c}"></i>`).join("")}</div>
   <p class="why">${J ? SUBS[sub].dJ : SUBS[sub].dE}</p>
   <div class="plgrid"><div><small class="lbl">${t("plLip")}</small>${lips.map(l => `<span class="sw2"><i style="background:${l[2]}"></i>${J ? l[0] : l[1]}</span>`).join("")}</div><div><small class="lbl">${t("plHair")}</small>${M.hair.map(h => `<span class="sw2">${J ? h[0] : h[1]}</span>`).join("")}<small class="lbl">${t("plAcc")}</small><span class="sw2">${J ? M.acc[0] : M.acc[1]}</span></div></div>
@@ -875,7 +883,7 @@ function shareText(what) {
   else if (what === "pc") { const S = SEASONS[st.pc]; text = J ? `わたしのパーソナルカラーは「${S?.ja}」でした。手持ちの服で似合うものもわかる #CLOSETAI #パーソナルカラー診断` : `My personal color is ${S?.en}. It even shows which of my clothes suit me #CLOSETAI`; }
   else if (what === "remix") { const r = rx?.result; text = J ? `憧れコーデ「${rx?.title}」を手持ちの服で再現したら、再現度${r?.score}%でした #CLOSETAI` : `Rebuilt "${rx?.title}" from my own closet: ${r?.score}% match #CLOSETAI`; }
   else if (what === "buy") { text = J ? `買う前にAIに聞いてみたら「${buyR ? t(VERD[buyR.verdict][1]) : ""}」（買い度${buyR?.score}）。手持ちの服とのコーデが${buyR?.more}通り増えるらしい #CLOSETAI` : `Asked AI before buying: "${buyR ? t(VERD[buyR.verdict][1]) : ""}" (buy score ${buyR?.score}), +${buyR?.more} outfits with my closet #CLOSETAI`; }
-  else if (what === "pc16") { const P = st.pc16; text = J ? `16タイプのパーソナルカラーは「${P ? subName(P.season, P.sub, true) : ""}」でした。手持ちの服の仕分けや、似合うリップまでわかる #CLOSETAI #パーソナルカラー診断` : `My 16-type personal color: ${P ? subName(P.season, P.sub, false) : ""}. It even sorted my closet #CLOSETAI`; }
+  else if (what === "pc16") { const P = st.pc16; text = J ? `16タイプのパーソナルカラーは「${P ? subName(P.season, P.sub, true) : ""}」でした。手持ちの服の仕分けや、似合うリップまでわかる。今だけ無料 #CLOSETAI #パーソナルカラー診断` : `My 16-type personal color: ${P ? subName(P.season, P.sub, false) : ""}. It even sorted my closet #CLOSETAI`; }
   else if (what === "wrap") { const r = diagnose(); text = J ? `わたしのクローゼットをまとめてみた。${st.items.filter(i => !i.busy).length}着で${r?.combos}通りのコーデが組めるらしい #CLOSETAI` : `My closet, wrapped: ${st.items.filter(i => !i.busy).length} pieces, ${r?.combos} outfits #CLOSETAI`; }
   else { const r = diagnose(), ty = r && TYPES[r.type]; text = J ? `わたしのクローゼットは「${ty?.[0]}」タイプ。手持ちの服で${r?.combos}通りのコーデが組めるらしい #CLOSETAI` : `My closet type is "${ty?.[1]}" — ${r?.combos} outfits from what I already own #CLOSETAI`; }
   return text;
