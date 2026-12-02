@@ -2212,6 +2212,7 @@ function playSlot(host, c, total, done, o = {}) {
   const reels = reelPlan(c), pool = st.items.filter(i => !i.busy), N = 16;
   const strips = reels.map(tg => { const same = pool.filter(i => i.cat === tg.cat && i.id !== tg.id), src = same.length ? same : pool.filter(i => i.id !== tg.id), s = []; for (let k = 0; k < N - 1; k++) s.push(src.length ? src[Math.floor(Math.random() * src.length)] : tg); s.push(tg); return s; });
   host.innerHTML = `<div class="slot${o.big ? " big" : ""}">${o.noHead ? "" : `<p class="slhead">${t("slotT")}</p>`}<div class="reels">${strips.map(s => `<div class="reel"><div class="strip">${s.map(i => `<div class="cell"><div class="ph${phc(i)}">${art(i)}</div></div>`).join("")}</div><span class="rlab">${esc(t(s[N - 1].cat))}</span></div>`).join("")}</div><div class="slscore"><span>${t("rTotal")}</span><b>0</b><em>${t("rPts")}</em></div></div>`;
+  host.querySelectorAll("img").forEach(im => { im.loading = "eager"; });
   const slot = host.querySelector(".slot"), els = [...slot.querySelectorAll(".strip")], T0 = [];
   const go = () => els.forEach((el, k) => { const d = 1.25 + k * 0.55; el.style.transition = `transform ${d}s cubic-bezier(.12,.7,.22,1.06)`; el.style.transform = `translateY(-${((N - 1) / N * 100).toFixed(4)}%)`; T0.push(setTimeout(() => { el.parentElement.classList.add("hit"); vib(12); }, d * 1000)); });
   requestAnimationFrame(() => requestAnimationFrame(go));
@@ -2244,6 +2245,7 @@ function openShow() {
   const has = c => st.items.some(i => i.cat === c && !i.busy);
   if (riverItems().length < 3 || !(has("onepiece") || (has("top") && has("bottom")))) { status(t("need")); return; }
   showOn = true;
+  riverItems().forEach(i => { if (i.img) new Image().src = i.img; });
   const ov = document.createElement("div"); ov.id = "show"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", t("showT"));
   ov.innerHTML = `<div class="shframe"><div class="shintro"><p class="shlogo">CLOSET.AI</p><h2>${t("showT")}</h2><p>${t("showP")}</p><div class="row"><button class="btn go" type="button" data-sh="go">${t("showGo")}</button><button class="btn" type="button" data-sh="x">${t("close")}</button></div></div></div>`;
   document.body.append(ov); document.documentElement.classList.add("noscroll");
@@ -2258,12 +2260,13 @@ async function runShow(fr) {
   fr.innerHTML = `<div class="shcount" aria-hidden="true">3</div>`;
   for (const k of [3, 2, 1]) { fr.querySelector(".shcount").textContent = k; await shWait(700); if (!alive()) return; }
   fr.innerHTML = "";
-  const scene = (cls, html) => { const s = document.createElement("div"); s.className = "shs " + cls; s.innerHTML = html; fr.append(s); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("in"))); return s; };
+  const scene = (cls, html) => { const s = document.createElement("div"); s.className = "shs " + cls; s.innerHTML = html; s.querySelectorAll("img").forEach(im => { im.loading = "eager"; }); fr.append(s); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("in"))); return s; };
   const out = s => { s.classList.add("out"); showTimers.push(setTimeout(() => s.remove(), 650)); };
   // 1. 最初の1コマ：数字で止める
   const spots = [[-8, 6, -9], [62, 4, 8], [-12, 40, 6], [70, 38, -7], [-6, 74, 9], [64, 76, -5], [26, -4, 4], [30, 86, -6]];
   const bg = its.slice(0, 8).map((i, k) => `<div class="shbgc" style="left:${spots[k][0]}cqw;top:${spots[k][1]}cqh;--r:${spots[k][2]}deg;animation-delay:${k * 60}ms"><div class="ph${phc(i)}">${art(i)}</div></div>`).join("");
   let s = scene("sh1", `<div class="shbg">${bg}</div><p class="shbig"><span>${t("shHook1").replace("{n}", '<b class="num">0</b>')}</span><span>${t("shHook2").replace("{c}", '<b class="num">0</b>')}</span></p>`);
+  if ((d ? d.combos : 0) >= 1000) s.classList.add("k4");
   const nums = s.querySelectorAll(".num"); countUp(nums[0], its.length, 700); showTimers.push(setTimeout(() => countUp(nums[1], d ? d.combos : 0, 1000), 450));
   await shWait(2800); if (!alive()) return; out(s);
   // 2. 自分の服が流れる
