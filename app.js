@@ -205,6 +205,8 @@ const KINDS = {
   sneakers: ["shoes", "スニーカー", "sneakers", 1, 1, "sneakers"], leather: ["shoes", "革靴", "leather shoes", 4, 1, "leather dress shoes"], boots: ["shoes", "ブーツ", "boots", 2, 2, "boots"], sandals: ["shoes", "サンダル", "sandals", 0, 0, "sandals"],
   bag: ["acc", "バッグ", "bag", 2, 0, "a bag"], cap: ["acc", "キャップ", "cap", 0, 0, "a cap or hat"], scarf: ["acc", "マフラー", "scarf", 2, 2, "a scarf"]
 };
+Object.assign(T.ja, { bkTile: "まとめて登録", bkTileS: "床やベッドに服を並べて、1枚撮るだけ", bkT: "まとめて登録", bkFound: "{n}着を見つけました。", bkNone: "服を見つけられませんでした。下のコツを見て、もう一度撮ってみてください。", bkTap: "まちがって囲まれたところは、押すと外せます。", bkTip: "コツ：服と色がちがう床やシーツの上に、服どうしを少し離して並べて、真上から撮ると見つけやすくなります。", bkGo: "{n}着を登録する", bkNow: "AIが読み取り中… {i} / {n}", bkDone: "{n}着を登録しました。", bkSkip: "（服ではなさそうなもの{n}つは外しました）" });
+Object.assign(T.en, { bkTile: "Add many at once", bkTileS: "Lay clothes on the floor or bed, snap one photo", bkT: "Add many at once", bkFound: "Found {n} pieces.", bkNone: "No clothes found. Check the tip below and try another photo.", bkTap: "Tap a box to drop anything that isn't clothing.", bkTip: "Tip: lay clothes apart on a floor or sheet of a different color and shoot from straight above.", bkGo: "Add {n} pieces", bkNow: "AI is reading… {i} / {n}", bkDone: "Added {n} pieces.", bkSkip: " (skipped {n} that didn't look like clothing)" });
 Object.assign(T.ja, { slotBtn: "くじ引きで決める", slotT: "くじ引きコーデ", rvT: "わたしのクローゼット", rvSampT: "見本の服", rvSub: "{n}着が流れています。カードを押すと、その服でコーデを作れます", rvStop: "止める", rvGo: "動かす", showBtn: "動画用に再生", showT: "動画用に再生", showP: "15秒ほどの動きが自動で流れます。スマホの画面収録を始めてから「スタート」を押してください。最初のカウントと最後のボタンは、編集で切ってください。", showGo: "スタート", showAgain: "もう一度", shHook1: "服{n}着で", shHook2: "{c}通りのコーデ", shCap2: "撮るだけで、<br>AIがクローゼットに", shCap3: "今日のコーデを、<br>AIが決める", shCap4: "別の案も、何通りでも", shCap4pc: "似合う色まで分かる", shEnd1: "手持ちの服で、<br>AIコーデ", shFree: "今だけ無料", shEnd2: "「CLOSET.AI」で検索", tagOk: "AIが読み取り", rv10: "10着そろいました！ 組めるコーデがぐっと増えました。" });
 Object.assign(T.en, { slotBtn: "Spin it", slotT: "OUTFIT SLOT", rvT: "My closet", rvSampT: "Sample clothes", rvSub: "{n} pieces on parade. Tap one to build an outfit around it", rvStop: "Pause", rvGo: "Play", showBtn: "Play for video", showT: "Play for video", showP: "A ~15-second animation plays on its own. Start your phone's screen recording, then tap Start. Trim the countdown and the end buttons when you edit.", showGo: "Start", showAgain: "Replay", shHook1: "{n} pieces of clothing", shHook2: "{c} outfits", shCap2: "Just snap.<br>AI hangs it in your closet", shCap3: "AI picks today's outfit", shCap4: "More ideas, endlessly", shCap4pc: "It even finds your colors", shEnd1: "AI outfits from your own closet", shFree: "Free for now", shEnd2: "Search “CLOSET.AI”", tagOk: "AI tagged", rv10: "10 pieces in! Way more outfits unlocked." });
 const NOT = ["a person's face", "food", "an animal", "a room interior", "a landscape", "a screenshot of text"];
@@ -1137,7 +1139,7 @@ function renderCloset() {
   const own = st.items.filter(i => !i.sample).length;
   $("cnt").textContent = `${st.items.length} ${t("items")}`;
   $("flt").innerHTML = ["all", ...(own && st.items.some(i => i.sample) ? ["mine"] : []), ...(CATS.includes(f) ? [f] : [])].map(c => `<button type="button" class="chip" data-f="${c}" aria-pressed="${c === f}">${c === "mine" ? t("fMine") : t(c)}${CATS.includes(c) ? " ×" : ""}</button>`).join("");
-  $("rack").innerHTML = `<label class="addtile" for="file"><svg viewBox="0 0 40 40" fill="none" stroke="url(#hg)" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="10" width="30" height="22" rx="6"/><circle cx="20" cy="21" r="6"/><path d="M14 10l2-4h8l2 4"/></svg>${t("addPhoto")}<small>${t("addHint")}</small></label><label class="addtile" for="fcam"><svg viewBox="0 0 40 40" fill="none" stroke="url(#hg)" stroke-width="2.4" stroke-linecap="round"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="5"/></svg>${t("camTile")}<small>${t("camHint")}</small></label><button type="button" class="addtile" id="addText"><svg viewBox="0 0 40 40" fill="none" stroke="url(#hg)" stroke-width="2.4" stroke-linecap="round"><path d="M20 9v22M9 20h22"/></svg>${t("addText")}</button>` +
+  $("rack").innerHTML = `<label class="addtile bulktile" for="fbulk"><span class="bknew">NEW</span><svg viewBox="0 0 40 40" fill="none" stroke="url(#hg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="32" height="28" rx="5"/><rect x="9" y="11" width="9" height="9" rx="2"/><rect x="22" y="11" width="9" height="9" rx="2"/><rect x="9" y="23" width="9" height="6" rx="2"/><rect x="22" y="23" width="9" height="6" rx="2"/></svg>${t("bkTile")}<small>${t("bkTileS")}</small></label><label class="addtile" for="file"><svg viewBox="0 0 40 40" fill="none" stroke="url(#hg)" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="10" width="30" height="22" rx="6"/><circle cx="20" cy="21" r="6"/><path d="M14 10l2-4h8l2 4"/></svg>${t("addPhoto")}<small>${t("addHint")}</small></label><label class="addtile" for="fcam"><svg viewBox="0 0 40 40" fill="none" stroke="url(#hg)" stroke-width="2.4" stroke-linecap="round"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="5"/></svg>${t("camTile")}<small>${t("camHint")}</small></label><button type="button" class="addtile" id="addText"><svg viewBox="0 0 40 40" fill="none" stroke="url(#hg)" stroke-width="2.4" stroke-linecap="round"><path d="M20 9v22M9 20h22"/></svg>${t("addText")}</button>` +
     list.map(i => { const w = W.cnt[i.id] || 0, la = W.last[i.id]; return `<div class="tile${i.busy ? " busy" : ""}${i.sample ? " samp" : ""}${fresh.has(i.id) ? " fresh" : ""}${(st.lock || []).includes(i.id) ? " locked" : ""}">${i.busy ? "" : `<button type="button" class="tilebtn" data-item="${esc(i.id)}" aria-label="${esc(nm(i))}"></button>`}<div class="ph${phc(i)}">${art(i)}</div>${fresh.has(i.id) ? tagPop(i) : ""}${i.sample ? `<span class="sbadge">${t("itSample")}</span>` : ""}<div class="nm">${esc(i.busy ? t("tagging") : nm(i))}</div><div class="ct"><i style="background:${col(i.color)}"></i>${t(i.cat)}</div>${i.busy || i.sample ? "" : `<div class="wr">${w ? `${t("tWorn").replace("{n}", w)}${la ? ` · ${daysAgo(la) === 0 ? (ja() ? "今日" : "today") : daysAgo(la) + (ja() ? "日前" : "d ago")}` : ""}` : t("tNever")}</div>`}${i.busy ? "" : `<button class="x" type="button" data-del="${esc(i.id)}" aria-label="${t("del")}">×</button>`}</div>`; }).join("") +
     (q && !list.length ? `<p class="cempty">${t("cNone")}</p>` : "");
   $("clr").hidden = !st.items.some(i => i.sample);
@@ -2303,6 +2305,128 @@ $("river").addEventListener("click", e => {
   const it = e.target.closest("[data-item]"); if (it) openItem(it.dataset.item);
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && showOn) closeShow(); });
+
+/* ---------- まとめて登録：床やベッドに並べた服を1枚で撮ると、1着ずつ切り分ける ---------- */
+// 写真はスマホの中だけで処理する（外に送らない）。背景の色を写真のふちから覚えて、背景とちがう部分のかたまりを服とみなす。
+function labPx(r, g, b) {
+  const lin = v => { v /= 255; return v > 0.04045 ? ((v + 0.055) / 1.055) ** 2.4 : v / 12.92; };
+  const R = lin(r), G = lin(g), B = lin(b), f = v => v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116;
+  const X = f((R * 0.4124 + G * 0.3576 + B * 0.1805) / 0.95047), Y = f(R * 0.2126 + G * 0.7152 + B * 0.0722), Z = f((R * 0.0193 + G * 0.1192 + B * 0.9505) / 1.08883);
+  return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)];
+}
+function findClothes(img) {
+  const S = 360, k = S / Math.max(img.naturalWidth, img.naturalHeight), W = Math.max(8, Math.round(img.naturalWidth * k)), H = Math.max(8, Math.round(img.naturalHeight * k));
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d", { willReadFrequently: true });
+  x.filter = "blur(1.2px)"; x.drawImage(img, 0, 0, W, H); x.filter = "none";
+  const d = x.getImageData(0, 0, W, H).data, N = W * H, L = new Float32Array(N * 3);
+  for (let p = 0; p < N; p++) { const v = labPx(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]); L[p * 3] = v[0]; L[p * 3 + 1] = v[1]; L[p * 3 + 2] = v[2]; }
+  // 背景：写真のふち（外側6%）の色を4つにまとめる
+  const band = Math.max(2, Math.round(Math.min(W, H) * 0.06)), edge = [];
+  for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) if (xx < band || yy(y) || xx >= W - band) edge.push(y * W + xx);
+  function yy(y) { return y < band || y >= H - band; }
+  // 窓の光などで明るさがかたむいているのを、ふちの明るさから平らにする
+  { let n = 0, sx = 0, sy = 0, sl = 0, sxx = 0, syy = 0, sxy = 0, sxl = 0, syl = 0;
+    for (const p of edge) { const px = (p % W) / W - 0.5, py = ((p / W) | 0) / H - 0.5, l = L[p * 3]; n++; sx += px; sy += py; sl += l; sxx += px * px; syy += py * py; sxy += px * py; sxl += px * l; syl += py * l; }
+    const mx = sx / n, my = sy / n, ml = sl / n, cxx = sxx / n - mx * mx, cyy = syy / n - my * my, cxy = sxy / n - mx * my, cxl = sxl / n - mx * ml, cyl = syl / n - my * ml, det = cxx * cyy - cxy * cxy;
+    if (Math.abs(det) > 1e-9) { const bx = (cxl * cyy - cyl * cxy) / det, by = (cyl * cxx - cxl * cxy) / det; for (let p = 0; p < N; p++) { const px = (p % W) / W - 0.5, py = ((p / W) | 0) / H - 0.5; L[p * 3] -= bx * (px - mx) + by * (py - my); } } }
+  let cs = [0, 0.33, 0.66, 0.99].map(f => { const p = edge[Math.floor(f * (edge.length - 1))]; return [L[p * 3], L[p * 3 + 1], L[p * 3 + 2]]; });
+  for (let it = 0; it < 8; it++) {
+    const sum = cs.map(() => [0, 0, 0, 0]);
+    for (const p of edge) { let bi = 0, bd = 1e9; cs.forEach((q, i) => { const dd = (L[p * 3] - q[0]) ** 2 + (L[p * 3 + 1] - q[1]) ** 2 + (L[p * 3 + 2] - q[2]) ** 2; if (dd < bd) { bd = dd; bi = i; } }); const s = sum[bi]; s[0] += L[p * 3]; s[1] += L[p * 3 + 1]; s[2] += L[p * 3 + 2]; s[3]++; }
+    cs = cs.map((q, i) => sum[i][3] ? [sum[i][0] / sum[i][3], sum[i][1] / sum[i][3], sum[i][2] / sum[i][3]] : q);
+  }
+  // ふちの中で数の少ない色（ふちにかかった服）は背景にしない
+  const cnt = cs.map(() => 0), dist = p => { let m = 1e9; for (const q of cs) { const dd = Math.hypot(L[p * 3] - q[0], (L[p * 3 + 1] - q[1]) * 1.3, (L[p * 3 + 2] - q[2]) * 1.3); if (dd < m) m = dd; } return m; };
+  for (const p of edge) { let bi = 0, bd = 1e9; cs.forEach((q, i) => { const dd = (L[p * 3] - q[0]) ** 2 + (L[p * 3 + 1] - q[1]) ** 2 + (L[p * 3 + 2] - q[2]) ** 2; if (dd < bd) { bd = dd; bi = i; } }); cnt[bi]++; }
+  cs = cs.filter((q, i) => cnt[i] > edge.length * 0.08);
+  const ed = edge.map(dist).sort((a, b) => a - b), thr0 = Math.max(14, Math.min(40, ed[Math.floor(ed.length * 0.9)] * 1.6 + 6));
+  const D = new Float32Array(N); for (let p = 0; p < N; p++) D[p] = dist(p);
+  // 光のむらで床が大きく残るときは、しきい値を上げてやり直す
+  let best = null;
+  for (const mul of [1, 1.35, 1.8, 2.4]) { const r = segment(D, thr0 * mul); if (!best || (r.length && Math.max(...r.map(b => b.a)) < N * 0.45)) { best = r; if (r.length && Math.max(...r.map(b => b.a)) < N * 0.45) break; } }
+  const rowH = H * 0.18;
+  return best.sort((a, b) => Math.round((a.y0 + a.y1) / 2 / rowH) - Math.round((b.y0 + b.y1) / 2 / rowH) || a.x0 - b.x0).slice(0, 24).map(b => { const pw = (b.x1 - b.x0) * 0.06 + 2, ph = (b.y1 - b.y0) * 0.06 + 2; return { x: Math.max(0, (b.x0 - pw) / W), y: Math.max(0, (b.y0 - ph) / H), w: Math.min(1, (b.x1 - b.x0 + pw * 2) / W), h: Math.min(1, (b.y1 - b.y0 + ph * 2) / H), on: true }; }).map(b => ({ ...b, w: Math.min(b.w, 1 - b.x), h: Math.min(b.h, 1 - b.y) }));
+  function segment(D, thr) {
+  let m = new Uint8Array(N); for (let p = 0; p < N; p++) m[p] = D[p] > thr ? 1 : 0;
+  // かたちを整える（小さな穴を埋め、細かい点を消す）
+  const morph = (src, grow, r) => { const out = new Uint8Array(N); for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) { let v = grow ? 0 : 1; for (let dy = -r; dy <= r && (grow ? !v : v); dy++) for (let dx = -r; dx <= r; dx++) { const X = xx + dx, Y = y + dy; const s = X < 0 || Y < 0 || X >= W || Y >= H ? 0 : src[Y * W + X]; if (grow && s) { v = 1; break; } if (!grow && !s) { v = 0; break; } } out[y * W + xx] = v; } return out; };
+  m = morph(morph(m, true, 2), false, 2); m = morph(morph(m, false, 1), true, 1);
+  // 袖などでくっついた服を分けるため、少し細らせてから数え、あとで広げる
+  const ER = 3; m = morph(m, false, ER);
+  // つながったかたまりを数える
+  const lab = new Int32Array(N).fill(-1), boxes = [], q = new Int32Array(N);
+  for (let s = 0; s < N; s++) {
+    if (!m[s] || lab[s] >= 0) continue;
+    let h = 0, tl = 0; q[tl++] = s; lab[s] = boxes.length; let x0 = W, y0 = H, x1 = 0, y1 = 0, a = 0;
+    while (h < tl) { const p = q[h++], px = p % W, py = (p / W) | 0; a++; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+      for (const n of [p - 1, p + 1, p - W, p + W]) { if (n < 0 || n >= N || lab[n] >= 0 || !m[n]) continue; if ((n === p - 1 && px === 0) || (n === p + 1 && px === W - 1)) continue; lab[n] = boxes.length; q[tl++] = n; } }
+    boxes.push({ x0: Math.max(0, x0 - ER), y0: Math.max(0, y0 - ER), x1: Math.min(W - 1, x1 + ER), y1: Math.min(H - 1, y1 + ER), a });
+  }
+  const minA = N * 0.012;
+  let bs = boxes.filter(b => b.a >= minA && (b.x1 - b.x0) > W * 0.06 && (b.y1 - b.y0) > H * 0.06 && b.a < N * 0.85);
+  // 重なっている四角はひとつにする
+  let merged = true;
+  while (merged) { merged = false;
+    outer: for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) { const A = bs[i], B = bs[j], ix = Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0), iy = Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0); if (ix <= 0 || iy <= 0) continue; const inter = ix * iy, sm = Math.min((A.x1 - A.x0) * (A.y1 - A.y0), (B.x1 - B.x0) * (B.y1 - B.y0)); if (inter / sm > 0.45) { bs[i] = { x0: Math.min(A.x0, B.x0), y0: Math.min(A.y0, B.y0), x1: Math.max(A.x1, B.x1), y1: Math.max(A.y1, B.y1), a: A.a + B.a }; bs.splice(j, 1); merged = true; break outer; } } }
+  return bs;
+  }
+}
+function cropTo(img, b) {
+  const sx = b.x * img.naturalWidth, sy = b.y * img.naturalHeight, sw = b.w * img.naturalWidth, sh = b.h * img.naturalHeight, k = Math.min(1, 420 / Math.max(sw, sh));
+  const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(sw * k)); c.height = Math.max(1, Math.round(sh * k));
+  c.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  return { data: c.toDataURL("image/jpeg", 0.82), color: dominant(c) };
+}
+let bulk = null;
+async function openBulk(file) {
+  const url = URL.createObjectURL(file), img = new Image(); img.src = url;
+  try { await img.decode(); } catch (e) { URL.revokeObjectURL(url); status(t("aiFail")); return; }
+  const found = findClothes(img);
+  bulk = { img, url, boxes: found };
+  const ov = document.createElement("div"); ov.id = "bulk"; ov.className = "bulkov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", t("bkT"));
+  document.body.append(ov); document.documentElement.classList.add("noscroll");
+  renderBulk();
+  ov.addEventListener("click", e => {
+    const b = e.target.closest("[data-bx]"); if (b) { const bx = bulk.boxes[+b.dataset.bx]; bx.on = !bx.on; renderBulk(); return; }
+    const a = e.target.closest("[data-bk]"); if (!a) return;
+    if (a.dataset.bk === "x") closeBulk(); else if (a.dataset.bk === "go") runBulk();
+  });
+}
+function renderBulk() {
+  const ov = $("bulk"); if (!ov || !bulk) return;
+  const n = bulk.boxes.filter(b => b.on).length, r = bulk.img.naturalWidth / bulk.img.naturalHeight;
+  ov.innerHTML = `<div class="bkcard"><div class="bkhead"><b>${t("bkT")}</b><button class="x" type="button" data-bk="x" aria-label="${t("close")}">×</button></div>
+  <p class="bkp">${bulk.boxes.length ? t("bkFound").replace("{n}", bulk.boxes.length) : t("bkNone")}</p>
+  <div class="bkpic" style="aspect-ratio:${r}"><img src="${bulk.url}" alt="">${bulk.boxes.map((b, i) => `<button type="button" class="bkbox${b.on ? " on" : ""}" data-bx="${i}" style="left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%;--d:${i * 70}ms" aria-pressed="${b.on}" aria-label="${i + 1}"><span>${b.on ? i + 1 : "×"}</span></button>`).join("")}<i class="bkscan"></i></div>
+  ${bulk.boxes.length ? `<p class="bkhint">${t("bkTap")}</p>` : ""}
+  <p class="bktip">${t("bkTip")}</p>
+  <div class="row"><button class="btn go" type="button" data-bk="go"${n ? "" : " disabled"}>${t("bkGo").replace("{n}", n)}</button><button class="btn" type="button" data-bk="x">${t("close")}</button></div></div>`;
+}
+function closeBulk() { const ov = $("bulk"); if (ov) ov.remove(); if (bulk) URL.revokeObjectURL(bulk.url); bulk = null; document.documentElement.classList.remove("noscroll"); }
+async function runBulk() {
+  const B = bulk; if (!B) return;
+  const picks = B.boxes.filter(b => b.on).map(b => cropTo(B.img, b));
+  closeBulk(); $("rack").scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+  const items = picks.map((sm, i) => ({ id: "u" + Date.now().toString(36) + i + Math.random().toString(36).slice(2, 5), cat: "top", kind: "tshirt", img: sm.data, color: sm.color, busy: true, _sm: sm }));
+  st.items.unshift(...items); st.filter = "all"; renderCloset();
+  let c; try { c = await loadAI(); } catch (e) { st.items = st.items.filter(i => !items.includes(i)); save(); renderCloset(); status(t("aiFail")); return; }
+  const keys = Object.keys(KINDS), labels = [...keys.map(k => KINDS[k][5]), ...NOT];
+  let ok = 0, ng = 0;
+  for (const [n, item] of items.entries()) {
+    status(t("bkNow").replace("{i}", n + 1).replace("{n}", items.length));
+    try {
+      const out = await c(item._sm.data, labels, { hypothesis_template: "a product photo of {}" }), k = keys.find(k => KINDS[k][5] === out[0].label);
+      if (!k) { st.items = st.items.filter(i => i !== item); ng++; }
+      else { Object.assign(item, { kind: k, cat: KINDS[k][0], name: autoName(k, item.color), busy: false }); fresh.add(item.id); setTimeout(() => fresh.delete(item.id), 5000); ok++; vib(10); }
+    } catch (e) { st.items = st.items.filter(i => i !== item); ng++; }
+    delete item._sm; renderCloset();
+  }
+  save(); renderCloset();
+  status(t("bkDone").replace("{n}", ok) + (ng ? t("bkSkip").replace("{n}", ng) : ""));
+  if (ok) { const r = $("river"); if (r && !r.hidden) { r.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); setTimeout(() => confetti(r), 500); } if (ownCount() >= 10 && !st.cel10) { st.cel10 = dayStr(); save(); } }
+}
+$("fbulk").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) openBulk(f); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && bulk) closeBulk(); });
 
 /* ---------- 言葉・タブ ---------- */
 function renderText() {
