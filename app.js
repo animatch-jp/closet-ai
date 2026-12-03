@@ -205,6 +205,8 @@ const KINDS = {
   sneakers: ["shoes", "スニーカー", "sneakers", 1, 1, "sneakers"], leather: ["shoes", "革靴", "leather shoes", 4, 1, "leather dress shoes"], boots: ["shoes", "ブーツ", "boots", 2, 2, "boots"], sandals: ["shoes", "サンダル", "sandals", 0, 0, "sandals"],
   bag: ["acc", "バッグ", "bag", 2, 0, "a bag"], cap: ["acc", "キャップ", "cap", 0, 0, "a cap or hat"], scarf: ["acc", "マフラー", "scarf", 2, 2, "a scarf"]
 };
+Object.assign(T.ja, { rxScan: "AIが服をさがしています…", rxScanLong: "AIが写真の中の服を1着ずつ見つけて、あなたのクローゼットの中から見た目が近い服をさがしています。はじめてのときは少し時間がかかります。", rxAutoNone: "服を見つけられませんでした。全身が写った写真だと見つけやすくなります。写真を押して、服の場所を自分で選ぶこともできます。", rxAutoFail: "AIの読みこみに失敗しました。写真を押して、服の場所を自分で選んでください。", rxAddN: "これを1着足すと、コーデが＋{n}通り。" });
+Object.assign(T.en, { rxScan: "AI is finding the clothes…", rxScanLong: "AI is spotting each piece in the photo and searching your closet for the closest look-alikes. The first run takes a little longer.", rxAutoNone: "Couldn't find clothes. Full-body photos work best. You can also tap the photo to mark pieces yourself.", rxAutoFail: "AI failed to load. Tap the photo to mark the pieces yourself.", rxAddN: "Adding one unlocks +{n} outfits." });
 Object.assign(T.ja, { bkTile: "まとめて登録", bkTileS: "床やベッドに服を並べて、1枚撮るだけ", bkT: "まとめて登録", bkFound: "{n}着を見つけました。", bkNone: "服を見つけられませんでした。下のコツを見て、もう一度撮ってみてください。", bkTap: "まちがって囲まれたところは、押すと外せます。", bkTip: "コツ：服と色がちがう床やシーツの上に、服どうしを少し離して並べて、真上から撮ると見つけやすくなります。", bkGo: "{n}着を登録する", bkNow: "AIが読み取り中… {i} / {n}", bkDone: "{n}着を登録しました。", bkSkip: "（服ではなさそうなもの{n}つは外しました）" });
 Object.assign(T.en, { bkTile: "Add many at once", bkTileS: "Lay clothes on the floor or bed, snap one photo", bkT: "Add many at once", bkFound: "Found {n} pieces.", bkNone: "No clothes found. Check the tip below and try another photo.", bkTap: "Tap a box to drop anything that isn't clothing.", bkTip: "Tip: lay clothes apart on a floor or sheet of a different color and shoot from straight above.", bkGo: "Add {n} pieces", bkNow: "AI is reading… {i} / {n}", bkDone: "Added {n} pieces.", bkSkip: " (skipped {n} that didn't look like clothing)" });
 Object.assign(T.ja, { moBtn: "30日着回し動画", moT: "30日着回し動画", moH1: "服{n}着で", moH2: "{d}日間", moH3: "毎日ちがうコーデ、できる？", moDay: "DAY", moStamp: "同じコーデ 0回", moLeft: "まだ {c} 通り残ってる", moHow: "しくみ", moHow1: "服を並べて1枚撮るだけで、AIが1着ずつ切り抜いて登録", moHow2: "天気と、似合う色まで考えてコーデを組む", moHow3: "写真はスマホの外に出ない", moEnd: "プロフィールのリンクから" });
@@ -1201,8 +1203,9 @@ function remixMatch(target) {
     const tk = K(tg.kind); let best = null;
     for (const i of items) {
       const ik = kindOf(i); if (ik.cat !== tk.cat) continue;
-      const cs = Math.max(0, 1 - dE(col(i.color), tg.color) / 55), ks = i.kind === tg.kind ? 1 : Math.max(0.3, 0.7 - Math.abs(ik.f - tk.f) * 0.1);
-      const s = cs * 0.62 + ks * 0.38; if (!best || s > best.s) best = { i, s };
+      const cs = Math.max(0, 1 - dE(col(i.color), tg.color) / 55), ks = i.kind === tg.kind ? 1 : Math.max(0.3, 0.7 - Math.abs(ik.f - tk.f) * 0.1), ie = tg.emb && embCache.get(i.id);
+      const es = ie ? Math.min(1, Math.max(0, (cosV(tg.emb, ie) - 0.55) / 0.33)) : null;
+      const s = es == null ? cs * 0.62 + ks * 0.38 : es * 0.45 + cs * 0.35 + ks * 0.2; if (!best || s > best.s) best = { i, s };
     }
     return { tg, best };
   });
@@ -1226,6 +1229,7 @@ async function rxUpload(file) {
     c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
     rx = { id: "user", src: c.toDataURL("image/jpeg", 0.85), canvas: c, title: t("rxMine"), user: true, items: [] };
     renderLooks(); renderRx(true); $("rxwork").scrollIntoView({ behavior: "smooth", block: "start" });
+    rxAuto();
   } catch (e) { status(t("err")); } finally { URL.revokeObjectURL(url); }
 }
 function sampleAt(c, fx, fy) {
@@ -1242,21 +1246,110 @@ function renderRx(anim) {
   const w = $("rxwork"); if (!rx) { w.hidden = true; return; } w.hidden = false;
   const opts = sel => CATS.map(c => `<optgroup label="${t(c)}">${Object.keys(KINDS).filter(k => KINDS[k][0] === c).map(k => `<option value="${k}"${k === sel ? " selected" : ""}>${ja() ? KINDS[k][1] : KINDS[k][2]}</option>`).join("")}</optgroup>`).join("");
   const cr = rx.credit && PH.C[rx.credit];
-  $("rxphoto").innerHTML = `<div class="pic" id="rxpic"><img src="${esc(rx.src)}" alt="" onerror="this.style.minHeight='320px';this.style.visibility='hidden'">${rx.items.map((it, n) => `<span class="dot" data-n="${n + 1}" style="left:${it.x}%;top:${it.y}%"></span>`).join("")}</div>` +
+  $("rxphoto").innerHTML = `<div class="pic" id="rxpic"><img src="${esc(rx.src)}" alt="" onerror="this.style.minHeight='320px';this.style.visibility='hidden'">${rx.items.map((it, n) => `<span class="dot" data-n="${n + 1}" style="left:${it.x}%;top:${it.y}%"></span>`).join("")}${rx.items.map((it, n) => it.box ? `<span class="lock${anim ? " anim" : ""}" style="left:${it.box.x * 100}%;top:${it.box.y * 100}%;width:${it.box.w * 100}%;height:${it.box.h * 100}%;--d:${(n * 0.35).toFixed(2)}s"><em>${n + 1} · ${esc(ja() ? near(it.color).ja + "の" + KINDS[it.kind][1] : near(it.color).en + " " + KINDS[it.kind][2])}</em></span>` : "").join("")}</div>` +
     (rx.user ? `<p class="status">${t("rxTap")}</p><div class="taplist">${rx.items.map((it, n) => `<div class="taprow"><b>${n + 1}</b><i style="background:${it.color}"></i><select data-k="${n}" aria-label="${t("kind")}">${opts(it.kind)}</select><button type="button" data-rm="${n}" aria-label="${t("del")}">×</button></div>`).join("")}</div>`
       : cr ? `<p class="credits">Photo: <a href="https://unsplash.com/@${cr[1]}?utm_source=closet_ai&utm_medium=referral" target="_blank" rel="noopener">${esc(cr[0])}</a> / <a href="https://unsplash.com/?utm_source=closet_ai&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p>` : "");
   const res = $("rxres");
+  if (rxScanning) { res.innerHTML = `<h3 class="rxtitle">${esc(rx.title)}</h3><p class="why rxwait">${t("rxScanLong")}</p>`; return; }
   if (!rx.items.length) { res.innerHTML = `<h3 class="rxtitle">${esc(rx.title)}</h3><p class="why">${t("rxTap")}</p>`; return; }
   const r = remixMatch(rx); rx.result = r;
   res.className = "rxres" + (anim ? " pop" : "");
   res.innerHTML = `<h3 class="rxtitle">${esc(rx.title)}</h3><div class="rxscore"><small>${t("rxScore")}</small><b>${r.score}%</b></div>
   <div class="mrows">${r.out.map((o, n) => { const tk = K(o.tg.kind), c = near(o.tg.color), pc = o.best ? Math.round(o.best.s * 100) : 0, low = pc < 62, want = ja() ? `${c.ja}の${tk.ja}` : `${c.en} ${tk.en}`, q = encodeURIComponent(ja() ? `${c.ja} ${tk.ja}` : want);
-    return `<div class="mrow"><span class="sw" style="background:${o.tg.color}"></span><span class="ar">→</span><span class="mi">${o.best ? `<span class="ph${phc(o.best.i)}">${art(o.best.i)}</span><span>${esc(nm(o.best.i))}<br><small style="color:var(--mute)">${t("rxLook")}: ${esc(want)}</small></span>` : `<span>${t("rxNone")}<br><small style="color:var(--mute)">${t("rxLook")}: ${esc(want)}</small></span>`}</span><span class="pc${low ? " low" : ""}">${pc}%</span>${low ? `<div class="shops"><span style="font-size:13px;color:var(--mute);align-self:center">${t("rxLow")}</span><a href="https://www.amazon.${ja() ? "co.jp" : "com"}/s?k=${q}" target="_blank" rel="noopener">Amazon${t("findAt")}</a>${ja() ? `<a href="https://search.rakuten.co.jp/search/mall/${q}/" target="_blank" rel="noopener">楽天${t("findAt")}</a>` : ""}</div>` : ""}</div>`; }).join("")}</div>
+    return `<div class="mrow"><span class="sw" style="background:${o.tg.color}"></span><span class="ar">→</span><span class="mi">${o.best ? `<span class="ph${phc(o.best.i)}">${art(o.best.i)}</span><span>${esc(nm(o.best.i))}<br><small style="color:var(--mute)">${t("rxLook")}: ${esc(want)}</small></span>` : `<span>${t("rxNone")}<br><small style="color:var(--mute)">${t("rxLook")}: ${esc(want)}</small></span>`}</span><span class="pc${low ? " low" : ""}">${pc}%</span>${low ? `<div class="shops"><span style="font-size:13px;color:var(--mute);align-self:center">${t("rxLow")}${(() => { const n = addMore(o.tg); return n ? " " + t("rxAddN").replace("{n}", n) : ""; })()}</span><a href="https://www.amazon.${ja() ? "co.jp" : "com"}/s?k=${q}" target="_blank" rel="noopener">Amazon${t("findAt")}</a>${ja() ? `<a href="https://search.rakuten.co.jp/search/mall/${q}/" target="_blank" rel="noopener">楽天${t("findAt")}</a>` : ""}</div>` : ""}</div>`; }).join("")}</div>
   <div class="row sharerow"><button class="btn go" type="button" data-share="remix" data-k="img">${t("saveImg")}</button><button class="btn" type="button" data-share="remix" data-k="x">${t("shareX")}</button><button class="btn" type="button" data-share="remix" data-k="th">${t("shareTh")}</button><button class="btn" type="button" data-share="remix" data-k="line">${t("shareLine")}</button><button class="btn" type="button" id="rxwear">${t("rxWear")}</button></div>`;
+  if (anim) { const delay = rx.items.some(it => it.box) ? rx.items.length * 350 + 300 : 0; const b = res.querySelector(".rxscore b"); if (b && !calm()) { b.textContent = "0%"; setTimeout(() => { const el = { set textContent(v) { b.textContent = v + "%"; } }; countUp(el, r.score, 1100); if (r.score >= 80) setTimeout(() => confetti($("rxwork")), 1100); }, delay); } }
 }
 function renderCredits() {
   const keys = new Set([PH.HERO.credit, ...PH.LOOKS.map(l => l.credit), ...st.items.filter(i => i.sample && i.credit).map(i => i.credit)]);
   $("credits").innerHTML = `${t("photos")}: ` + [...keys].map(k => `<a href="https://unsplash.com/@${PH.C[k][1]}?utm_source=closet_ai&utm_medium=referral" target="_blank" rel="noopener">${esc(PH.C[k][0])}</a>`).join(", ") + ` / <a href="https://unsplash.com/?utm_source=closet_ai&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>`;
+}
+
+/* ---------- 憧れコーデ再現（自動）：AIが写真の中の服を自分で見つけて、手持ちの服の中から「見た目が近い服」を選ぶ ---------- */
+// 写真はスマホの中だけで処理する。服どうしの「見た目の近さ」は、CLIPが作る特徴（512個の数字）で比べる。
+const embCache = new Map();
+const normV = a => { let s = 0; for (const v of a) s += v * v; s = Math.sqrt(s) || 1; return Float32Array.from(a, v => v / s); };
+const cosV = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+async function clipEmbed(src) {
+  const c = await loadAI(), tf = await import(LIB);
+  const img = await tf.RawImage.read(src), pix = await c.processor(img), txt = c.tokenizer(["a photo"], { padding: true, truncation: true });
+  const o = await c.model({ ...txt, ...pix }), e = o.image_embeds || o.image_embeddings;
+  if (!e) throw new Error("no image embeds"); return normV(e.data);
+}
+async function itemEmb(i) {
+  if (embCache.has(i.id)) return embCache.get(i.id);
+  let e = null; try { if (i.img) e = await clipEmbed(i.img); } catch (err) { e = null; }
+  embCache.set(i.id, e); return e;
+}
+function cropURL(cv, b, S = 224) {
+  const c = document.createElement("canvas"), sw = b.w * cv.width, sh = b.h * cv.height, k = S / Math.max(sw, sh);
+  c.width = Math.max(1, Math.round(sw * k)); c.height = Math.max(1, Math.round(sh * k));
+  c.getContext("2d").drawImage(cv, b.x * cv.width, b.y * cv.height, sw, sh, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", 0.9);
+}
+function sampleBox(cv, b) {
+  const x = cv.getContext("2d", { willReadFrequently: true }), X = Math.round(b.x * cv.width), Y = Math.round(b.y * cv.height), W = Math.max(2, Math.round(b.w * cv.width)), H = Math.max(2, Math.round(b.h * cv.height));
+  const d = x.getImageData(X, Y, W, H).data, arr = [];
+  for (let i = 0; i < d.length; i += 16) arr.push([d[i], d[i + 1], d[i + 2]]);
+  arr.sort((a, c) => (a[0] * 0.3 + a[1] * 0.59 + a[2] * 0.11) - (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11));
+  const m = arr.slice(Math.floor(arr.length * 0.25), Math.ceil(arr.length * 0.75));
+  return hex(...[0, 1, 2].map(k => Math.round(m.reduce((s, p) => s + p[k], 0) / Math.max(1, m.length))));
+}
+const mid = (b, f = 0.4) => ({ x: b.x + b.w * (1 - f) / 2, y: b.y + b.h * (1 - f) / 2, w: b.w * f, h: b.h * f });
+const kindsOf = cat => Object.keys(KINDS).filter(k => KINDS[k][0] === cat);
+async function zsKinds(src) {
+  const c = await loadAI(), keys = Object.keys(KINDS), labels = [...keys.map(k => KINDS[k][5]), ...NOT, "a plain background"];
+  const out = await c(src, labels, { hypothesis_template: "a photo of {}" }), m = {};
+  for (const o of out) { const k = keys.find(k => KINDS[k][5] === o.label); if (k) m[k] = o.score; }
+  return m;
+}
+const massOf = (m, cat) => kindsOf(cat).reduce((s, k) => s + (m[k] || 0), 0);
+const bestKind = (m, cat) => kindsOf(cat).sort((a, b) => (m[b] || 0) - (m[a] || 0))[0];
+async function autoFind(cv, step) {
+  const W = (x, y, w, h) => ({ x, y, w, h });
+  const plan = { upper: [W(.2, .13, .6, .37), W(.26, .18, .48, .32), W(.14, .2, .72, .34)], lower: [W(.22, .46, .56, .35), W(.27, .5, .46, .32)], feet: [W(.18, .82, .64, .17), W(.26, .86, .48, .13)], dress: [W(.2, .17, .6, .62)] };
+  const cats = { upper: ["top", "outer"], lower: ["bottom"], feet: ["shoes"], dress: ["onepiece"] }, best = {};
+  for (const role of Object.keys(plan)) for (const b of plan[role]) {
+    step({ box: b, role });
+    const m = await zsKinds(cropURL(cv, b)), sc = cats[role].reduce((s, c) => s + massOf(m, c), 0);
+    if (!best[role] || sc > best[role].sc) best[role] = { box: b, m, sc };
+  }
+  const found = [], add = async (cat, box, m, colorBox) => { found.push({ kind: bestKind(m, cat), color: sampleBox(cv, colorBox || mid(box)), box, x: (box.x + box.w / 2) * 100, y: (box.y + box.h / 2) * 100, auto: true }); };
+  const dress = best.dress.sc > 0.32 && best.dress.sc > massOf(best.lower.m, "bottom");
+  if (dress) await add("onepiece", best.dress.box, best.dress.m);
+  else {
+    const u = best.upper;
+    if (u.sc > 0.18) {
+      if (massOf(u.m, "outer") > 0.3) {
+        await add("outer", u.box, u.m, { x: u.box.x + u.box.w * 0.08, y: u.box.y + u.box.h * 0.3, w: u.box.w * 0.18, h: u.box.h * 0.45 });
+        const inner = { x: u.box.x + u.box.w * 0.38, y: u.box.y + u.box.h * 0.12, w: u.box.w * 0.24, h: u.box.h * 0.55 }; step({ box: inner, role: "inner" });
+        await add("top", inner, await zsKinds(cropURL(cv, inner)), mid(inner, 0.6));
+      } else await add("top", u.box, u.m);
+    }
+    if (best.lower.sc > 0.18) await add("bottom", best.lower.box, best.lower.m);
+  }
+  if (best.feet.sc > 0.22) await add("shoes", best.feet.box, best.feet.m, mid(best.feet.box, 0.5));
+  for (const f of found) { step({ box: f.box, role: "emb" }); try { f.emb = await clipEmbed(cropURL(cv, f.box)); } catch (e) { f.emb = null; } }
+  // 手持ちの服の特徴も用意（2回目からは覚えているので速い）
+  const need = new Set(found.map(f => KINDS[f.kind][0]));
+  for (const i of st.items.filter(i => !i.busy && need.has(i.cat))) await itemEmb(i);
+  return found;
+}
+let rxScanning = false;
+async function rxAuto() {
+  if (!rx || !rx.user || !rx.canvas || rxScanning) return;
+  rxScanning = true; renderRx(false);
+  const pic = $("rxpic"), scan = document.createElement("div"); scan.className = "rxscan"; pic && pic.append(scan);
+  const tag = document.createElement("div"); tag.className = "rxscantag"; tag.textContent = t("rxScan"); pic && pic.append(tag);
+  try {
+    const found = await autoFind(rx.canvas, ({ box, role }) => { if (!scan.isConnected) return; Object.assign(scan.style, { left: box.x * 100 + "%", top: box.y * 100 + "%", width: box.w * 100 + "%", height: box.h * 100 + "%" }); scan.dataset.role = role; });
+    rx.items = found; rxScanning = false;
+    if (!found.length) { renderRx(false); status(t("rxAutoNone")); return; }
+    renderRx(true);
+  } catch (e) { console.warn(e); rxScanning = false; renderRx(false); status(t("rxAutoFail")); }
+}
+function addMore(tg) {
+  const items = st.items.filter(i => !i.busy), v = { id: "__v", cat: KINDS[tg.kind][0], kind: tg.kind, color: tg.color };
+  return Math.max(0, combos([...items, v]).length - combos(items).length);
 }
 
 /* ---------- 買う前チェック ---------- */
@@ -2550,7 +2643,7 @@ $("file").addEventListener("change", async e => { const fs = [...e.target.files]
 $("fcam").addEventListener("change", async e => { const fs = [...e.target.files]; e.target.value = ""; for (const f of fs) await addPhoto(f); });
 ["rfile", "rcam"].forEach(id => $(id).addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) rxUpload(f); }));
 $("looks").addEventListener("click", e => { const b = e.target.closest("[data-look]"); if (b) pickLook(b.dataset.look); });
-$("rxphoto").addEventListener("click", e => { if (!rx || !rx.user) { const b = e.target.closest("[data-rm]"); return; } const rm = e.target.closest("[data-rm]"); if (rm) { rx.items.splice(+rm.dataset.rm, 1); renderRx(false); return; } const pic = e.target.closest("#rxpic"); if (!pic || rx.items.length >= 6) return; const r = pic.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height; rx.items.push({ kind: guessKind(fx, fy), color: sampleAt(rx.canvas, fx, fy), x: fx * 100, y: fy * 100 }); renderRx(false); });
+$("rxphoto").addEventListener("click", e => { if (rxScanning) return; if (!rx || !rx.user) { const b = e.target.closest("[data-rm]"); return; } const rm = e.target.closest("[data-rm]"); if (rm) { rx.items.splice(+rm.dataset.rm, 1); renderRx(false); return; } const pic = e.target.closest("#rxpic"); if (!pic || rx.items.length >= 6) return; const r = pic.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height; rx.items.push({ kind: guessKind(fx, fy), color: sampleAt(rx.canvas, fx, fy), x: fx * 100, y: fy * 100 }); renderRx(false); });
 $("rxphoto").addEventListener("change", e => { const s = e.target.closest("select[data-k]"); if (s && rx) { rx.items[+s.dataset.k].kind = s.value; renderRx(false); } });
 $("rxres").addEventListener("click", e => { if (!e.target.closest("#rxwear") || !rx?.result) return; const ids = rx.result.out.filter(o => o.best).map(o => o.best.i.id); const its = [...new Set(ids)].map(byId).filter(Boolean); st.look = { ids: its.map(i => i.id), occ: st.occ, tp: +$("temp").value, ...explain(its, makeCtx({ occ: st.occ, tp: +$("temp").value })) }; save(); setTab("today"); renderLook(true); $("stage").scrollIntoView({ behavior: "smooth", block: "start" }); });
 $("acancel").addEventListener("click", () => { $("addf").hidden = true; pendingImg = null; });
