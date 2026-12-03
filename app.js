@@ -207,6 +207,8 @@ const KINDS = {
 };
 Object.assign(T.ja, { bkTile: "まとめて登録", bkTileS: "床やベッドに服を並べて、1枚撮るだけ", bkT: "まとめて登録", bkFound: "{n}着を見つけました。", bkNone: "服を見つけられませんでした。下のコツを見て、もう一度撮ってみてください。", bkTap: "まちがって囲まれたところは、押すと外せます。", bkTip: "コツ：服と色がちがう床やシーツの上に、服どうしを少し離して並べて、真上から撮ると見つけやすくなります。", bkGo: "{n}着を登録する", bkNow: "AIが読み取り中… {i} / {n}", bkDone: "{n}着を登録しました。", bkSkip: "（服ではなさそうなもの{n}つは外しました）" });
 Object.assign(T.en, { bkTile: "Add many at once", bkTileS: "Lay clothes on the floor or bed, snap one photo", bkT: "Add many at once", bkFound: "Found {n} pieces.", bkNone: "No clothes found. Check the tip below and try another photo.", bkTap: "Tap a box to drop anything that isn't clothing.", bkTip: "Tip: lay clothes apart on a floor or sheet of a different color and shoot from straight above.", bkGo: "Add {n} pieces", bkNow: "AI is reading… {i} / {n}", bkDone: "Added {n} pieces.", bkSkip: " (skipped {n} that didn't look like clothing)" });
+Object.assign(T.ja, { moBtn: "30日着回し動画", moT: "30日着回し動画", moH1: "服{n}着で", moH2: "{d}日間", moH3: "毎日ちがうコーデ、できる？", moDay: "DAY", moStamp: "同じコーデ 0回", moLeft: "まだ {c} 通り残ってる", moHow: "しくみ", moHow1: "服を並べて1枚撮るだけで、AIが1着ずつ切り抜いて登録", moHow2: "天気と、似合う色まで考えてコーデを組む", moHow3: "写真はスマホの外に出ない", moEnd: "プロフィールのリンクから" });
+Object.assign(T.en, { moBtn: "30-day video", moT: "30-day outfit video", moH1: "{n} pieces.", moH2: "{d} days.", moH3: "Zero repeats?", moDay: "DAY", moStamp: "0 REPEATS", moLeft: "{c} more combos left", moHow: "How it works", moHow1: "One photo of your clothes. AI cuts out every piece", moHow2: "Plans around the weather and your best colors", moHow3: "Runs on your phone. Photos never leave it", moEnd: "Link in bio" });
 Object.assign(T.ja, { slotBtn: "くじ引きで決める", slotT: "くじ引きコーデ", rvT: "わたしのクローゼット", rvSampT: "見本の服", rvSub: "{n}着が流れています。カードを押すと、その服でコーデを作れます", rvStop: "止める", rvGo: "動かす", showBtn: "動画用に再生", showT: "動画用に再生", showP: "15秒ほどの動きが自動で流れます。スマホの画面収録を始めてから「スタート」を押してください。最初のカウントと最後のボタンは、編集で切ってください。", showGo: "スタート", showAgain: "もう一度", shHook1: "服{n}着で", shHook2: "{c}通りのコーデ", shCap2: "撮るだけで、<br>AIがクローゼットに", shCap3: "今日のコーデを、<br>AIが決める", shCap4: "別の案も、何通りでも", shCap4pc: "似合う色まで分かる", shEnd1: "手持ちの服で、<br>AIコーデ", shFree: "今だけ無料", shEnd2: "「CLOSET.AI」で検索", tagOk: "AIが読み取り", rv10: "10着そろいました！ 組めるコーデがぐっと増えました。" });
 Object.assign(T.en, { slotBtn: "Spin it", slotT: "OUTFIT SLOT", rvT: "My closet", rvSampT: "Sample clothes", rvSub: "{n} pieces on parade. Tap one to build an outfit around it", rvStop: "Pause", rvGo: "Play", showBtn: "Play for video", showT: "Play for video", showP: "A ~15-second animation plays on its own. Start your phone's screen recording, then tap Start. Trim the countdown and the end buttons when you edit.", showGo: "Start", showAgain: "Replay", shHook1: "{n} pieces of clothing", shHook2: "{c} outfits", shCap2: "Just snap.<br>AI hangs it in your closet", shCap3: "AI picks today's outfit", shCap4: "More ideas, endlessly", shCap4pc: "It even finds your colors", shEnd1: "AI outfits from your own closet", shFree: "Free for now", shEnd2: "Search “CLOSET.AI”", tagOk: "AI tagged", rv10: "10 pieces in! Way more outfits unlocked." });
 const NOT = ["a person's face", "food", "an animal", "a room interior", "a landscape", "a screenshot of text"];
@@ -2199,7 +2201,7 @@ function renderRiver(force) {
   if (its.length < 3) { box.hidden = true; box.innerHTML = ""; return; }
   box.hidden = false; box.classList.toggle("stop", stop);
   const own = its.some(i => !i.sample);
-  box.innerHTML = `<div class="rvhead"><div><b>${own ? t("rvT") : t("rvSampT")}</b><small>${t("rvSub").replace("{n}", its.length)}</small></div><div class="rvbtns">${calm() ? "" : `<button class="btn sm" type="button" data-rv="stop" aria-pressed="${stop}">${stop ? t("rvGo") : t("rvStop")}</button>`}<button class="btn sm go" type="button" data-rv="show">${t("showBtn")}</button></div></div>
+  box.innerHTML = `<div class="rvhead"><div><b>${own ? t("rvT") : t("rvSampT")}</b><small>${t("rvSub").replace("{n}", its.length)}</small></div><div class="rvbtns">${calm() ? "" : `<button class="btn sm" type="button" data-rv="stop" aria-pressed="${stop}">${stop ? t("rvGo") : t("rvStop")}</button>`}<button class="btn sm go" type="button" data-rv="month">${t("moBtn")}</button><button class="btn sm" type="button" data-rv="show">${t("showBtn")}</button></div></div>
   <div class="rvtrack"><div class="rvrow" style="--dur:${its.length * 2.8}s">${its.map((i, n) => rvCard(i, n)).join("")}${stop ? "" : its.map((i, n) => rvCard(i, n, true)).join("")}</div></div>`;
 }
 const tagPop = i => `<div class="tagpop">${[near(col(i.color))[ja() ? "ja" : "en"], kindOf(i)[ja() ? "ja" : "en"], t("tagOk")].map((s, n) => `<span style="--d:${(n * 0.2).toFixed(1)}s">${esc(s)}</span>`).join("")}</div>`;
@@ -2240,16 +2242,16 @@ function spinLook() {
 }
 
 // 動画用に再生（15秒ほど。画面収録して、そのままSNSに使える）
-let showOn = false, showRun = 0, showTimers = [];
+let showOn = false, showRun = 0, showTimers = [], showKind = "intro";
 const shWait = ms => new Promise(res => showTimers.push(setTimeout(res, ms)));
-function openShow() {
-  if (showOn) return;
+function openShow(kind = "intro") {
+  if (showOn) return; showKind = kind;
   const has = c => st.items.some(i => i.cat === c && !i.busy);
   if (riverItems().length < 3 || !(has("onepiece") || (has("top") && has("bottom")))) { status(t("need")); return; }
   showOn = true;
   riverItems().forEach(i => { if (i.img) new Image().src = i.img; });
   const ov = document.createElement("div"); ov.id = "show"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", t("showT"));
-  ov.innerHTML = `<div class="shframe"><div class="shintro"><p class="shlogo">CLOSET.AI</p><h2>${t("showT")}</h2><p>${t("showP")}</p><div class="row"><button class="btn go" type="button" data-sh="go">${t("showGo")}</button><button class="btn" type="button" data-sh="x">${t("close")}</button></div></div></div>`;
+  ov.innerHTML = `<div class="shframe"><div class="shintro"><p class="shlogo">CLOSET.AI</p><h2>${kind === "month" ? t("moT") : t("showT")}</h2><p>${t("showP")}</p><div class="row"><button class="btn go" type="button" data-sh="go">${t("showGo")}</button><button class="btn" type="button" data-sh="x">${t("close")}</button></div></div></div>`;
   document.body.append(ov); document.documentElement.classList.add("noscroll");
   ov.addEventListener("click", e => { const b = e.target.closest("[data-sh]"); if (!b) return; if (b.dataset.sh === "x") closeShow(); else runShow(ov.querySelector(".shframe")); });
   ov.querySelector("[data-sh=go]").focus();
@@ -2262,6 +2264,7 @@ async function runShow(fr) {
   fr.innerHTML = `<div class="shcount" aria-hidden="true">3</div>`;
   for (const k of [3, 2, 1]) { fr.querySelector(".shcount").textContent = k; await shWait(700); if (!alive()) return; }
   fr.innerHTML = "";
+  if (showKind === "month") return runMonth(fr, run, alive);
   const scene = (cls, html) => { const s = document.createElement("div"); s.className = "shs " + cls; s.innerHTML = html; s.querySelectorAll("img").forEach(im => { im.loading = "eager"; }); fr.append(s); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("in"))); return s; };
   const out = s => { s.classList.add("out"); showTimers.push(setTimeout(() => s.remove(), 650)); };
   // 1. 最初の1コマ：数字で止める
@@ -2301,7 +2304,7 @@ async function runShow(fr) {
 $("slot").addEventListener("click", spinLook);
 $("river").addEventListener("click", e => {
   const b = e.target.closest("[data-rv]");
-  if (b) { if (b.dataset.rv === "stop") { st.rvStop = !st.rvStop; save(); renderRiver(true); } else openShow(); return; }
+  if (b) { if (b.dataset.rv === "stop") { st.rvStop = !st.rvStop; save(); renderRiver(true); } else openShow(b.dataset.rv === "month" ? "month" : "intro"); return; }
   const it = e.target.closest("[data-item]"); if (it) openItem(it.dataset.item);
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && showOn) closeShow(); });
@@ -2405,7 +2408,8 @@ function renderBulk() {
 function closeBulk() { const ov = $("bulk"); if (ov) ov.remove(); if (bulk) URL.revokeObjectURL(bulk.url); bulk = null; document.documentElement.classList.remove("noscroll"); }
 async function runBulk() {
   const B = bulk; if (!B) return;
-  const picks = B.boxes.filter(b => b.on).map(b => cropTo(B.img, b));
+  const onB = B.boxes.filter(b => b.on), picks = onB.map(b => cropTo(B.img, b)), card = $("bulk") && $("bulk").querySelector(".bkcard");
+  if (card) { card.querySelectorAll("button").forEach(b => { b.disabled = true; }); await flyCrops(card, onB, picks); }
   closeBulk(); $("rack").scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
   const items = picks.map((sm, i) => ({ id: "u" + Date.now().toString(36) + i + Math.random().toString(36).slice(2, 5), cat: "top", kind: "tshirt", img: sm.data, color: sm.color, busy: true, _sm: sm }));
   st.items.unshift(...items); st.filter = "all"; renderCloset();
@@ -2427,6 +2431,67 @@ async function runBulk() {
 }
 $("fbulk").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) openBulk(f); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && bulk) closeBulk(); });
+
+/* ---------- 30日着回し：手持ちの服だけで、30日ぶん「同じコーデなし」の予定を組む ---------- */
+function monthPlan(days = 30) {
+  const pool = riverItems(), tp = +$("temp").value, ctx = makeCtx({ occ: st.occ, tp, rain: false });
+  const seen = new Set(), all = [];
+  for (const c of combos(pool)) { const key = c.map(i => i.id).sort().join(); if (seen.has(key)) continue; seen.add(key); all.push({ c, s: scoreCombo(c, ctx) - Math.random() * 0.6, key }); }
+  all.sort((a, b) => b.s - a.s);
+  const used = new Set(), plan = [], base = c => c.find(i => i.cat === "top" || i.cat === "onepiece");
+  for (let d = 0; d < days && used.size < all.length; d++) {
+    const prev = plan[d - 1], pb = prev && base(prev);
+    let pick = all.find(x => !used.has(x.key) && (!pb || base(x.c) !== pb)) || all.find(x => !used.has(x.key));
+    if (!pick) break; used.add(pick.key); plan.push(pick.c);
+  }
+  return { plan, total: all.length };
+}
+const miniLook = c => c.slice().sort((p, q) => ORDER[p.cat] - ORDER[q.cat]).filter(i => i.cat !== "acc").slice(0, 3).map(i => `<div class="ph${phc(i)}">${art(i)}</div>`).join("");
+async function runMonth(fr, run, alive) {
+  const its = riverItems(), { plan, total } = monthPlan(30), D = plan.length;
+  if (D < 3) { closeShow(); status(t("need")); return; }
+  const scene = (cls, html) => { const s = document.createElement("div"); s.className = "shs " + cls; s.innerHTML = html; s.querySelectorAll("img").forEach(im => { im.loading = "eager"; }); fr.append(s); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("in"))); return s; };
+  const out = s => { s.classList.add("out"); showTimers.push(setTimeout(() => s.remove(), 650)); };
+  // 1. 問いかけ：自分の服が並び、「30日、同じコーデなし？」
+  let s = scene("mo1", `<div class="mogrid">${its.slice(0, 12).map((i, k) => `<div class="mocell" style="--k:${k}"><div class="ph${phc(i)}">${art(i)}</div></div>`).join("")}</div><p class="mohook"><span>${t("moH1").replace("{n}", `<b>${its.length}</b>`)}</span><span>${t("moH2").replace("{d}", `<b>${D}</b>`)}</span><span class="moq">${t("moH3")}</span></p>`);
+  await shWait(2600); if (!alive()) return; out(s);
+  // 2. カレンダーが1日目から埋まっていく（だんだん速く）
+  s = scene("mo2", `<div class="mohead"><span>${t("moDay")}</span><b class="moday">1</b><em>/ ${D}</em></div><div class="mocal">${plan.map((c, k) => `<div class="moc" data-k="${k}"><i>${k + 1}</i><div class="mol">${miniLook(c)}</div></div>`).join("")}</div>`);
+  const cells = [...s.querySelectorAll(".moc")], dayEl = s.querySelector(".moday");
+  await shWait(450); if (!alive()) return;
+  let tt = 0;
+  for (let k = 0; k < D; k++) { const gap = Math.max(70, 420 * Math.pow(0.86, k)); tt += gap; showTimers.push(setTimeout(() => { cells[k].classList.add("on"); dayEl.textContent = k + 1; if (k % 3 === 0) vib(6); }, tt)); }
+  await shWait(tt + 500); if (!alive()) return;
+  // 3. オチ：「同じコーデ 0回」のハンコ
+  s.classList.add("dim");
+  s.insertAdjacentHTML("beforeend", `<div class="mostamp"><b>${t("moStamp")}</b><small>${t("moLeft").replace("{c}", Math.max(0, total - D).toLocaleString())}</small></div>`);
+  vib(30); showTimers.push(setTimeout(() => confetti(fr), 250));
+  await shWait(2600); if (!alive()) return; out(s);
+  // 4. しくみ：1枚撮るだけ・天気と似合う色・スマホの中だけ
+  s = scene("mo3", `<p class="shcap">${t("moHow")}</p><ul class="mohow"><li style="--k:0"><b>📸</b>${t("moHow1")}</li><li style="--k:1"><b>🌤️</b>${t("moHow2")}</li><li style="--k:2"><b>🔒</b>${t("moHow3")}</li></ul>`);
+  await shWait(2900); if (!alive()) return; out(s);
+  // 5. 最後
+  s = scene("sh5", `<p class="shlogo big">CLOSET.AI</p><p class="shtag">${t("shEnd1")}</p><span class="shfree">${t("shFree")}</span><p class="shsearch">${t("moEnd")}</p>`);
+  await shWait(3000); if (!alive()) return;
+  s.insertAdjacentHTML("beforeend", `<div class="row shend"><button class="btn go" type="button" data-sh="go">${t("showAgain")}</button><button class="btn" type="button" data-sh="x">${t("close")}</button></div>`);
+}
+
+// まとめて登録：切り抜いた服が、写真の上から一覧へ飛んでいく
+function flyCrops(card, boxes, picks) {
+  return new Promise(res => {
+    const pic = card.querySelector(".bkpic"); if (!pic || calm()) { res(); return; }
+    pic.classList.add("flying");
+    const n = picks.length, cols = Math.ceil(Math.sqrt(n * 0.8)), rows = Math.ceil(n / cols), W = pic.clientWidth, H = pic.clientHeight, gap = 8;
+    const cw = (W - gap * (cols + 1)) / cols, ch = Math.min(cw, (H - gap * (rows + 1)) / rows), sz = Math.min(cw, ch), ox = (W - (sz * cols + gap * (cols - 1))) / 2, oy = (H - (sz * rows + gap * (rows - 1))) / 2;
+    picks.forEach((p, k) => {
+      const b = boxes[k], el = document.createElement("img"); el.src = p.data; el.className = "bkfly"; el.alt = "";
+      Object.assign(el.style, { left: b.x * W + "px", top: b.y * H + "px", width: b.w * W + "px", height: b.h * H + "px" });
+      pic.append(el);
+      setTimeout(() => { const c = k % cols, r = Math.floor(k / cols); Object.assign(el.style, { left: ox + c * (sz + gap) + "px", top: oy + r * (sz + gap) + "px", width: sz + "px", height: sz + "px" }); el.classList.add("go"); vib(8); }, 250 + k * 110);
+    });
+    setTimeout(res, 250 + n * 110 + 1100);
+  });
+}
 
 /* ---------- 言葉・タブ ---------- */
 function renderText() {

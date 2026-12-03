@@ -730,6 +730,34 @@ html.noscroll{overflow:hidden}
 .bkscan{position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(transparent,#7cf7ff40,transparent);animation:bkscan 1.2s ease-in-out 1 both;pointer-events:none}
 @keyframes bkscan{from{transform:translateY(-100%)}to{transform:translateY(480%);opacity:0}}
 @media(prefers-reduced-motion:reduce){.bkbox,.bkscan{animation:none}.bkscan{display:none}}
+
+/* 30日着回し動画 */
+.mogrid{position:absolute;inset:6cqh 5cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;align-content:center;opacity:.28}
+.mocell{aspect-ratio:1;border-radius:4cqw;overflow:hidden;animation:popin .5s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:calc(var(--k) * 60ms)}
+.mocell .ph,.mol .ph{width:100%;height:100%;display:grid;place-items:center;background:#2a2e44}.mocell .ph.photo,.mol .ph.photo{background:#eceae6}.mocell img,.mol img{width:100%;height:100%;object-fit:cover}.mocell svg,.mol svg{width:85%}
+.mohook{position:relative;z-index:2;margin:0;display:flex;flex-direction:column;align-items:center;gap:1.2cqh;text-align:center;font-weight:900;font-size:9cqw;line-height:1.1;text-shadow:0 4px 30px #000}
+.mohook span{white-space:nowrap;animation:popin .45s cubic-bezier(.2,.9,.3,1.3) both}.mohook span:nth-child(2){animation-delay:.45s}.mohook span:nth-child(3){animation-delay:1s}
+.mohook b{font:800 1.5em Unbounded,Inter,sans-serif;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mohook .moq{font-size:7.6cqw;color:#fff;margin-top:1cqh}
+.mo2{gap:3cqh}
+.mohead{display:flex;align-items:baseline;gap:2cqw;font-weight:800}.mohead span{font:800 5cqw Unbounded,Inter,sans-serif;color:var(--mute);letter-spacing:.06em}.mohead b{font:800 17cqw Unbounded,Inter,sans-serif;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;min-width:2ch;text-align:right;line-height:1}.mohead em{font:700 5cqw Inter,sans-serif;font-style:normal;color:var(--mute)}
+.mocal{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6cqw;width:90cqw}
+.moc{position:relative;aspect-ratio:.8;border-radius:2.4cqw;background:#ffffff0d;border:1px solid #ffffff1a;overflow:hidden}
+.moc i{position:absolute;top:.6cqw;left:1.2cqw;font:700 2.6cqw Inter,sans-serif;font-style:normal;color:#ffffff66;z-index:2}
+.mol{position:absolute;inset:3.6cqw 1cqw 1cqw;display:flex;flex-direction:column;gap:.6cqw;opacity:0;transform:scale(.6)}
+.mol .ph{flex:1;border-radius:1.2cqw;overflow:hidden}
+.moc.on{border-color:#7cf7ff88;background:#7cf7ff12;box-shadow:0 0 12px #7cf7ff33}.moc.on .mol{opacity:1;transform:none;transition:opacity .2s,transform .35s cubic-bezier(.2,.9,.3,1.5)}.moc.on i{color:#7cf7ff}
+.mo2.dim .mocal,.mo2.dim .mohead{opacity:.35;transition:opacity .4s}
+.mostamp{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:2cqh;transform:translate(-50%,-50%) rotate(-8deg);animation:stamp .5s cubic-bezier(.2,1.4,.3,1) both;z-index:5}
+.mostamp b{font:900 11cqw "Zen Kaku Gothic New",Unbounded,sans-serif;white-space:nowrap;padding:2cqw 5cqw;border:1.4cqw solid #ff7ad9;border-radius:4cqw;color:#ff7ad9;background:#06070bcc;box-shadow:0 0 40px #ff7ad966}
+.mostamp small{font-weight:800;font-size:5cqw;color:#fff;text-shadow:0 2px 12px #000;white-space:nowrap}
+@keyframes stamp{from{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(2.4)}}
+.mohow{list-style:none;margin:0;padding:0 7cqw;display:flex;flex-direction:column;gap:3cqh}
+.mohow li{display:flex;gap:3cqw;align-items:center;font-weight:800;font-size:5.2cqw;line-height:1.4;padding:3cqw 4cqw;border-radius:4cqw;background:#ffffff10;border:1px solid #ffffff22;animation:popin .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--k) * 500ms)}
+.mohow li b{font-size:8cqw;flex:none;width:10cqw;text-align:center}
+.bkpic.flying>img:first-child{opacity:.18;transition:opacity .4s}.bkpic.flying .bkbox,.bkpic.flying .bkscan{opacity:0;transition:opacity .25s}
+.bkfly{position:absolute;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px #000a;transition:left .7s cubic-bezier(.2,.9,.25,1.05),top .7s cubic-bezier(.2,.9,.25,1.05),width .7s cubic-bezier(.2,.9,.25,1.05),height .7s cubic-bezier(.2,.9,.25,1.05),box-shadow .3s;z-index:4}
+.bkfly.go{box-shadow:0 0 0 2px #7cf7ff,0 10px 30px #7cf7ff55}
 </style>
 </head>
 <body>
